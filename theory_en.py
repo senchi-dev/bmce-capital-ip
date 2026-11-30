@@ -62,7 +62,7 @@ def part1():
         "<h4>2.2 The quantity theory of money (and why central banks left it)</h4>"
         "<p>The oldest link between money and prices is an accounting identity:</p>"
         + eq("M &middot; V = P &middot; Y")
-        + sym([("M", "money supply (in Data Lab: M3)"), ("V", "velocity: how many times a unit of money is spent per period"),
+        + sym([("M", "money supply (in BMCE Capital IP: M3)"), ("V", "velocity: how many times a unit of money is spent per period"),
                ("P", "price level"), ("Y", "real output (real GDP)")])
         + "<p>In growth rates (small changes), this becomes: <b>inflation &asymp; money growth &minus; real output growth + change in velocity</b>. "
           "Monetarists (Friedman) concluded that if velocity V is stable, money should grow at the same rate as real output, otherwise prices rise: the 'k-percent rule'. "
@@ -72,7 +72,7 @@ def part1():
         "<p>What households, firms and wage-setters <b>expect</b> inflation to be influences what it becomes: firms set prices and workers set wage demands using those expectations. "
         "Expectations are <b>anchored</b> when people believe the central bank will bring inflation back to its goal, so a temporary shock does not change their behaviour. "
         "When anchored, the central bank can tolerate a short-lived spike; when not, it must react harder. "
-        "Expectations are the single most important input in the official framework that Data Lab cannot yet supply (BAM's quarterly survey of experts has no downloadable series).</p>"
+        "Expectations are the single most important input in the official framework that BMCE Capital IP cannot yet supply (BAM's quarterly survey of experts has no downloadable series).</p>"
         "<h4>2.4 The three-equation (New Keynesian) core</h4>"
         "<p>Modern inflation-targeting central banks reason with three relationships. Each is simplified here to its essential logic.</p>"
         "<p><b>(1) Demand: the IS curve.</b> Output relative to its potential depends on its own recent past, on the real interest rate relative to neutral, and on foreign demand:</p>"
@@ -96,7 +96,7 @@ def part1():
         "<p>What matters for spending is the cost of money after inflation. The Fisher relation says nominal rate &asymp; real rate + expected inflation, so:</p>"
         + eq("real rate = nominal rate &minus; inflation")
         + "<p>A high real rate makes borrowing expensive and saving rewarding, which <b>reduces</b> demand (restrictive policy). A low or negative real rate does the opposite (accommodative policy). "
-          "In Data Lab the real rate series is the BAM key rate minus <b>core</b> inflation (excluding volatile food and energy), the variable BAM itself names in its policy block. "
+          "In BMCE Capital IP the real rate series is the BAM key rate minus <b>core</b> inflation (excluding volatile food and energy), the variable BAM itself names in its policy block. "
           "It fell to about &minus;6 points in early 2023, which means policy was still stimulative in real terms even while the nominal rate was being raised: the nominal rate alone would have told the wrong story.</p>"
         "<h4>2.6 What is specific to Morocco</h4>"
         "<ul>"
@@ -129,8 +129,8 @@ def part1():
         "<h4>4.1 Why theory is needed at all</h4>"
         "<p>With about one to two usable variables, the data alone cannot choose among dozens of candidate inputs: a variable can look predictive purely by luck (section 6). "
         "Theory acts as <b>prior information</b>. It reduces the search from 'any of 60 series' to 'one per block of the economy, with a known expected sign'.</p>"
-        "<h4>4.2 Mapping BAM's blocks to Data Lab series</h4>"
-        + tbl(["Block / role", "Theory variable", "Data Lab series (examples)", "Expected effect on a rate rise"], [
+        "<h4>4.2 Mapping BAM's blocks to BMCE Capital IP series</h4>"
+        + tbl(["Block / role", "Theory variable", "BMCE Capital IP series (examples)", "Expected effect on a rate rise"], [
             ["Inflation gap", "&pi; &minus; &pi;*", "headline and core inflation", "higher inflation: more likely hike"],
             ["Slack / demand", "output gap y", "output-gap reconstructions, GDP, unemployment, industrial production, business climate", "positive gap: more likely hike"],
             ["Real policy stance", "r &minus; r*", "real rate (key rate minus core inflation)", "very high real rate: room to cut; very low: pressure to hike"],

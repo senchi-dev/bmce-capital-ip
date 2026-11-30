@@ -402,7 +402,7 @@ NARRATIVES = {
         "**Une volatilité extrême.** C'est la signature du graphe. D'une campagne à l'autre, la "
         "récolte varie du simple au triple : environ **105 millions de quintaux** lors des bonnes "
         "années (2017, 2018, 2021) contre **32 à 35 millions** lors des années de sécheresse (2020, "
-        "2022, 2024). Aucune autre série de Data Lab n'oscille autant.\n\n"
+        "2022, 2024). Aucune autre série de BMCE Capital IP n'oscille autant.\n\n"
         "**Pourquoi ça compte pour la macro.** L'agriculture pèse lourd dans le PIB marocain et emploie "
         "une grande part de la population active. Comme la récolte dépend presque entièrement de la "
         "**pluviométrie**, une mauvaise campagne céréalière suffit à faire plonger la croissance du "

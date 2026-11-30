@@ -798,13 +798,13 @@ HTML = r"""<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Data Lab</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300294D'/%3E%3Ctext x='16' y='21' font-family='Arial,sans-serif' font-size='14' font-weight='bold' fill='white' text-anchor='middle'%3EDL%3C/text%3E%3C/svg%3E">
+<title>BMCE Capital IP</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300294D'/%3E%3Ctext x='16' y='21' font-family='Arial,sans-serif' font-size='14' font-weight='bold' fill='white' text-anchor='middle'%3EIP%3C/text%3E%3C/svg%3E">
 <meta name="theme-color" content="#00294D">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
-<meta name="description" content="Data Lab, an internship research project tracking the inputs behind Bank Al-Maghrib's monetary policy decisions. Not an official BMCE Capital publication.">
+<meta name="description" content="BMCE Capital IP, an internship research project tracking the inputs behind Bank Al-Maghrib's monetary policy decisions. Not an official BMCE Capital publication.">
 <style>
   :root{
     --bg:#F3F6FA; --panel:#FFFFFF; --ink:#00294D; --muted:#5E7189; --line:#DCE4EC;
@@ -1155,6 +1155,51 @@ HTML = r"""<!doctype html>
   .hero-disc{ margin:38px 0 0; font-size:12.5px; line-height:1.55; color:var(--muted); max-width:72ch; }
   .page .m-kicker::before{ box-shadow:0 0 0 1.5px var(--ink); }
   .head h2, .page .m-title, .sec-hd{ color:var(--ink); }
+
+  @media (max-width:560px){ #dock .mk-l{ display:none; } }
+  /* ===== Pricer obligataire ===== */
+  #pricer{ max-width:1180px; }
+  .pr-grid{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); gap:24px; align-items:start; margin:8px 0 20px; }
+  .pr-form{ background:var(--panel); border:1px solid var(--line); border-radius:28px; padding:26px; display:grid; grid-template-columns:1fr 1fr; gap:16px 18px; }
+  .pr-f.full{ grid-column:1 / -1; }
+  .pr-f label{ display:block; font-size:12.5px; font-weight:700; color:var(--muted); margin-bottom:7px; }
+  .pr-f input{ width:100%; font:inherit; font-size:16px; color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:14px; padding:11px 14px; font-variant-numeric:tabular-nums; }
+  .pr-f input:focus{ outline:none; border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft); }
+  .pr-f small{ display:block; font-size:12px; color:var(--muted); margin-top:6px; line-height:1.45; }
+  .pr-f .seg{ display:flex; flex-wrap:wrap; }
+  .pr-out{ background:var(--navy); color:#FFFFFF; border-radius:28px; padding:30px; position:sticky; top:20px;
+           --ink:#FFFFFF; --muted:rgba(255,255,255,.66); --line:rgba(255,255,255,.16); transition:opacity .2s; }
+  .pr-out.pr-dim{ opacity:.55; }
+  .pr-lab{ font-size:13px; font-weight:700; color:var(--muted); }
+  .pr-price{ font-family:var(--display); font-weight:740; font-size:clamp(38px,4.8vw,64px); letter-spacing:-.02em; line-height:1.05; margin:8px 0 6px; font-variant-numeric:tabular-nums; }
+  .pr-pct{ font-size:16px; color:var(--muted); margin-bottom:20px; }
+  .pr-badge{ display:inline-flex; gap:8px; align-items:center; background:rgba(255,255,255,.12); border-radius:999px; padding:8px 15px; font-size:13.5px; margin-bottom:18px; }
+  .pr-badge b{ color:#7CC8FF; }
+  .pr-kv{ display:grid; grid-template-columns:1fr 1fr; gap:0 22px; margin:0; }
+  .pr-kv div{ border-top:1px solid var(--line); padding:11px 0; }
+  .pr-kv dt{ font-size:12px; color:var(--muted); }
+  .pr-kv dd{ margin:3px 0 0; font-size:17px; font-weight:700; font-variant-numeric:tabular-nums; }
+  .pr-small{ display:block; font-size:12px; font-weight:400; color:var(--muted); margin-top:2px; }
+  .pr-err{ margin-top:16px; background:#FDECEA; color:#8A1C12; border-radius:14px; padding:12px 16px; font-size:14px; line-height:1.5; }
+  .pr-sec{ margin-top:64px; }
+  .pr-sec h3{ font-family:var(--display); font-size:clamp(24px,3vw,38px); letter-spacing:-.02em; font-weight:740; margin:0 0 14px; }
+  .pr-sec p, .pr-sec li{ font-size:15px; line-height:1.7; max-width:74ch; }
+  .pr-sec li{ margin-bottom:8px; }
+  .pr-vals{ color:var(--muted); }
+  .pr-curve{ background:var(--panel); border:1px solid var(--line); border-radius:24px; padding:16px 14px 6px; margin-bottom:14px; }
+  .pr-curve svg{ width:100%; height:auto; display:block; }
+  .th-tbl tr.on td{ background:var(--accent-soft); font-weight:700; }
+  .th-tbl tr.pr-tot td{ font-weight:800; border-top:2px solid var(--ink); }
+  .th-tbl td{ font-variant-numeric:tabular-nums; }
+  @media (max-width:900px){ .pr-grid{ grid-template-columns:1fr; } .pr-out{ position:static; } }
+  @media (max-width:560px){ .pr-form{ grid-template-columns:1fr; } .pr-kv{ grid-template-columns:1fr; } }
+
+  /* Correctif : approche trop serree sur les grands titres (lettres qui se chevauchaient) */
+  .hero-h{ letter-spacing:-.025em; line-height:1.02; }
+  .hero-num{ letter-spacing:-.02em; line-height:.95; }
+  .head h2, .page .m-title{ letter-spacing:-.022em; line-height:1.04; }
+  .ix-sec h3, .sec-hd, .th-sec h3{ letter-spacing:-.018em; }
+  .stat b{ letter-spacing:-.02em; }
 </style>
 </head>
 <body>
@@ -1202,10 +1247,11 @@ HTML = r"""<!doctype html>
     <section id="recruiters" class="page"></section>
     <section id="correlation" class="page"></section>
     <section id="theory" class="page"></section>
+    <section id="pricer" class="page"></section>
     <div class="controls" id="controls">
       <div class="seg" id="gran"></div>
       <button class="btn" id="exp-series"></button>
-      <a class="btn" id="exp-matrix" href="features.csv" download="data-lab-features.csv"></a>
+      <a class="btn" id="exp-matrix" href="features.csv" download="bmce-capital-ip-features.csv"></a>
     </div>
     <div class="controls" id="cmpbar">
       <span class="ctl-lab" id="lab-transform"></span>
@@ -1246,6 +1292,8 @@ const CORR_FR = __CORR__;
 const CORR_EN = __CORR_EN__;
 const THEORY_FR = __THEORY_FR__;
 const THEORY_EN = __THEORY_EN__;
+const CURVE = __CURVE__;
+/*__PRICER__*/
 function C(){ return LANG==="en" ? CORR_EN : CORR_FR; }
 let LANG = (function(){ try{ return localStorage.getItem("dl_lang")==="en" ? "en" : "fr"; }catch(e){ return "fr"; } })();
 function D(){ return LANG==="en" ? DATA_EN : DATA_FR; }
@@ -1266,6 +1314,7 @@ const UI = {
   navCorrelation: {fr:"Analyse de corrélation", en:"Correlation analysis"},
   navTheory: {fr:"Théorie du modèle", en:"Model theory"},
   navIndex: {fr:"Indicateurs", en:"Indicators"},
+  navPricer: {fr:"Pricer obligataire", en:"Bond pricer"},
   topTag: {fr:"Projet de recherche de stage", en:"Internship research project"},
   searchPh: {fr:"Chercher un indicateur", en:"Search an indicator"},
   closeTitle: {fr:"Fermer", en:"Close"},
@@ -1585,8 +1634,10 @@ function buildNav(){
   const dock=document.getElementById("dock-items"); dock.innerHTML="";
   const add=(id,cls,label,fn,title)=>{ const b=document.createElement("button"); b.id=id; if(cls) b.className=cls;
     b.textContent=label; if(title) b.title=title; b.onclick=fn; dock.appendChild(b); };
-  add("nav-home","mark","Data Lab.",()=>selectMission(),t("navHome"));
+  add("nav-home","mark","BMCE Capital IP",()=>selectMission(),t("navHome"));
   add("nav-index","",t("navIndex"),()=>openIndex());
+  add("nav-pricer","",t("navPricer"),()=>selectPricer());
+  document.getElementById("nav-home").innerHTML='<span class="mk-l">BMCE Capital </span>IP';
   add("nav-correlation","",t("navCorrelation"),()=>selectCorrelation());
   add("nav-theory","",t("navTheory"),()=>selectTheory());
   add("nav-supervisor","",t("navSupervisor"),()=>selectSupervisor());
@@ -1635,7 +1686,7 @@ function stepSeries(d){
 }
 function syncNav(){
   document.querySelectorAll("#ix-body .ix-item").forEach(b=>b.classList.toggle("active", b.dataset.id===state.id && state.view==="series"));
-  const map={mission:"nav-home", supervisor:"nav-supervisor", recruiters:"nav-recruiters", correlation:"nav-correlation", theory:"nav-theory", series:"nav-index"};
+  const map={mission:"nav-home", supervisor:"nav-supervisor", recruiters:"nav-recruiters", correlation:"nav-correlation", theory:"nav-theory", pricer:"nav-pricer", series:"nav-index"};
   for(const v in map){ const el=document.getElementById(map[v]); if(el) el.classList.toggle("active", state.view===v); }
 }
 function showView(view){   // "mission" | "supervisor" | "recruiters" | "correlation" | "theory" | "series"
@@ -1646,6 +1697,7 @@ function showView(view){   // "mission" | "supervisor" | "recruiters" | "correla
   document.getElementById("recruiters").style.display = view==="recruiters"?"block":"none";
   document.getElementById("correlation").style.display = view==="correlation"?"block":"none";
   document.getElementById("theory").style.display = view==="theory"?"block":"none";
+  document.getElementById("pricer").style.display = view==="pricer"?"block":"none";
   for(const el of ["head","definition","controls","cmpbar","card","stats-hd","stats","statstable","ana-hd","analysis","foot"])
     document.getElementById(el).style.display = view==="series"?"":"none";
   window.scrollTo(0,0);
@@ -1660,6 +1712,7 @@ function selectMission(){ state.view="mission"; syncNav(); clearHead(); renderMi
 function selectSupervisor(){ state.view="supervisor"; syncNav(); clearHead(); renderSupervisor(); showView("supervisor"); }
 function selectRecruiters(){ state.view="recruiters"; syncNav(); clearHead(); renderRecruiters(); showView("recruiters"); }
 function selectCorrelation(){ state.view="correlation"; syncNav(); clearHead(); renderCorrelation(); showView("correlation"); }
+function selectPricer(){ state.view="pricer"; syncNav(); clearHead(); renderPricer(); showView("pricer"); }
 function selectTheory(){ state.view="theory"; syncNav(); clearHead(); renderTheory(); showView("theory"); const m=document.querySelector("main"); if(m) m.scrollTop=0; }
 // Granularites autorisees selon la frequence NATIVE de la serie
 const FREQ_GRANS = { M:["M","Q","Y"], Q:["Q","Y"], A:["Y"] };
@@ -1898,7 +1951,7 @@ function renderSupervisor(){
   const body = fr ? `
       <div class="m-source">
         <div class="m-source-hd">Le contexte</div>
-        <p>Ce Data Lab est le livrable de l'exercice que vous m'avez confié sur le desk Rates de BMCE Capital Markets : « choisir les inputs de la décision de politique monétaire de Bank Al-Maghrib ». Il documente chaque étape, de la donnée brute jusqu'à l'analyse, pour que le raisonnement soit vérifiable de bout en bout.</p>
+        <p>BMCE Capital IP est le livrable de l'exercice que vous m'avez confié sur le desk Rates de BMCE Capital Markets : « choisir les inputs de la décision de politique monétaire de Bank Al-Maghrib ». Il documente chaque étape, de la donnée brute jusqu'à l'analyse, pour que le raisonnement soit vérifiable de bout en bout.</p>
         <p><b>À savoir avant de le lire :</b> ce site est construit avec l'aide de Claude (IA), utilisé comme coach et facilitateur technique, pour le sourcing des données et le code du site. Je n'aurais pas pu construire seul cette partie technique. C'est un projet où j'apprends activement, pas une démonstration de compétences techniques que je maîtriserais déjà seul.</p>
       </div>
       <div class="m-steps">
@@ -1918,7 +1971,7 @@ function renderSupervisor(){
       <p class="m-hint">Toutes les séries, définitions et sources sont accessibles depuis l'index des indicateurs, en bas de page.</p>` : `
       <div class="m-source">
         <div class="m-source-hd">Context</div>
-        <p>This Data Lab is the deliverable for the exercise assigned to me on the Rates desk at BMCE Capital Markets: "choose the inputs behind Bank Al-Maghrib's monetary policy decision." It documents every step, from raw data to analysis, so the reasoning can be checked end to end.</p>
+        <p>BMCE Capital IP is the deliverable for the exercise assigned to me on the Rates desk at BMCE Capital Markets: "choose the inputs behind Bank Al-Maghrib's monetary policy decision." It documents every step, from raw data to analysis, so the reasoning can be checked end to end.</p>
         <p><b>Worth knowing before reading on:</b> this site is built with the help of Claude (AI), used as a coach and technical facilitator, for data sourcing and the site's code. I could not have built this technical side on my own. This is a project I am actively learning from, not a showcase of technical skills I already master solo.</p>
       </div>
       <div class="m-steps">
@@ -2116,6 +2169,7 @@ function setLang(lang){
   else if(state.view==="recruiters") renderRecruiters();
   else if(state.view==="correlation") renderCorrelation();
   else if(state.view==="theory") renderTheory();
+  else if(state.view==="pricer") renderPricer();
   else if(state.view==="series" && state.id){ refresh(); }
 }
 document.getElementById("langtoggle").addEventListener("click",e=>{
@@ -2303,6 +2357,48 @@ def translate_taxonomy(taxo):
     return out
 
 
+def load_courbe_bam():
+    """Courbe de reference des bons du Tresor (BAM, page publique). Dernier jour ouvre disponible,
+    sinon dernier cache data/courbe_bam_latest.json. Points : echeance, taux (%), date de valeur."""
+    import html as _h
+    import re as _re
+    from datetime import date as _d, timedelta as _td
+    cache = DATADIR / "courbe_bam_latest.json"
+    url = ("https://www.bkam.ma/fr/Marches/Principaux-indicateurs/Marche-obligataire/Marche-des-bons-de-tresor/"
+           "Marche-secondaire/Taux-de-reference-des-bons-du-tresor")
+    for k in range(0, 15):
+        jour = _d.today() - _td(days=k)
+        if jour.weekday() >= 5:
+            continue
+        try:
+            r = requests.get(url, params={"date": jour.strftime("%d/%m/%Y"), "block": "e1d6b9bbf87f86f8ba53e8518e882982"},
+                             headers={"User-Agent": "Mozilla/5.0"}, timeout=15)
+            m = _re.search(r'<table[^>]*dynamic_contents_ref_12.*?</table>', r.text, _re.S)
+            if not m:
+                continue
+            pts = []
+            for row in _re.findall(r"<tr[^>]*>(.*?)</tr>", m.group(0), _re.S):
+                cells = [_h.unescape(_re.sub(r"<[^>]+>", "", c)).replace("\xa0", " ").strip()
+                         for c in _re.findall(r"<td[^>]*>(.*?)</td>", row, _re.S)]
+                if len(cells) < 4 or cells[0] == "Total":
+                    continue
+                num = _re.search(r"-?\d+(?:[.,]\d+)?", cells[2])
+                if not num:
+                    continue
+                pts.append({"echeance": cells[0], "taux": float(num.group(0).replace(",", ".")), "date_valeur": cells[3]})
+            if pts:
+                out = {"date": jour.isoformat(), "points": pts}
+                cache.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+                print(f"{'Courbe BAM (pricer)':<30} {len(pts)} points  ({jour.isoformat()})")
+                return out
+        except Exception:
+            continue
+    if cache.exists():
+        print("Courbe BAM : cache utilise")
+        return json.loads(cache.read_text(encoding="utf-8"))
+    return {"date": None, "points": []}
+
+
 def _b64(path):
     import base64
     return base64.b64encode(Path(path).read_bytes()).decode("ascii")
@@ -2336,6 +2432,7 @@ def main():
     corr = analyze_correlations(data)
     corr_en = translate_corr(corr, data_en)
     counts = decision_counts()
+    curve = load_courbe_bam()
     theory = build_theory(counts)
     html = (HTML
             .replace("__DATA__", json.dumps(data, ensure_ascii=False))
@@ -2346,6 +2443,8 @@ def main():
             .replace("__CORR_EN__", json.dumps(corr_en, ensure_ascii=False))
             .replace("__THEORY_FR__", json.dumps(theory["fr"], ensure_ascii=False))
             .replace("__THEORY_EN__", json.dumps(theory["en"], ensure_ascii=False))
+            .replace("__CURVE__", json.dumps(curve, ensure_ascii=False))
+            .replace("/*__PRICER__*/", (ROOT / "pricer.js").read_text(encoding="utf-8"))
             .replace("__LOGO_W__", _b64(ASSETS / "bmce-capital-logo-white.png"))
             .replace("__LOGO_D__", _b64(ASSETS / "bmce-capital-logo-dark.png")))
     FICHIER.write_text(html, encoding="utf-8")

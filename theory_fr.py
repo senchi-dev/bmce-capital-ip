@@ -62,7 +62,7 @@ def part1():
         "<h4>2.2 La théorie quantitative de la monnaie (et pourquoi les banques centrales l'ont quittée)</h4>"
         "<p>Le lien le plus ancien entre monnaie et prix est une identité comptable :</p>"
         + eq("M &middot; V = P &middot; Y")
-        + sym([("M", "masse monétaire (dans Data Lab : M3)"), ("V", "vitesse de circulation : combien de fois une unité de monnaie est dépensée par période"),
+        + sym([("M", "masse monétaire (dans BMCE Capital IP : M3)"), ("V", "vitesse de circulation : combien de fois une unité de monnaie est dépensée par période"),
                ("P", "niveau des prix"), ("Y", "production réelle (PIB réel)")])
         + "<p>En taux de croissance (petites variations), cela donne : <b>inflation &asymp; croissance de la monnaie &minus; croissance de la production réelle + variation de la vitesse</b>. "
           "Les monétaristes (Friedman) en ont conclu que si la vitesse V est stable, la monnaie devrait croître au même rythme que la production réelle, sinon les prix montent : la « règle des k % ». "
@@ -72,7 +72,7 @@ def part1():
         "<p>Ce que ménages, entreprises et négociateurs de salaires <b>anticipent</b> comme inflation influence ce qu'elle devient : les entreprises fixent leurs prix et les salariés leurs revendications avec ces anticipations. "
         "Les anticipations sont <b>ancrées</b> quand les agents croient que la banque centrale ramènera l'inflation vers son objectif, si bien qu'un choc temporaire ne change pas leur comportement. "
         "Quand elles sont ancrées, la banque centrale peut tolérer un pic passager ; sinon elle doit réagir plus fort. "
-        "Les anticipations sont l'input le plus important du cadre officiel que Data Lab ne peut pas encore fournir (l'enquête trimestrielle de BAM auprès des experts n'a pas de série téléchargeable).</p>"
+        "Les anticipations sont l'input le plus important du cadre officiel que BMCE Capital IP ne peut pas encore fournir (l'enquête trimestrielle de BAM auprès des experts n'a pas de série téléchargeable).</p>"
         "<h4>2.4 Le noyau à trois équations (néo-keynésien)</h4>"
         "<p>Les banques centrales modernes à cible d'inflation raisonnent avec trois relations. Chacune est simplifiée ici à sa logique essentielle.</p>"
         "<p><b>(1) La demande : la courbe IS.</b> La production relative à son potentiel dépend de son passé récent, du taux d'intérêt réel par rapport au neutre, et de la demande étrangère :</p>"
@@ -96,7 +96,7 @@ def part1():
         "<p>Ce qui compte pour les dépenses est le coût de l'argent après inflation. La relation de Fisher dit taux nominal &asymp; taux réel + inflation anticipée, donc :</p>"
         + eq("taux réel = taux nominal &minus; inflation")
         + "<p>Un taux réel élevé rend l'emprunt cher et l'épargne rémunératrice, ce qui <b>réduit</b> la demande (politique restrictive). Un taux réel bas ou négatif fait l'inverse (politique accommodante). "
-          "Dans Data Lab, la série de taux réel est le taux directeur de BAM moins l'inflation <b>sous-jacente</b> (hors alimentaire et énergie volatils), la variable que BAM nomme elle-même dans son bloc de politique monétaire. "
+          "Dans BMCE Capital IP, la série de taux réel est le taux directeur de BAM moins l'inflation <b>sous-jacente</b> (hors alimentaire et énergie volatils), la variable que BAM nomme elle-même dans son bloc de politique monétaire. "
           "Elle est tombée à environ &minus;6 points début 2023, ce qui signifie que la politique restait stimulante en termes réels alors même que le taux nominal était relevé : le taux nominal seul aurait raconté la mauvaise histoire.</p>"
         "<h4>2.6 Ce qui est propre au Maroc</h4>"
         "<ul>"
@@ -129,8 +129,8 @@ def part1():
         "<h4>4.1 Pourquoi la théorie est nécessaire</h4>"
         "<p>Avec environ une à deux variables utilisables, les données seules ne peuvent pas départager des dizaines d'inputs candidats : une variable peut sembler prédictive par pur hasard (section 6). "
         "La théorie joue le rôle d'<b>information a priori</b>. Elle réduit la recherche de « n'importe laquelle de 60 séries » à « une par bloc de l'économie, avec un signe attendu connu ».</p>"
-        "<h4>4.2 Correspondance entre les blocs de BAM et les séries de Data Lab</h4>"
-        + tbl(["Bloc / rôle", "Variable théorique", "Séries Data Lab (exemples)", "Effet attendu sur une hausse de taux"], [
+        "<h4>4.2 Correspondance entre les blocs de BAM et les séries de BMCE Capital IP</h4>"
+        + tbl(["Bloc / rôle", "Variable théorique", "Séries BMCE Capital IP (exemples)", "Effet attendu sur une hausse de taux"], [
             ["Écart d'inflation", "&pi; &minus; &pi;*", "inflation globale et sous-jacente", "inflation plus haute : hausse plus probable"],
             ["Marge de capacité / demande", "output gap y", "reconstructions de l'output gap, PIB, chômage, production industrielle, climat des affaires", "écart positif : hausse plus probable"],
             ["Orientation réelle de la politique", "r &minus; r*", "taux réel (taux directeur moins inflation sous-jacente)", "taux réel très haut : marge pour baisser ; très bas : pression pour monter"],

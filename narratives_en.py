@@ -363,7 +363,7 @@ NARRATIVES_EN = {
         "Agriculture via the HCP API): total and by type (soft wheat, durum wheat, barley).\n\n"
         "**Extreme volatility.** This is the chart's signature. From one season to the next, the "
         "harvest can vary threefold: around **105 million quintals** in good years (2017, 2018, 2021) "
-        "against **32 to 35 million** in drought years (2020, 2022, 2024). No other series in Data Lab "
+        "against **32 to 35 million** in drought years (2020, 2022, 2024). No other series in BMCE Capital IP "
         "swings this much.\n\n"
         "**Why it matters for the macro picture.** Agriculture weighs heavily in Moroccan GDP and "
         "employs a large share of the labour force. Since the harvest depends almost entirely on "
