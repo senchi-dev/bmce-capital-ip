@@ -42,7 +42,7 @@ def part1():
           "<ul>"
           "<li><b>Un modèle qui répond toujours « statu quo » a raison @@HOLDPCT@@ % du temps.</b> C'est la référence que tout modèle doit battre ; la simple exactitude n'a aucun sens ici.</li>"
           "<li><b>Seulement @@HIKES@@ hausses</b> (une en 2008, trois en 2022-2023). Un modèle à trois classes ne peut pas être estimé honnêtement. Les cibles réalistes sont A ou B.</li>"
-          "<li><b>Les mouvements viennent par séries</b> (deux baisses en 2014, deux en 2020, trois hausses en 2022-2023, trois baisses en 2024). Ce ne sont pas des tirages indépendants, donc l'échantillon effectif est plus petit que le décompte.</li>"
+          "<li><b>Les mouvements viennent par séries</b> (deux baisses en 2014, deux en 2020, trois hausses en 2022-2023, trois baisses entre juin 2024 et mars 2025). Ce ne sont pas des tirages indépendants, donc l'échantillon effectif est plus petit que le décompte.</li>"
           "</ul>"
         + "<h4>1.3 La règle d'horodatage (point-in-time)</h4>"
           "<p>Une prédiction faite « avant la réunion <i>t</i> » ne peut utiliser que l'information <b>publique avant cette réunion</b>. Concrètement, chaque input est lu à la fin du mois précédent, jamais le mois de la réunion, "

@@ -120,9 +120,9 @@ NARRATIVES_EN = {
         "**The 2022-2023 tightening.** Facing inflation, BAM raised the key rate for the first time "
         "since 2008: from 1.50% to **2.00% in September 2022**, **2.50% in December 2022**, then "
         "**3.00% in March 2023**. MONIA tracked every step and peaked around 3%.\n\n"
-        "**The 2024-2025 easing.** With inflation back down, BAM started cutting: from **September "
-        "2024**, three 25bp cuts brought the key rate from 3.00% to **2.25% in March 2025**, a level "
-        "held since. MONIA eased back toward 2.2%.\n\n"
+        "**The 2024-2025 easing.** With inflation back down, BAM started cutting: between **June "
+        "2024** and **March 2025**, three 25bp cuts (June 2024, December 2024, March 2025) brought the key "
+        "rate from 3.00% to **2.25%**, a level held since. MONIA eased back toward 2.2%.\n\n"
         "**The rest of the time**, MONIA only moves by a few basis points. Its small gaps to the key "
         "rate are the real signal to watch: they betray liquidity tensions in the banking system (a "
         "structural deficit that BAM fills through its injections).",
@@ -144,7 +144,7 @@ NARRATIVES_EN = {
         "2022-2023 stays in place, so purchasing power does not recover.\n\n"
         "**For BAM**, the gap between headline and core was used to gauge how much of the shock was "
         "temporary; it is core, the underlying trend, that the Council seeks to bring back toward 2%. "
-        "Its pullback opened the door to the rate-cutting cycle that began in September 2024.",
+        "Its pullback opened the door to the rate-cutting cycle that began in June 2024.",
     "pib":
         "Real GDP growth, year-on-year, measures the pace of the Moroccan economy. Its defining "
         "feature: heavy dependence on **agriculture**, itself dependent on **rainfall**. A good season "
@@ -503,8 +503,8 @@ NARRATIVES_EN = {
         "**The anti-inflation tightening (2022-2023).** Facing the price surge, BAM raised the rate "
         "from 1.50% to 2.00% (Sep. 2022), 2.50% (Dec. 2022) then **3.00%** (Mar. 2023), three "
         "consecutive hikes, the fastest cycle in the series.\n\n"
-        "**The recent easing (2024).** Once inflation eased, three cuts brought the rate back to "
-        "**2.25%** by end-2024, a level held since.\n\n"
+        "**The recent easing (2024-2025).** Once inflation eased, three cuts (June 2024, December 2024, "
+        "March 2025) brought the rate back to **2.25%**, a level held since.\n\n"
         "**What this means for the model.** Out of about **80 meetings since 2006, only ~14 produced "
         "a move** (4 hikes, 10 cuts); everything else was the status quo. The target is therefore "
         "heavily imbalanced: predicting \"status quo\" is correct most of the time, and the real "
@@ -525,11 +525,11 @@ NARRATIVES_EN = {
         "monetary policy **stayed extremely accommodative in real terms** through the entire "
         "inflation peak.\n\n"
         "**Normalisation (2023-2024).** As inflation fell faster than the key rate came down, the "
-        "real rate mechanically climbed back: near zero by late 2024 (0.05 in November).\n\n"
+        "real rate mechanically climbed back: near zero around the turn of 2024-2025 (0.22 in January 2025).\n\n"
         "**The current real tightening.** Since then, the real rate has kept climbing even as BAM cut "
         "its nominal rate to 2.25%: it reached a peak of **3.73 in January 2026** and still stands at "
         "**2.45 in June 2026**. This is the mirror image of the earlier episode: a policy stance that "
-        "looks accommodative (a low, stable nominal rate since 2024) has in fact become **the most "
+        "looks accommodative (a low, stable nominal rate since March 2025) has in fact become **the most "
         "restrictive in real terms of the whole period** covered by this series, because inflation "
         "fell much further than the nominal rate did.\n\n"
         "**For anticipating BAM.** This chart is the antidote to reading the key rate in isolation. A "
@@ -537,5 +537,5 @@ NARRATIVES_EN = {
         "nominal rate already looks low; the same logic, in reverse, explains why BAM took so long to "
         "slow its hikes in 2022.\n\n"
         "**Limitation.** Only available from 2018 onward (the start of the core inflation series "
-        "used), so 102 months, not the 238 months of the raw key rate.",
+        "used), so 102 months, against nearly 20 years of history for the raw key rate.",
 }

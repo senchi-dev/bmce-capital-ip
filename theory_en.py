@@ -42,7 +42,7 @@ def part1():
           "<ul>"
           "<li><b>A model that always says 'hold' is right @@HOLDPCT@@% of the time.</b> This is the baseline any model must beat; plain accuracy is meaningless here.</li>"
           "<li><b>Only @@HIKES@@ hikes</b> (one in 2008, three in 2022-2023). A three-class model cannot be estimated honestly. The realistic targets are A or B.</li>"
-          "<li><b>The moves come in streaks</b> (two cuts in 2014, two in 2020, three hikes in 2022-2023, three cuts in 2024). The events are not independent draws, which makes the effective sample smaller than the count suggests.</li>"
+          "<li><b>The moves come in streaks</b> (two cuts in 2014, two in 2020, three hikes in 2022-2023, three cuts between June 2024 and March 2025). The events are not independent draws, which makes the effective sample smaller than the count suggests.</li>"
           "</ul>"
         + "<h4>1.3 The timing rule (point-in-time)</h4>"
           "<p>A prediction made 'before meeting <i>t</i>' may only use information that was <b>public before that meeting</b>. Concretely, every input is read at the previous month-end, never the meeting month, "

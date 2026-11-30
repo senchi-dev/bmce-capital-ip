@@ -135,9 +135,9 @@ NARRATIVES = {
         "**Le resserrement 2022-2023.** Face à l'inflation, BAM remonte le directeur pour la première "
         "fois depuis 2008 : de 1,50 % à **2,00 % en septembre 2022**, **2,50 % en décembre 2022**, "
         "puis **3,00 % en mars 2023**. MONIA suit chaque marche et culmine autour de 3 %.\n\n"
-        "**L'assouplissement 2024-2025.** L'inflation retombée, BAM enclenche des baisses : à partir "
-        "de **septembre 2024**, trois coupes de 25 points de base ramènent le directeur de 3,00 % à "
-        "**2,25 % en mars 2025**, niveau tenu depuis. MONIA redescend vers 2,2 %.\n\n"
+        "**L'assouplissement 2024-2025.** L'inflation retombée, BAM enclenche des baisses : entre "
+        "**juin 2024** et **mars 2025**, trois coupes de 25 points de base (juin 2024, décembre 2024, mars 2025) "
+        "ramènent le directeur de 3,00 % à **2,25 %**, niveau tenu depuis. MONIA redescend vers 2,2 %.\n\n"
         "**Le reste du temps**, MONIA ne bouge que de quelques points de base. Ses petits écarts au "
         "directeur sont le vrai signal à surveiller : ils trahissent des tensions de liquidité dans "
         "le système bancaire (déficit structurel que BAM comble par ses injections).",
@@ -162,7 +162,7 @@ NARRATIVES = {
         "reconstitue pas.\n\n"
         "**Pour BAM**, l'écart entre globale et core a servi à jauger la part temporaire du choc ; "
         "c'est la core, la tendance de fond, que le Conseil cherche à ramener vers 2 %. Son reflux a "
-        "ouvert la voie au cycle de baisse des taux entamé en septembre 2024.",
+        "ouvert la voie au cycle de baisse des taux entamé en juin 2024.",
     "pib":
         "La croissance du PIB réel en glissement annuel mesure le rythme de l'économie marocaine. Sa "
         "particularité : une forte dépendance à l'**agriculture**, elle-même dépendante de la "
@@ -550,8 +550,8 @@ NARRATIVES = {
         "**Le resserrement anti-inflation (2022-2023).** Face à la flambée des prix, BAM remonte de "
         "1,50 % à 2,00 % (sept. 2022), 2,50 % (déc. 2022) puis **3,00 %** (mars 2023), trois hausses "
         "consécutives, le cycle le plus rapide de la série.\n\n"
-        "**La détente récente (2024).** Une fois l'inflation refluée, trois baisses ramènent le taux à "
-        "**2,25 %** fin 2024, niveau tenu depuis.\n\n"
+        "**La détente récente (2024-2025).** Une fois l'inflation refluée, trois baisses (juin 2024, "
+        "décembre 2024, mars 2025) ramènent le taux à **2,25 %**, niveau tenu depuis.\n\n"
         "**Ce que ça dit pour le modèle.** Sur environ **80 réunions depuis 2006, seules ~14 ont donné "
         "un mouvement** (4 hausses, 10 baisses) ; tout le reste est du statu quo. La cible est donc "
         "très déséquilibrée : prédire « statu quo » est juste la plupart du temps, et la vraie "
@@ -572,12 +572,12 @@ NARRATIVES = {
         "Autrement dit, malgré des hausses spectaculaires en apparence, la politique monétaire "
         "**restait extrêmement accommodante en termes réels** pendant tout le pic inflationniste.\n\n"
         "**La normalisation (2023-2024).** À mesure que l'inflation reflue plus vite que le taux "
-        "directeur ne baisse, le taux réel remonte mécaniquement : retour proche de zéro fin 2024 "
-        "(0,05 en novembre).\n\n"
+        "directeur ne baisse, le taux réel remonte mécaniquement : retour proche de zéro entre fin 2024 et début 2025 "
+        "(0,22 en janvier 2025).\n\n"
         "**Le resserrement réel actuel.** Depuis, le taux réel continue de grimper alors même que BAM a "
         "baissé son taux nominal à 2,25 % : il atteint un sommet de **3,73 en janvier 2026** et se "
         "situe encore à **2,45 en juin 2026**. C'est le mouvement inverse du précédent : la politique "
-        "affichée comme accommodante (taux nominal bas, stable depuis 2024) est en réalité devenue "
+        "affichée comme accommodante (taux nominal bas, stable depuis mars 2025) est en réalité devenue "
         "**la plus restrictive en termes réels de toute la période** couverte par cette série, parce "
         "que l'inflation est retombée beaucoup plus bas que le taux nominal.\n\n"
         "**Pour anticiper BAM.** Ce graphe est l'antidote au piège de lire le taux directeur seul. Un "
@@ -585,5 +585,5 @@ NARRATIVES = {
         "nouvelle baisse du taux nominal, même si celui-ci semble déjà bas ; c'est le même raisonnement "
         "qui, en sens inverse, explique pourquoi BAM a autant tardé à ralentir ses hausses en 2022.\n\n"
         "**Limite.** Disponible seulement depuis 2018 (début de la série d'inflation core utilisée), "
-        "donc 102 mois, pas les 238 mois du taux directeur brut.",
+        "donc 102 mois, contre près de 20 ans d'historique pour le taux directeur brut.",
 }
