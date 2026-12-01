@@ -1,5 +1,7963 @@
 {
 "auction": {
+"2023-06-01": null,
+"2023-06-02": null,
+"2023-06-05": {
+"rows": [
+{
+"allotted": 400.0,
+"bids": 1850.0,
+"coupon": null,
+"limit": 3.1,
+"maturity": "04/12/2023",
+"max": 3.48,
+"min": 3.1,
+"tenor": "26 semaines",
+"wavg": 3.1
+},
+{
+"allotted": null,
+"bids": 550.0,
+"coupon": 3.9,
+"limit": null,
+"maturity": "17/11/2025",
+"max": 100.1,
+"min": 99.84,
+"tenor": "2 ans",
+"wavg": null
+},
+{
+"allotted": 2440.0,
+"bids": 3010.0,
+"coupon": 4.2,
+"limit": 96.45,
+"maturity": "20/06/2033",
+"max": 96.61,
+"min": 96.17,
+"tenor": "10 ans",
+"wavg": 96.54
+},
+{
+"allotted": 885.0,
+"bids": 2175.0,
+"coupon": 4.75,
+"limit": 92.94,
+"maturity": "17/08/2043",
+"max": 93.38,
+"min": 92.83,
+"tenor": "20 ans",
+"wavg": 93.0
+}
+],
+"total": {
+"allotted": 3725.0,
+"bids": 7585.0
+}
+},
+"2023-06-06": null,
+"2023-06-07": null,
+"2023-06-08": null,
+"2023-06-09": null,
+"2023-06-12": {
+"rows": [
+{
+"allotted": 700.0,
+"bids": 1850.0,
+"coupon": null,
+"limit": 3.0,
+"maturity": "11/09/2023",
+"max": 3.48,
+"min": 3.0,
+"tenor": "13 semaines",
+"wavg": 3.0
+},
+{
+"allotted": 600.0,
+"bids": 710.0,
+"coupon": 3.7,
+"limit": 100.17,
+"maturity": "19/08/2024",
+"max": 100.18,
+"min": 100.05,
+"tenor": "52 semaines",
+"wavg": 100.17
+},
+{
+"allotted": null,
+"bids": 680.0,
+"coupon": 3.9,
+"limit": null,
+"maturity": "17/11/2025",
+"max": 99.95,
+"min": 99.83,
+"tenor": "2 ans",
+"wavg": null
+}
+],
+"total": {
+"allotted": 1300.0,
+"bids": 3240.0
+}
+},
+"2023-06-13": null,
+"2023-06-14": null,
+"2023-06-15": null,
+"2023-06-16": null,
+"2023-06-19": {
+"rows": [
+{
+"allotted": null,
+"bids": 1100.0,
+"coupon": null,
+"limit": null,
+"maturity": "18/12/2023",
+"max": 3.5,
+"min": 3.35,
+"tenor": "26 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": null,
+"coupon": 3.7,
+"limit": null,
+"maturity": "19/08/2024",
+"max": null,
+"min": null,
+"tenor": "52 semaines",
+"wavg": null
+},
+{
+"allotted": 2605.0,
+"bids": 4861.1,
+"coupon": 3.9,
+"limit": 98.99,
+"maturity": "17/04/2028",
+"max": 99.01,
+"min": 98.46,
+"tenor": "5 ans",
+"wavg": 99.0
+},
+{
+"allotted": 2500.0,
+"bids": 5949.8,
+"coupon": 4.9,
+"limit": 99.25,
+"maturity": "19/07/2038",
+"max": 99.25,
+"min": 97.35,
+"tenor": "15 ans",
+"wavg": 99.25
+}
+],
+"total": {
+"allotted": 5105.0,
+"bids": 11910.9
+}
+},
+"2023-06-20": null,
+"2023-06-21": null,
+"2023-06-22": null,
+"2023-06-23": null,
+"2023-06-26": {
+"rows": [
+{
+"allotted": 200.0,
+"bids": 4100.0,
+"coupon": null,
+"limit": 2.98,
+"maturity": "25/09/2023",
+"max": 3.02,
+"min": 2.98,
+"tenor": "13 semaines",
+"wavg": 2.98
+},
+{
+"allotted": 400.0,
+"bids": 1300.0,
+"coupon": 3.7,
+"limit": 100.27,
+"maturity": "19/08/2024",
+"max": 100.36,
+"min": 100.21,
+"tenor": "52 semaines",
+"wavg": 100.29
+},
+{
+"allotted": 3725.0,
+"bids": 5566.6,
+"coupon": 3.9,
+"limit": 100.51,
+"maturity": "17/11/2025",
+"max": 100.57,
+"min": 100.16,
+"tenor": "2 ans",
+"wavg": 100.54
+}
+],
+"total": {
+"allotted": 4325.0,
+"bids": 10966.6
+}
+},
+"2023-06-27": null,
+"2023-06-28": null,
+"2023-06-29": null,
+"2023-06-30": null,
+"2023-07-03": {
+"rows": [
+{
+"allotted": null,
+"bids": 500.0,
+"coupon": null,
+"limit": null,
+"maturity": "01/01/2024",
+"max": 3.05,
+"min": 3.05,
+"tenor": "26 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 606.7,
+"coupon": 3.45,
+"limit": null,
+"maturity": "16/02/2026",
+"max": 99.65,
+"min": 99.61,
+"tenor": "2 ans",
+"wavg": null
+},
+{
+"allotted": 2475.0,
+"bids": 5705.0,
+"coupon": 4.3,
+"limit": 99.49,
+"maturity": "19/06/2034",
+"max": 99.58,
+"min": 98.38,
+"tenor": "10 ans",
+"wavg": 99.52
+},
+{
+"allotted": 1699.0,
+"bids": 1960.6,
+"coupon": 4.75,
+"limit": 96.8,
+"maturity": "17/08/2043",
+"max": 97.14,
+"min": 94.27,
+"tenor": "20 ans",
+"wavg": 96.93
+},
+{
+"allotted": 773.0,
+"bids": 1573.0,
+"coupon": 5.5,
+"limit": 100.06,
+"maturity": "16/02/2054",
+"max": 102.74,
+"min": 99.55,
+"tenor": "30 ans",
+"wavg": 100.84
+}
+],
+"total": {
+"allotted": 4947.0,
+"bids": 10345.3
+}
+},
+"2023-07-04": null,
+"2023-07-05": null,
+"2023-07-06": null,
+"2023-07-07": null,
+"2023-07-10": {
+"rows": [
+{
+"allotted": 600.0,
+"bids": 8875.0,
+"coupon": null,
+"limit": 2.95,
+"maturity": "09/10/2023",
+"max": 3.1,
+"min": 2.95,
+"tenor": "13 semaines",
+"wavg": 2.95
+},
+{
+"allotted": 200.0,
+"bids": 400.0,
+"coupon": 3.7,
+"limit": 100.28,
+"maturity": "19/08/2024",
+"max": 100.28,
+"min": 100.26,
+"tenor": "52 semaines",
+"wavg": 100.28
+},
+{
+"allotted": 267.0,
+"bids": 517.0,
+"coupon": 3.45,
+"limit": 99.65,
+"maturity": "16/02/2026",
+"max": 99.7,
+"min": 99.45,
+"tenor": "2 ans",
+"wavg": 99.68
+}
+],
+"total": {
+"allotted": 1067.0,
+"bids": 9792.0
+}
+},
+"2023-07-11": null,
+"2023-07-12": null,
+"2023-07-13": null,
+"2023-07-14": null,
+"2023-07-17": {
+"rows": [
+{
+"allotted": 1200.0,
+"bids": 2300.0,
+"coupon": null,
+"limit": 3.08,
+"maturity": "15/01/2024",
+"max": 3.1,
+"min": 3.08,
+"tenor": "26 semaines",
+"wavg": 3.08
+},
+{
+"allotted": null,
+"bids": 2030.0,
+"coupon": 3.7,
+"limit": null,
+"maturity": "19/08/2024",
+"max": 100.29,
+"min": 100.22,
+"tenor": "52 semaines",
+"wavg": null
+},
+{
+"allotted": 638.2,
+"bids": 838.2,
+"coupon": 3.9,
+"limit": 100.4,
+"maturity": "17/04/2028",
+"max": 100.49,
+"min": 100.0,
+"tenor": "5 ans",
+"wavg": 100.42
+},
+{
+"allotted": 150.0,
+"bids": 370.0,
+"coupon": 4.75,
+"limit": 99.92,
+"maturity": "14/03/2039",
+"max": 99.92,
+"min": 99.54,
+"tenor": "15 ans",
+"wavg": 99.92
+}
+],
+"total": {
+"allotted": 1988.2,
+"bids": 5538.2
+}
+},
+"2023-07-18": null,
+"2023-07-19": null,
+"2023-07-20": null,
+"2023-07-21": null,
+"2023-07-24": {
+"rows": [
+{
+"allotted": null,
+"bids": 1700.0,
+"coupon": null,
+"limit": null,
+"maturity": "23/10/2023",
+"max": 3.05,
+"min": 2.94,
+"tenor": "13 semaines",
+"wavg": null
+},
+{
+"allotted": 1500.0,
+"bids": 2700.0,
+"coupon": 3.7,
+"limit": 100.29,
+"maturity": "19/08/2024",
+"max": 100.29,
+"min": 100.21,
+"tenor": "52 semaines",
+"wavg": 100.29
+},
+{
+"allotted": null,
+"bids": 100.0,
+"coupon": 3.45,
+"limit": null,
+"maturity": "16/02/2026",
+"max": 99.48,
+"min": 99.39,
+"tenor": "2 ans",
+"wavg": null
+}
+],
+"total": {
+"allotted": 1500.0,
+"bids": 4500.0
+}
+},
+"2023-07-25": null,
+"2023-07-26": null,
+"2023-07-27": null,
+"2023-07-28": null,
+"2023-07-31": {
+"rows": [
+{
+"allotted": null,
+"bids": 950.0,
+"coupon": null,
+"limit": null,
+"maturity": "29/01/2024",
+"max": 3.1,
+"min": 3.07,
+"tenor": "26 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 700.0,
+"coupon": 3.45,
+"limit": null,
+"maturity": "16/02/2026",
+"max": 99.69,
+"min": 99.57,
+"tenor": "2 ans",
+"wavg": null
+},
+{
+"allotted": 1730.0,
+"bids": 3263.0,
+"coupon": 4.3,
+"limit": 99.83,
+"maturity": "19/06/2034",
+"max": 99.93,
+"min": 99.29,
+"tenor": "10 ans",
+"wavg": 99.9
+},
+{
+"allotted": 335.0,
+"bids": 455.0,
+"coupon": 4.75,
+"limit": 97.02,
+"maturity": "17/08/2043",
+"max": 97.02,
+"min": 96.93,
+"tenor": "20 ans",
+"wavg": 97.02
+}
+],
+"total": {
+"allotted": 2065.0,
+"bids": 5368.0
+}
+},
+"2023-08-01": null,
+"2023-08-02": null,
+"2023-08-03": null,
+"2023-08-04": null,
+"2023-08-07": {
+"rows": [
+{
+"allotted": 200.0,
+"bids": 650.0,
+"coupon": null,
+"limit": 2.94,
+"maturity": "06/11/2023",
+"max": 3.05,
+"min": 2.94,
+"tenor": "13 semaines",
+"wavg": 2.94
+},
+{
+"allotted": 1100.0,
+"bids": 1200.0,
+"coupon": 3.3,
+"limit": 99.86,
+"maturity": "19/11/2024",
+"max": 99.89,
+"min": 99.81,
+"tenor": "52 semaines",
+"wavg": 99.86
+},
+{
+"allotted": null,
+"bids": 791.1,
+"coupon": 3.45,
+"limit": null,
+"maturity": "16/02/2026",
+"max": 99.7,
+"min": 99.51,
+"tenor": "2 ans",
+"wavg": null
+}
+],
+"total": {
+"allotted": 1300.0,
+"bids": 2641.1
+}
+},
+"2023-08-08": null,
+"2023-08-09": null,
+"2023-08-10": null,
+"2023-08-11": null,
+"2023-08-14": null,
+"2023-08-15": {
+"rows": [
+{
+"allotted": null,
+"bids": 550.0,
+"coupon": null,
+"limit": null,
+"maturity": "13/02/2024",
+"max": 3.15,
+"min": 3.04,
+"tenor": "26 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 1700.0,
+"coupon": 3.3,
+"limit": null,
+"maturity": "19/11/2024",
+"max": 99.91,
+"min": 99.82,
+"tenor": "52 semaines",
+"wavg": null
+},
+{
+"allotted": 200.0,
+"bids": 648.0,
+"coupon": 3.9,
+"limit": 100.49,
+"maturity": "17/04/2028",
+"max": 100.49,
+"min": 100.34,
+"tenor": "5 ans",
+"wavg": 100.49
+},
+{
+"allotted": 2390.0,
+"bids": 3169.0,
+"coupon": 4.75,
+"limit": 100.61,
+"maturity": "14/03/2039",
+"max": 101.17,
+"min": 100.08,
+"tenor": "15 ans",
+"wavg": 100.76
+}
+],
+"total": {
+"allotted": 2590.0,
+"bids": 6067.0
+}
+},
+"2023-08-16": null,
+"2023-08-17": null,
+"2023-08-18": null,
+"2023-08-21": null,
+"2023-08-22": {
+"rows": [
+{
+"allotted": null,
+"bids": 700.0,
+"coupon": null,
+"limit": null,
+"maturity": "21/11/2023",
+"max": 2.99,
+"min": 2.94,
+"tenor": "13 semaines",
+"wavg": null
+},
+{
+"allotted": 1330.0,
+"bids": 1330.0,
+"coupon": 3.3,
+"limit": 99.88,
+"maturity": "19/11/2024",
+"max": 99.9,
+"min": 99.88,
+"tenor": "52 semaines",
+"wavg": 99.88
+},
+{
+"allotted": null,
+"bids": 1000.0,
+"coupon": 3.45,
+"limit": null,
+"maturity": "16/02/2026",
+"max": 99.71,
+"min": 99.6,
+"tenor": "2 ans",
+"wavg": null
+}
+],
+"total": {
+"allotted": 1330.0,
+"bids": 3030.0
+}
+},
+"2023-08-23": null,
+"2023-08-24": null,
+"2023-08-25": null,
+"2023-08-28": {
+"rows": [
+{
+"allotted": null,
+"bids": 1000.0,
+"coupon": null,
+"limit": null,
+"maturity": "27/11/2023",
+"max": 3.05,
+"min": 2.94,
+"tenor": "13 semaines",
+"wavg": null
+},
+{
+"allotted": 710.0,
+"bids": 910.0,
+"coupon": 3.3,
+"limit": 99.88,
+"maturity": "19/11/2024",
+"max": 99.88,
+"min": 99.82,
+"tenor": "52 semaines",
+"wavg": 99.88
+},
+{
+"allotted": null,
+"bids": 1050.0,
+"coupon": 3.45,
+"limit": null,
+"maturity": "16/02/2026",
+"max": 99.71,
+"min": 99.6,
+"tenor": "2 ans",
+"wavg": null
+}
+],
+"total": {
+"allotted": 710.0,
+"bids": 2960.0
+}
+},
+"2023-08-29": null,
+"2023-08-30": null,
+"2023-08-31": null,
+"2023-09-01": null,
+"2023-09-04": {
+"rows": [
+{
+"allotted": 400.0,
+"bids": 1500.0,
+"coupon": null,
+"limit": 3.05,
+"maturity": "04/03/2024",
+"max": 3.08,
+"min": 3.05,
+"tenor": "26 semaines",
+"wavg": 3.05
+},
+{
+"allotted": 274.9,
+"bids": 1024.9,
+"coupon": 3.45,
+"limit": 99.73,
+"maturity": "16/02/2026",
+"max": 99.75,
+"min": 99.6,
+"tenor": "2 ans",
+"wavg": 99.73
+},
+{
+"allotted": 1443.0,
+"bids": 2253.0,
+"coupon": 4.3,
+"limit": 100.03,
+"maturity": "19/06/2034",
+"max": 100.42,
+"min": 99.68,
+"tenor": "10 ans",
+"wavg": 100.19
+},
+{
+"allotted": 430.0,
+"bids": 765.0,
+"coupon": 4.75,
+"limit": 97.3,
+"maturity": "17/08/2043",
+"max": 98.01,
+"min": 97.0,
+"tenor": "20 ans",
+"wavg": 97.43
+}
+],
+"total": {
+"allotted": 2547.9,
+"bids": 5542.9
+}
+},
+"2023-09-05": null,
+"2023-09-06": null,
+"2023-09-07": null,
+"2023-09-08": null,
+"2023-09-11": {
+"rows": [
+{
+"allotted": 450.0,
+"bids": 2200.0,
+"coupon": null,
+"limit": 2.94,
+"maturity": "11/12/2023",
+"max": 3.3,
+"min": 2.94,
+"tenor": "13 semaines",
+"wavg": 2.94
+},
+{
+"allotted": 1850.0,
+"bids": 1850.0,
+"coupon": 3.3,
+"limit": 99.88,
+"maturity": "19/11/2024",
+"max": 99.91,
+"min": 99.88,
+"tenor": "52 semaines",
+"wavg": 99.9
+},
+{
+"allotted": 200.0,
+"bids": 950.0,
+"coupon": 3.45,
+"limit": 99.74,
+"maturity": "16/02/2026",
+"max": 99.74,
+"min": 99.55,
+"tenor": "2 ans",
+"wavg": 99.74
+}
+],
+"total": {
+"allotted": 2500.0,
+"bids": 5000.0
+}
+},
+"2023-09-12": null,
+"2023-09-13": null,
+"2023-09-14": null,
+"2023-09-15": null,
+"2023-09-18": {
+"rows": [
+{
+"allotted": null,
+"bids": 550.0,
+"coupon": null,
+"limit": null,
+"maturity": "18/03/2024",
+"max": 3.15,
+"min": 3.05,
+"tenor": "26 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 300.0,
+"coupon": 3.3,
+"limit": null,
+"maturity": "19/11/2024",
+"max": 99.88,
+"min": 99.86,
+"tenor": "52 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 300.0,
+"coupon": 3.9,
+"limit": null,
+"maturity": "17/04/2028",
+"max": 100.36,
+"min": 100.21,
+"tenor": "5 ans",
+"wavg": null
+},
+{
+"allotted": 1124.5,
+"bids": 1124.5,
+"coupon": 4.75,
+"limit": 100.67,
+"maturity": "14/03/2039",
+"max": 100.83,
+"min": 100.67,
+"tenor": "15 ans",
+"wavg": 100.79
+}
+],
+"total": {
+"allotted": 1124.5,
+"bids": 2274.5
+}
+},
+"2023-09-19": null,
+"2023-09-20": null,
+"2023-09-21": null,
+"2023-09-22": null,
+"2023-09-25": {
+"rows": [
+{
+"allotted": null,
+"bids": 100.0,
+"coupon": null,
+"limit": null,
+"maturity": "25/12/2023",
+"max": 3.05,
+"min": 3.05,
+"tenor": "13 semaines",
+"wavg": null
+},
+{
+"allotted": 4000.0,
+"bids": 5060.0,
+"coupon": 3.3,
+"limit": 99.91,
+"maturity": "19/11/2024",
+"max": 99.92,
+"min": 99.88,
+"tenor": "52 semaines",
+"wavg": 99.92
+},
+{
+"allotted": 1050.0,
+"bids": 1400.0,
+"coupon": 3.45,
+"limit": 99.74,
+"maturity": "16/02/2026",
+"max": 99.79,
+"min": 99.6,
+"tenor": "2 ans",
+"wavg": 99.77
+}
+],
+"total": {
+"allotted": 5050.0,
+"bids": 6560.0
+}
+},
+"2023-09-26": null,
+"2023-09-27": null,
+"2023-09-28": null,
+"2023-09-29": null,
+"2023-10-02": {
+"rows": [
+{
+"allotted": null,
+"bids": 350.0,
+"coupon": null,
+"limit": null,
+"maturity": "01/04/2024",
+"max": 3.1,
+"min": 3.02,
+"tenor": "26 semaines",
+"wavg": null
+},
+{
+"allotted": 500.0,
+"bids": 1200.0,
+"coupon": 3.45,
+"limit": 99.78,
+"maturity": "16/02/2026",
+"max": 99.78,
+"min": 99.73,
+"tenor": "2 ans",
+"wavg": 99.78
+},
+{
+"allotted": 1480.0,
+"bids": 4220.0,
+"coupon": 4.3,
+"limit": 100.07,
+"maturity": "19/06/2034",
+"max": 100.35,
+"min": 99.48,
+"tenor": "10 ans",
+"wavg": 100.24
+},
+{
+"allotted": 730.0,
+"bids": 1200.0,
+"coupon": 4.75,
+"limit": 97.75,
+"maturity": "17/08/2043",
+"max": 98.12,
+"min": 97.43,
+"tenor": "20 ans",
+"wavg": 97.86
+},
+{
+"allotted": 760.0,
+"bids": 1320.0,
+"coupon": 5.5,
+"limit": 100.75,
+"maturity": "16/02/2054",
+"max": 102.49,
+"min": 100.09,
+"tenor": "30 ans",
+"wavg": 101.06
+}
+],
+"total": {
+"allotted": 3470.0,
+"bids": 8290.0
+}
+},
+"2023-10-03": null,
+"2023-10-04": null,
+"2023-10-05": null,
+"2023-10-06": null,
+"2023-10-09": {
+"rows": [
+{
+"allotted": null,
+"bids": 300.0,
+"coupon": null,
+"limit": null,
+"maturity": "08/01/2024",
+"max": 3.0,
+"min": 2.94,
+"tenor": "13 semaines",
+"wavg": null
+},
+{
+"allotted": 1500.0,
+"bids": 3233.1,
+"coupon": 3.25,
+"limit": 99.85,
+"maturity": "20/01/2025",
+"max": 99.91,
+"min": 99.81,
+"tenor": "52 semaines",
+"wavg": 99.86
+},
+{
+"allotted": 1500.0,
+"bids": 4080.4,
+"coupon": 3.45,
+"limit": 99.8,
+"maturity": "16/02/2026",
+"max": 99.8,
+"min": 99.7,
+"tenor": "2 ans",
+"wavg": 99.8
+}
+],
+"total": {
+"allotted": 3000.0,
+"bids": 7613.5
+}
+},
+"2023-10-10": null,
+"2023-10-11": null,
+"2023-10-12": null,
+"2023-10-13": null,
+"2023-10-16": {
+"rows": [
+{
+"allotted": null,
+"bids": 950.0,
+"coupon": null,
+"limit": null,
+"maturity": "15/04/2024",
+"max": 3.25,
+"min": 3.02,
+"tenor": "26 semaines",
+"wavg": null
+},
+{
+"allotted": 1500.0,
+"bids": 2789.5,
+"coupon": 3.25,
+"limit": 99.88,
+"maturity": "20/01/2025",
+"max": 99.92,
+"min": 99.87,
+"tenor": "52 semaines",
+"wavg": 99.89
+},
+{
+"allotted": 940.0,
+"bids": 1583.7,
+"coupon": 3.9,
+"limit": 100.56,
+"maturity": "17/04/2028",
+"max": 100.7,
+"min": 100.36,
+"tenor": "5 ans",
+"wavg": 100.62
+},
+{
+"allotted": 200.0,
+"bids": 1475.0,
+"coupon": 4.75,
+"limit": 101.18,
+"maturity": "14/03/2039",
+"max": 101.26,
+"min": 100.7,
+"tenor": "15 ans",
+"wavg": 101.21
+}
+],
+"total": {
+"allotted": 2640.0,
+"bids": 6798.2
+}
+},
+"2023-10-17": null,
+"2023-10-18": null,
+"2023-10-19": null,
+"2023-10-20": null,
+"2023-10-23": {
+"rows": [
+{
+"allotted": 150.0,
+"bids": 900.0,
+"coupon": null,
+"limit": 2.92,
+"maturity": "22/01/2024",
+"max": 2.98,
+"min": 2.92,
+"tenor": "13 semaines",
+"wavg": 2.92
+},
+{
+"allotted": 700.0,
+"bids": 2332.3,
+"coupon": 3.25,
+"limit": 99.92,
+"maturity": "20/01/2025",
+"max": 99.92,
+"min": 99.83,
+"tenor": "52 semaines",
+"wavg": 99.92
+},
+{
+"allotted": 1650.0,
+"bids": 3123.3,
+"coupon": 3.45,
+"limit": 99.84,
+"maturity": "16/02/2026",
+"max": 99.85,
+"min": 99.77,
+"tenor": "2 ans",
+"wavg": 99.84
+}
+],
+"total": {
+"allotted": 2500.0,
+"bids": 6355.6
+}
+},
+"2023-10-24": null,
+"2023-10-25": null,
+"2023-10-26": null,
+"2023-10-27": null,
+"2023-10-30": {
+"rows": [
+{
+"allotted": 100.0,
+"bids": 1200.0,
+"coupon": null,
+"limit": 2.9,
+"maturity": "29/01/2024",
+"max": 2.95,
+"min": 2.9,
+"tenor": "13 semaines",
+"wavg": 2.9
+},
+{
+"allotted": 240.0,
+"bids": 1090.0,
+"coupon": 3.25,
+"limit": 99.93,
+"maturity": "20/01/2025",
+"max": 99.93,
+"min": 99.88,
+"tenor": "52 semaines",
+"wavg": 99.93
+},
+{
+"allotted": 660.0,
+"bids": 1630.0,
+"coupon": 3.45,
+"limit": 99.88,
+"maturity": "16/02/2026",
+"max": 99.89,
+"min": 99.76,
+"tenor": "2 ans",
+"wavg": 99.89
+}
+],
+"total": {
+"allotted": 1000.0,
+"bids": 3920.0
+}
+},
+"2023-10-31": null,
+"2023-11-01": null,
+"2023-11-02": null,
+"2023-11-03": null,
+"2023-11-06": null,
+"2023-11-07": {
+"rows": [
+{
+"allotted": 300.0,
+"bids": 1050.0,
+"coupon": null,
+"limit": 2.98,
+"maturity": "07/05/2024",
+"max": 3.05,
+"min": 2.98,
+"tenor": "26 semaines",
+"wavg": 2.98
+},
+{
+"allotted": 250.0,
+"bids": 670.0,
+"coupon": 3.45,
+"limit": 99.92,
+"maturity": "16/02/2026",
+"max": 99.96,
+"min": 99.89,
+"tenor": "2 ans",
+"wavg": 99.94
+},
+{
+"allotted": 456.0,
+"bids": 1356.0,
+"coupon": 4.3,
+"limit": 100.33,
+"maturity": "19/06/2034",
+"max": 100.35,
+"min": 99.85,
+"tenor": "10 ans",
+"wavg": 100.35
+},
+{
+"allotted": 200.0,
+"bids": 650.0,
+"coupon": 4.75,
+"limit": 98.0,
+"maturity": "17/08/2043",
+"max": 98.0,
+"min": 97.59,
+"tenor": "20 ans",
+"wavg": 98.0
+}
+],
+"total": {
+"allotted": 1206.0,
+"bids": 3726.0
+}
+},
+"2023-11-08": null,
+"2023-11-09": null,
+"2023-11-10": null,
+"2023-11-13": {
+"rows": [
+{
+"allotted": null,
+"bids": 780.0,
+"coupon": null,
+"limit": null,
+"maturity": "12/02/2024",
+"max": 2.96,
+"min": 2.9,
+"tenor": "13 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 1035.0,
+"coupon": 3.25,
+"limit": null,
+"maturity": "20/01/2025",
+"max": 99.95,
+"min": 99.92,
+"tenor": "52 semaines",
+"wavg": null
+},
+{
+"allotted": 937.5,
+"bids": 1037.5,
+"coupon": 3.45,
+"limit": 99.94,
+"maturity": "16/02/2026",
+"max": 99.96,
+"min": 99.92,
+"tenor": "2 ans",
+"wavg": 99.95
+}
+],
+"total": {
+"allotted": 937.5,
+"bids": 2852.5
+}
+},
+"2023-11-14": null,
+"2023-11-15": null,
+"2023-11-16": null,
+"2023-11-17": null,
+"2023-11-20": {
+"rows": [
+{
+"allotted": null,
+"bids": 400.0,
+"coupon": null,
+"limit": null,
+"maturity": "20/05/2024",
+"max": 3.0,
+"min": 2.98,
+"tenor": "26 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 500.0,
+"coupon": 3.25,
+"limit": null,
+"maturity": "20/01/2025",
+"max": 100.03,
+"min": 99.96,
+"tenor": "52 semaines",
+"wavg": null
+},
+{
+"allotted": 600.0,
+"bids": 4193.0,
+"coupon": 3.9,
+"limit": 100.86,
+"maturity": "17/04/2028",
+"max": 100.86,
+"min": 100.6,
+"tenor": "5 ans",
+"wavg": 100.86
+},
+{
+"allotted": 400.0,
+"bids": 2145.0,
+"coupon": 4.75,
+"limit": 101.48,
+"maturity": "14/03/2039",
+"max": 101.48,
+"min": 100.92,
+"tenor": "15 ans",
+"wavg": 101.48
+}
+],
+"total": {
+"allotted": 1000.0,
+"bids": 7238.0
+}
+},
+"2023-11-21": null,
+"2023-11-22": null,
+"2023-11-23": null,
+"2023-11-24": null,
+"2023-11-27": {
+"rows": [
+{
+"allotted": 150.0,
+"bids": 1906.5,
+"coupon": null,
+"limit": 2.88,
+"maturity": "26/02/2024",
+"max": 3.02,
+"min": 2.88,
+"tenor": "13 semaines",
+"wavg": 2.88
+},
+{
+"allotted": 400.0,
+"bids": 2220.0,
+"coupon": 3.25,
+"limit": 100.08,
+"maturity": "20/01/2025",
+"max": 100.09,
+"min": 99.92,
+"tenor": "52 semaines",
+"wavg": 100.08
+},
+{
+"allotted": 450.0,
+"bids": 1900.0,
+"coupon": 3.45,
+"limit": 100.06,
+"maturity": "16/02/2026",
+"max": 100.08,
+"min": 99.9,
+"tenor": "2 ans",
+"wavg": 100.07
+}
+],
+"total": {
+"allotted": 1000.0,
+"bids": 6026.5
+}
+},
+"2023-11-28": null,
+"2023-11-29": null,
+"2023-11-30": null,
+"2023-12-01": null,
+"2023-12-04": {
+"rows": [
+{
+"allotted": null,
+"bids": 400.0,
+"coupon": null,
+"limit": null,
+"maturity": "03/06/2024",
+"max": 2.98,
+"min": 2.94,
+"tenor": "26 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 680.0,
+"coupon": 3.35,
+"limit": null,
+"maturity": "18/05/2026",
+"max": 99.93,
+"min": 99.92,
+"tenor": "2 ans",
+"wavg": null
+},
+{
+"allotted": 3428.0,
+"bids": 4273.7,
+"coupon": 4.3,
+"limit": 101.5,
+"maturity": "19/06/2034",
+"max": 101.89,
+"min": 100.82,
+"tenor": "10 ans",
+"wavg": 101.69
+},
+{
+"allotted": 2270.0,
+"bids": 3140.0,
+"coupon": 4.75,
+"limit": 99.0,
+"maturity": "17/08/2043",
+"max": 99.28,
+"min": 98.3,
+"tenor": "20 ans",
+"wavg": 99.12
+}
+],
+"total": {
+"allotted": 5698.0,
+"bids": 8493.7
+}
+},
+"2023-12-05": null,
+"2023-12-06": null,
+"2023-12-07": null,
+"2023-12-08": null,
+"2023-12-11": {
+"rows": [
+{
+"allotted": null,
+"bids": 450.0,
+"coupon": null,
+"limit": null,
+"maturity": "11/03/2024",
+"max": 3.1,
+"min": 2.9,
+"tenor": "13 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 250.0,
+"coupon": 3.25,
+"limit": null,
+"maturity": "20/01/2025",
+"max": 100.08,
+"min": 100.03,
+"tenor": "52 semaines",
+"wavg": null
+},
+{
+"allotted": 100.0,
+"bids": 450.0,
+"coupon": 3.35,
+"limit": 99.92,
+"maturity": "18/05/2026",
+"max": 99.92,
+"min": 99.87,
+"tenor": "2 ans",
+"wavg": 99.92
+}
+],
+"total": {
+"allotted": 100.0,
+"bids": 1150.0
+}
+},
+"2023-12-12": null,
+"2023-12-13": null,
+"2023-12-14": null,
+"2023-12-15": null,
+"2023-12-18": {
+"rows": [
+{
+"allotted": null,
+"bids": 850.0,
+"coupon": null,
+"limit": null,
+"maturity": "17/06/2024",
+"max": 3.05,
+"min": 2.9,
+"tenor": "26 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 100.0,
+"coupon": 3.25,
+"limit": null,
+"maturity": "20/01/2025",
+"max": 100.03,
+"min": 100.03,
+"tenor": "52 semaines",
+"wavg": null
+},
+{
+"allotted": 100.0,
+"bids": 1654.5,
+"coupon": 3.9,
+"limit": 101.47,
+"maturity": "17/04/2028",
+"max": 101.47,
+"min": 101.22,
+"tenor": "5 ans",
+"wavg": 101.47
+},
+{
+"allotted": 100.0,
+"bids": 4573.0,
+"coupon": 4.75,
+"limit": 103.88,
+"maturity": "14/03/2039",
+"max": 103.88,
+"min": 102.34,
+"tenor": "15 ans",
+"wavg": 103.88
+}
+],
+"total": {
+"allotted": 200.0,
+"bids": 7177.5
+}
+},
+"2023-12-19": null,
+"2023-12-20": null,
+"2023-12-21": null,
+"2023-12-22": null,
+"2023-12-25": {
+"rows": [
+{
+"allotted": null,
+"bids": 200.0,
+"coupon": null,
+"limit": null,
+"maturity": "25/03/2024",
+"max": 3.05,
+"min": 2.92,
+"tenor": "13 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 100.0,
+"coupon": 3.25,
+"limit": null,
+"maturity": "20/01/2025",
+"max": 100.11,
+"min": 100.11,
+"tenor": "52 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 3450.0,
+"coupon": 3.35,
+"limit": null,
+"maturity": "18/05/2026",
+"max": 99.99,
+"min": 99.4,
+"tenor": "2 ans",
+"wavg": null
+}
+],
+"total": {
+"allotted": 0.0,
+"bids": 3750.0
+}
+},
+"2023-12-26": null,
+"2023-12-27": null,
+"2023-12-28": null,
+"2023-12-29": null,
+"2024-01-01": null,
+"2024-01-02": {
+"rows": [
+{
+"allotted": null,
+"bids": 200.0,
+"coupon": null,
+"limit": null,
+"maturity": "02/07/2024",
+"max": 2.98,
+"min": 2.98,
+"tenor": "26 semaines",
+"wavg": null
+},
+{
+"allotted": 500.0,
+"bids": 5016.8,
+"coupon": 3.35,
+"limit": 100.13,
+"maturity": "18/05/2026",
+"max": 100.13,
+"min": 100.05,
+"tenor": "2 ans",
+"wavg": 100.13
+},
+{
+"allotted": 4500.0,
+"bids": 7686.4,
+"coupon": 4.0,
+"limit": 100.69,
+"maturity": "18/09/2034",
+"max": 100.71,
+"min": 99.57,
+"tenor": "10 ans",
+"wavg": 100.7
+},
+{
+"allotted": 965.0,
+"bids": 1423.0,
+"coupon": 4.6,
+"limit": 99.53,
+"maturity": "15/08/2044",
+"max": 100.03,
+"min": 97.02,
+"tenor": "20 ans",
+"wavg": 99.76
+},
+{
+"allotted": 1260.0,
+"bids": 1855.5,
+"coupon": 5.5,
+"limit": 104.92,
+"maturity": "16/02/2054",
+"max": 105.76,
+"min": 103.48,
+"tenor": "30 ans",
+"wavg": 104.95
+}
+],
+"total": {
+"allotted": 7225.0,
+"bids": 16181.7
+}
+},
+"2024-01-03": null,
+"2024-01-04": null,
+"2024-01-05": null,
+"2024-01-08": {
+"rows": [
+{
+"allotted": 100.0,
+"bids": 350.0,
+"coupon": null,
+"limit": 2.9,
+"maturity": "08/04/2024",
+"max": 2.97,
+"min": 2.9,
+"tenor": "13 semaines",
+"wavg": 2.9
+},
+{
+"allotted": 100.0,
+"bids": 300.0,
+"coupon": 3.25,
+"limit": 100.09,
+"maturity": "20/01/2025",
+"max": 100.09,
+"min": 100.04,
+"tenor": "52 semaines",
+"wavg": 100.09
+},
+{
+"allotted": 800.0,
+"bids": 1640.0,
+"coupon": 3.35,
+"limit": 100.13,
+"maturity": "18/05/2026",
+"max": 100.17,
+"min": 100.0,
+"tenor": "2 ans",
+"wavg": 100.15
+}
+],
+"total": {
+"allotted": 1000.0,
+"bids": 2290.0
+}
+},
+"2024-01-09": null,
+"2024-01-10": null,
+"2024-01-11": null,
+"2024-01-12": null,
+"2024-01-15": {
+"rows": [
+{
+"allotted": 150.0,
+"bids": 450.0,
+"coupon": null,
+"limit": 2.87,
+"maturity": "15/07/2024",
+"max": 2.88,
+"min": 2.87,
+"tenor": "26 semaines",
+"wavg": 2.87
+},
+{
+"allotted": null,
+"bids": 150.0,
+"coupon": 3.25,
+"limit": null,
+"maturity": "20/01/2025",
+"max": 100.22,
+"min": 100.22,
+"tenor": "52 semaines",
+"wavg": null
+},
+{
+"allotted": 2520.0,
+"bids": 9046.6,
+"coupon": 3.5,
+"limit": 100.23,
+"maturity": "15/10/2029",
+"max": 100.23,
+"min": 99.26,
+"tenor": "5 ans",
+"wavg": 100.23
+},
+{
+"allotted": 4520.0,
+"bids": 7340.0,
+"coupon": 4.25,
+"limit": 101.47,
+"maturity": "18/07/2039",
+"max": 101.86,
+"min": 100.27,
+"tenor": "15 ans",
+"wavg": 101.66
+}
+],
+"total": {
+"allotted": 7190.0,
+"bids": 16986.6
+}
+},
+"2024-01-16": null,
+"2024-01-17": null,
+"2024-01-18": null,
+"2024-01-19": null,
+"2024-01-22": {
+"rows": [
+{
+"allotted": 250.0,
+"bids": 715.0,
+"coupon": null,
+"limit": 2.86,
+"maturity": "22/04/2024",
+"max": 2.95,
+"min": 2.79,
+"tenor": "13 semaines",
+"wavg": 2.83
+},
+{
+"allotted": 100.0,
+"bids": 200.0,
+"coupon": 3.25,
+"limit": 100.19,
+"maturity": "20/01/2025",
+"max": 100.19,
+"min": 100.09,
+"tenor": "52 semaines",
+"wavg": 100.19
+},
+{
+"allotted": 760.0,
+"bids": 1110.0,
+"coupon": 3.35,
+"limit": 100.16,
+"maturity": "18/05/2026",
+"max": 100.17,
+"min": 100.13,
+"tenor": "2 ans",
+"wavg": 100.16
+}
+],
+"total": {
+"allotted": 1110.0,
+"bids": 2025.0
+}
+},
+"2024-01-23": null,
+"2024-01-24": null,
+"2024-01-25": null,
+"2024-01-26": null,
+"2024-01-29": {
+"rows": [
+{
+"allotted": null,
+"bids": 465.0,
+"coupon": null,
+"limit": null,
+"maturity": "29/04/2024",
+"max": 2.95,
+"min": 2.87,
+"tenor": "13 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 310.0,
+"coupon": 3.25,
+"limit": null,
+"maturity": "20/01/2025",
+"max": 100.09,
+"min": 100.0,
+"tenor": "52 semaines",
+"wavg": null
+},
+{
+"allotted": 1100.0,
+"bids": 1950.0,
+"coupon": 3.35,
+"limit": 100.14,
+"maturity": "18/05/2026",
+"max": 100.16,
+"min": 100.0,
+"tenor": "2 ans",
+"wavg": 100.15
+}
+],
+"total": {
+"allotted": 1100.0,
+"bids": 2725.0
+}
+},
+"2024-01-30": null,
+"2024-01-31": null,
+"2024-02-01": null,
+"2024-02-02": null,
+"2024-02-05": {
+"rows": [
+{
+"allotted": null,
+"bids": 600.0,
+"coupon": null,
+"limit": null,
+"maturity": "05/08/2024",
+"max": 3.15,
+"min": 3.09,
+"tenor": "26 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 300.0,
+"coupon": 3.35,
+"limit": null,
+"maturity": "18/05/2026",
+"max": 100.02,
+"min": 100.02,
+"tenor": "2 ans",
+"wavg": null
+},
+{
+"allotted": 2275.0,
+"bids": 3405.0,
+"coupon": 4.0,
+"limit": 101.42,
+"maturity": "18/09/2034",
+"max": 101.8,
+"min": 100.98,
+"tenor": "10 ans",
+"wavg": 101.58
+},
+{
+"allotted": 5000.0,
+"bids": 7233.6,
+"coupon": 4.6,
+"limit": 103.34,
+"maturity": "15/08/2044",
+"max": 104.63,
+"min": 102.7,
+"tenor": "20 ans",
+"wavg": 103.72
+}
+],
+"total": {
+"allotted": 7275.0,
+"bids": 11538.6
+}
+},
+"2024-02-06": null,
+"2024-02-07": null,
+"2024-02-08": null,
+"2024-02-09": null,
+"2024-02-12": {
+"rows": [
+{
+"allotted": null,
+"bids": 500.0,
+"coupon": null,
+"limit": null,
+"maturity": "13/05/2024",
+"max": 3.0,
+"min": 2.95,
+"tenor": "13 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 650.0,
+"coupon": 3.25,
+"limit": null,
+"maturity": "20/01/2025",
+"max": 100.0,
+"min": 99.94,
+"tenor": "52 semaines",
+"wavg": null
+},
+{
+"allotted": 1000.0,
+"bids": 2435.0,
+"coupon": 3.35,
+"limit": 100.04,
+"maturity": "18/05/2026",
+"max": 100.04,
+"min": 99.87,
+"tenor": "2 ans",
+"wavg": 100.04
+}
+],
+"total": {
+"allotted": 1000.0,
+"bids": 3585.0
+}
+},
+"2024-02-13": null,
+"2024-02-14": null,
+"2024-02-15": null,
+"2024-02-16": null,
+"2024-02-19": {
+"rows": [
+{
+"allotted": null,
+"bids": null,
+"coupon": null,
+"limit": null,
+"maturity": "19/08/2024",
+"max": null,
+"min": null,
+"tenor": "26 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 550.0,
+"coupon": 3.25,
+"limit": null,
+"maturity": "20/01/2025",
+"max": 100.0,
+"min": 99.97,
+"tenor": "52 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 4372.6,
+"coupon": 3.5,
+"limit": null,
+"maturity": "15/10/2029",
+"max": 99.74,
+"min": 99.27,
+"tenor": "5 ans",
+"wavg": null
+},
+{
+"allotted": 1254.0,
+"bids": 2074.0,
+"coupon": 4.25,
+"limit": 101.72,
+"maturity": "18/07/2039",
+"max": 102.1,
+"min": 100.37,
+"tenor": "15 ans",
+"wavg": 101.96
+}
+],
+"total": {
+"allotted": 1254.0,
+"bids": 6996.6
+}
+},
+"2024-02-20": null,
+"2024-02-21": null,
+"2024-02-22": null,
+"2024-02-23": null,
+"2024-02-26": {
+"rows": [
+{
+"allotted": 150.0,
+"bids": 1050.0,
+"coupon": null,
+"limit": 2.9,
+"maturity": "27/05/2024",
+"max": 3.05,
+"min": 2.9,
+"tenor": "13 semaines",
+"wavg": 2.9
+},
+{
+"allotted": null,
+"bids": 400.0,
+"coupon": 3.25,
+"limit": null,
+"maturity": "20/01/2025",
+"max": 100.02,
+"min": 99.98,
+"tenor": "52 semaines",
+"wavg": null
+},
+{
+"allotted": 1300.0,
+"bids": 3770.0,
+"coupon": 3.35,
+"limit": 100.04,
+"maturity": "18/05/2026",
+"max": 100.06,
+"min": 99.93,
+"tenor": "2 ans",
+"wavg": 100.04
+}
+],
+"total": {
+"allotted": 1450.0,
+"bids": 5220.0
+}
+},
+"2024-02-27": null,
+"2024-02-28": null,
+"2024-02-29": null,
+"2024-03-01": null,
+"2024-03-04": {
+"rows": [
+{
+"allotted": null,
+"bids": 500.0,
+"coupon": null,
+"limit": null,
+"maturity": "02/09/2024",
+"max": 3.05,
+"min": 3.0,
+"tenor": "26 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 1890.0,
+"coupon": 3.35,
+"limit": null,
+"maturity": "18/05/2026",
+"max": 100.06,
+"min": 100.04,
+"tenor": "2 ans",
+"wavg": null
+},
+{
+"allotted": 1623.0,
+"bids": 6181.2,
+"coupon": 4.0,
+"limit": 101.79,
+"maturity": "18/09/2034",
+"max": 101.87,
+"min": 101.22,
+"tenor": "10 ans",
+"wavg": 101.85
+},
+{
+"allotted": 1877.0,
+"bids": 2687.0,
+"coupon": 4.6,
+"limit": 104.72,
+"maturity": "15/08/2044",
+"max": 104.73,
+"min": 103.51,
+"tenor": "20 ans",
+"wavg": 104.72
+}
+],
+"total": {
+"allotted": 3500.0,
+"bids": 11258.2
+}
+},
+"2024-03-05": null,
+"2024-03-06": null,
+"2024-03-07": null,
+"2024-03-08": null,
+"2024-03-11": {
+"rows": [
+{
+"allotted": null,
+"bids": 1100.0,
+"coupon": null,
+"limit": null,
+"maturity": "10/06/2024",
+"max": 2.99,
+"min": 2.87,
+"tenor": "13 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 250.0,
+"coupon": 3.25,
+"limit": null,
+"maturity": "20/01/2025",
+"max": 100.05,
+"min": 100.02,
+"tenor": "52 semaines",
+"wavg": null
+},
+{
+"allotted": 1000.0,
+"bids": 3500.0,
+"coupon": 3.35,
+"limit": 100.08,
+"maturity": "18/05/2026",
+"max": 100.13,
+"min": 99.99,
+"tenor": "2 ans",
+"wavg": 100.09
+}
+],
+"total": {
+"allotted": 1000.0,
+"bids": 4850.0
+}
+},
+"2024-03-12": null,
+"2024-03-13": null,
+"2024-03-14": null,
+"2024-03-15": null,
+"2024-03-18": {
+"rows": [
+{
+"allotted": 300.0,
+"bids": 700.0,
+"coupon": null,
+"limit": 2.85,
+"maturity": "16/09/2024",
+"max": 3.12,
+"min": 2.85,
+"tenor": "26 semaines",
+"wavg": 2.85
+},
+{
+"allotted": 300.0,
+"bids": 600.0,
+"coupon": 3.25,
+"limit": 100.18,
+"maturity": "20/01/2025",
+"max": 100.18,
+"min": 100.05,
+"tenor": "52 semaines",
+"wavg": 100.18
+},
+{
+"allotted": 3300.0,
+"bids": 4415.0,
+"coupon": 3.5,
+"limit": 100.02,
+"maturity": "15/10/2029",
+"max": 100.23,
+"min": 99.99,
+"tenor": "5 ans",
+"wavg": 100.11
+},
+{
+"allotted": 135.0,
+"bids": 1085.0,
+"coupon": 4.25,
+"limit": 102.27,
+"maturity": "18/07/2039",
+"max": 102.29,
+"min": 101.7,
+"tenor": "15 ans",
+"wavg": 102.28
+}
+],
+"total": {
+"allotted": 4035.0,
+"bids": 6800.0
+}
+},
+"2024-03-19": null,
+"2024-03-20": null,
+"2024-03-21": null,
+"2024-03-22": null,
+"2024-03-25": {
+"rows": [
+{
+"allotted": null,
+"bids": 650.0,
+"coupon": null,
+"limit": null,
+"maturity": "24/06/2024",
+"max": 2.84,
+"min": 2.69,
+"tenor": "13 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 800.0,
+"coupon": 3.25,
+"limit": null,
+"maturity": "20/01/2025",
+"max": 100.2,
+"min": 100.0,
+"tenor": "52 semaines",
+"wavg": null
+},
+{
+"allotted": 1500.0,
+"bids": 2880.0,
+"coupon": 3.35,
+"limit": 100.16,
+"maturity": "18/05/2026",
+"max": 100.16,
+"min": 100.0,
+"tenor": "2 ans",
+"wavg": 100.16
+}
+],
+"total": {
+"allotted": 1500.0,
+"bids": 4330.0
+}
+},
+"2024-03-26": null,
+"2024-03-27": null,
+"2024-03-28": null,
+"2024-03-29": null,
+"2024-04-01": {
+"rows": [
+{
+"allotted": 350.0,
+"bids": 350.0,
+"coupon": null,
+"limit": 2.85,
+"maturity": "30/09/2024",
+"max": 2.85,
+"min": 2.85,
+"tenor": "26 semaines",
+"wavg": 2.85
+},
+{
+"allotted": 700.0,
+"bids": 1580.0,
+"coupon": 3.35,
+"limit": 100.18,
+"maturity": "18/05/2026",
+"max": 100.18,
+"min": 100.12,
+"tenor": "2 ans",
+"wavg": 100.18
+},
+{
+"allotted": 200.0,
+"bids": 800.0,
+"coupon": 4.0,
+"limit": 101.9,
+"maturity": "18/09/2034",
+"max": 101.9,
+"min": 101.6,
+"tenor": "10 ans",
+"wavg": 101.9
+},
+{
+"allotted": 40.0,
+"bids": 50.0,
+"coupon": 4.6,
+"limit": 104.79,
+"maturity": "15/08/2044",
+"max": 104.96,
+"min": 104.75,
+"tenor": "20 ans",
+"wavg": 104.88
+},
+{
+"allotted": 1130.0,
+"bids": 2035.6,
+"coupon": 5.5,
+"limit": 109.3,
+"maturity": "16/02/2054",
+"max": 110.03,
+"min": 109.01,
+"tenor": "30 ans",
+"wavg": 109.42
+}
+],
+"total": {
+"allotted": 2420.0,
+"bids": 4815.6
+}
+},
+"2024-04-02": null,
+"2024-04-03": null,
+"2024-04-04": null,
+"2024-04-05": null,
+"2024-04-08": {
+"rows": [
+{
+"allotted": 300.0,
+"bids": 600.0,
+"coupon": null,
+"limit": 2.85,
+"maturity": "08/07/2024",
+"max": 3.05,
+"min": 2.85,
+"tenor": "13 semaines",
+"wavg": 2.85
+},
+{
+"allotted": null,
+"bids": 100.0,
+"coupon": 3.15,
+"limit": null,
+"maturity": "19/05/2025",
+"max": 99.96,
+"min": 99.96,
+"tenor": "52 semaines",
+"wavg": null
+},
+{
+"allotted": 300.0,
+"bids": 1490.0,
+"coupon": 3.25,
+"limit": 99.98,
+"maturity": "20/07/2026",
+"max": 99.98,
+"min": 99.86,
+"tenor": "2 ans",
+"wavg": 99.98
+}
+],
+"total": {
+"allotted": 600.0,
+"bids": 2190.0
+}
+},
+"2024-04-09": null,
+"2024-04-10": null,
+"2024-04-11": null,
+"2024-04-12": null,
+"2024-04-15": {
+"rows": [
+{
+"allotted": null,
+"bids": null,
+"coupon": null,
+"limit": null,
+"maturity": "14/10/2024",
+"max": null,
+"min": null,
+"tenor": "26 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": null,
+"coupon": 3.15,
+"limit": null,
+"maturity": "19/05/2025",
+"max": null,
+"min": null,
+"tenor": "52 semaines",
+"wavg": null
+},
+{
+"allotted": 2810.0,
+"bids": 3115.0,
+"coupon": 3.5,
+"limit": 100.01,
+"maturity": "15/10/2029",
+"max": 100.25,
+"min": 99.92,
+"tenor": "5 ans",
+"wavg": 100.11
+},
+{
+"allotted": 510.0,
+"bids": 910.0,
+"coupon": 4.25,
+"limit": 102.31,
+"maturity": "18/07/2039",
+"max": 102.34,
+"min": 102.05,
+"tenor": "15 ans",
+"wavg": 102.33
+}
+],
+"total": {
+"allotted": 3320.0,
+"bids": 4025.0
+}
+},
+"2024-04-16": null,
+"2024-04-17": null,
+"2024-04-18": null,
+"2024-04-19": null,
+"2024-04-22": {
+"rows": [
+{
+"allotted": null,
+"bids": 300.0,
+"coupon": null,
+"limit": null,
+"maturity": "22/07/2024",
+"max": 3.0,
+"min": 2.95,
+"tenor": "13 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 50.0,
+"coupon": 3.15,
+"limit": null,
+"maturity": "19/05/2025",
+"max": 99.9,
+"min": 99.9,
+"tenor": "52 semaines",
+"wavg": null
+},
+{
+"allotted": 350.0,
+"bids": 1020.0,
+"coupon": 3.25,
+"limit": 99.98,
+"maturity": "20/07/2026",
+"max": 99.99,
+"min": 99.85,
+"tenor": "2 ans",
+"wavg": 99.98
+}
+],
+"total": {
+"allotted": 350.0,
+"bids": 1370.0
+}
+},
+"2024-04-23": null,
+"2024-04-24": null,
+"2024-04-25": null,
+"2024-04-26": null,
+"2024-04-29": {
+"rows": [
+{
+"allotted": 200.0,
+"bids": 1300.0,
+"coupon": null,
+"limit": 2.9,
+"maturity": "29/07/2024",
+"max": 3.09,
+"min": 2.85,
+"tenor": "13 semaines",
+"wavg": 2.88
+},
+{
+"allotted": null,
+"bids": 100.0,
+"coupon": 3.15,
+"limit": null,
+"maturity": "19/05/2025",
+"max": 99.9,
+"min": 99.9,
+"tenor": "52 semaines",
+"wavg": null
+},
+{
+"allotted": 1372.0,
+"bids": 1772.0,
+"coupon": 3.25,
+"limit": 99.94,
+"maturity": "20/07/2026",
+"max": 99.98,
+"min": 99.85,
+"tenor": "2 ans",
+"wavg": 99.96
+}
+],
+"total": {
+"allotted": 1572.0,
+"bids": 3172.0
+}
+},
+"2024-04-30": null,
+"2024-05-01": null,
+"2024-05-02": null,
+"2024-05-03": null,
+"2024-05-06": {
+"rows": [
+{
+"allotted": null,
+"bids": 500.0,
+"coupon": null,
+"limit": null,
+"maturity": "04/11/2024",
+"max": 3.09,
+"min": 2.98,
+"tenor": "26 semaines",
+"wavg": null
+},
+{
+"allotted": 800.0,
+"bids": 1050.0,
+"coupon": 3.25,
+"limit": 99.94,
+"maturity": "20/07/2026",
+"max": 99.96,
+"min": 99.85,
+"tenor": "2 ans",
+"wavg": 99.95
+},
+{
+"allotted": 1470.0,
+"bids": 1650.0,
+"coupon": 4.0,
+"limit": 101.76,
+"maturity": "18/09/2034",
+"max": 101.93,
+"min": 101.66,
+"tenor": "10 ans",
+"wavg": 101.85
+},
+{
+"allotted": 354.0,
+"bids": 439.0,
+"coupon": 4.6,
+"limit": 104.87,
+"maturity": "15/08/2044",
+"max": 104.87,
+"min": 104.45,
+"tenor": "20 ans",
+"wavg": 104.87
+}
+],
+"total": {
+"allotted": 2624.0,
+"bids": 3639.0
+}
+},
+"2024-05-07": null,
+"2024-05-08": null,
+"2024-05-09": null,
+"2024-05-10": null,
+"2024-05-13": {
+"rows": [
+{
+"allotted": null,
+"bids": 800.0,
+"coupon": null,
+"limit": null,
+"maturity": "12/08/2024",
+"max": 3.0,
+"min": 2.88,
+"tenor": "13 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 800.0,
+"coupon": 3.15,
+"limit": null,
+"maturity": "19/05/2025",
+"max": 100.12,
+"min": 99.99,
+"tenor": "52 semaines",
+"wavg": null
+},
+{
+"allotted": 6490.0,
+"bids": 6800.0,
+"coupon": 3.25,
+"limit": 99.96,
+"maturity": "20/07/2026",
+"max": 100.03,
+"min": 99.9,
+"tenor": "2 ans",
+"wavg": 99.98
+}
+],
+"total": {
+"allotted": 6490.0,
+"bids": 8400.0
+}
+},
+"2024-05-14": null,
+"2024-05-15": null,
+"2024-05-16": null,
+"2024-05-17": null,
+"2024-05-20": {
+"rows": [
+{
+"allotted": null,
+"bids": 650.0,
+"coupon": null,
+"limit": null,
+"maturity": "18/11/2024",
+"max": 2.97,
+"min": 2.9,
+"tenor": "26 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 300.0,
+"coupon": 3.15,
+"limit": null,
+"maturity": "15/09/2025",
+"max": 100.05,
+"min": 99.94,
+"tenor": "52 semaines",
+"wavg": null
+},
+{
+"allotted": 2753.0,
+"bids": 3528.0,
+"coupon": 3.5,
+"limit": 100.03,
+"maturity": "15/10/2029",
+"max": 100.13,
+"min": 99.93,
+"tenor": "5 ans",
+"wavg": 100.07
+},
+{
+"allotted": 600.0,
+"bids": 935.0,
+"coupon": 4.25,
+"limit": 102.3,
+"maturity": "18/07/2039",
+"max": 102.31,
+"min": 102.08,
+"tenor": "15 ans",
+"wavg": 102.31
+}
+],
+"total": {
+"allotted": 3353.0,
+"bids": 5413.0
+}
+},
+"2024-05-21": null,
+"2024-05-22": null,
+"2024-05-23": null,
+"2024-05-24": null,
+"2024-05-27": {
+"rows": [
+{
+"allotted": 400.0,
+"bids": 550.0,
+"coupon": null,
+"limit": 2.88,
+"maturity": "26/08/2024",
+"max": 3.01,
+"min": 2.85,
+"tenor": "13 semaines",
+"wavg": 2.86
+},
+{
+"allotted": null,
+"bids": 1300.0,
+"coupon": 3.15,
+"limit": null,
+"maturity": "21/07/2025",
+"max": 100.0,
+"min": 99.92,
+"tenor": "52 semaines",
+"wavg": null
+},
+{
+"allotted": 1600.0,
+"bids": 1850.0,
+"coupon": 3.25,
+"limit": 99.92,
+"maturity": "14/09/2026",
+"max": 99.97,
+"min": 99.91,
+"tenor": "2 ans",
+"wavg": 99.93
+}
+],
+"total": {
+"allotted": 2000.0,
+"bids": 3700.0
+}
+},
+"2024-05-28": null,
+"2024-05-29": null,
+"2024-05-30": null,
+"2024-05-31": null,
+"2024-06-03": {
+"rows": [
+{
+"allotted": null,
+"bids": 500.0,
+"coupon": null,
+"limit": null,
+"maturity": "02/12/2024",
+"max": 3.03,
+"min": 2.95,
+"tenor": "26 semaines",
+"wavg": null
+},
+{
+"allotted": 750.0,
+"bids": 1300.0,
+"coupon": 3.25,
+"limit": 99.92,
+"maturity": "14/09/2026",
+"max": 99.93,
+"min": 99.9,
+"tenor": "2 ans",
+"wavg": 99.93
+},
+{
+"allotted": 1430.0,
+"bids": 1780.0,
+"coupon": 4.0,
+"limit": 101.68,
+"maturity": "18/09/2034",
+"max": 101.78,
+"min": 101.57,
+"tenor": "10 ans",
+"wavg": 101.73
+},
+{
+"allotted": 416.0,
+"bids": 591.0,
+"coupon": 4.6,
+"limit": 104.87,
+"maturity": "15/08/2044",
+"max": 104.87,
+"min": 104.12,
+"tenor": "20 ans",
+"wavg": 104.87
+}
+],
+"total": {
+"allotted": 2596.0,
+"bids": 4171.0
+}
+},
+"2024-06-04": null,
+"2024-06-05": null,
+"2024-06-06": null,
+"2024-06-07": null,
+"2024-06-10": {
+"rows": [
+{
+"allotted": 600.0,
+"bids": 650.0,
+"coupon": null,
+"limit": 2.88,
+"maturity": "09/09/2024",
+"max": 3.03,
+"min": 2.84,
+"tenor": "13 semaines",
+"wavg": 2.87
+},
+{
+"allotted": null,
+"bids": 200.0,
+"coupon": 3.15,
+"limit": null,
+"maturity": "21/07/2025",
+"max": 99.94,
+"min": 99.92,
+"tenor": "52 semaines",
+"wavg": null
+},
+{
+"allotted": 1050.0,
+"bids": 1940.0,
+"coupon": 3.25,
+"limit": 99.9,
+"maturity": "14/09/2026",
+"max": 99.91,
+"min": 99.88,
+"tenor": "2 ans",
+"wavg": 99.9
+}
+],
+"total": {
+"allotted": 1650.0,
+"bids": 2790.0
+}
+},
+"2024-06-11": null,
+"2024-06-12": null,
+"2024-06-13": null,
+"2024-06-14": null,
+"2024-06-17": null,
+"2024-06-18": null,
+"2024-06-19": {
+"rows": [
+{
+"allotted": null,
+"bids": 100.0,
+"coupon": null,
+"limit": null,
+"maturity": "18/12/2024",
+"max": 3.1,
+"min": 3.1,
+"tenor": "26 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 100.0,
+"coupon": 3.15,
+"limit": null,
+"maturity": "21/07/2025",
+"max": 99.92,
+"min": 99.92,
+"tenor": "52 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 2570.0,
+"coupon": 3.5,
+"limit": null,
+"maturity": "15/10/2029",
+"max": 100.03,
+"min": 99.86,
+"tenor": "5 ans",
+"wavg": null
+},
+{
+"allotted": 1150.0,
+"bids": 1200.0,
+"coupon": 4.25,
+"limit": 102.14,
+"maturity": "18/07/2039",
+"max": 102.32,
+"min": 101.92,
+"tenor": "15 ans",
+"wavg": 102.24
+}
+],
+"total": {
+"allotted": 1150.0,
+"bids": 3970.0
+}
+},
+"2024-06-20": null,
+"2024-06-21": null,
+"2024-06-24": {
+"rows": [
+{
+"allotted": 1000.0,
+"bids": 1200.0,
+"coupon": null,
+"limit": 2.9,
+"maturity": "23/09/2024",
+"max": 3.09,
+"min": 2.88,
+"tenor": "13 semaines",
+"wavg": 2.89
+},
+{
+"allotted": null,
+"bids": 200.0,
+"coupon": 3.15,
+"limit": null,
+"maturity": "21/07/2025",
+"max": 99.97,
+"min": 99.89,
+"tenor": "52 semaines",
+"wavg": null
+},
+{
+"allotted": 900.0,
+"bids": 1350.0,
+"coupon": 3.25,
+"limit": 99.87,
+"maturity": "14/09/2026",
+"max": 99.9,
+"min": 99.86,
+"tenor": "2 ans",
+"wavg": 99.88
+}
+],
+"total": {
+"allotted": 1900.0,
+"bids": 2750.0
+}
+},
+"2024-06-25": null,
+"2024-06-26": null,
+"2024-06-27": null,
+"2024-06-28": null,
+"2024-07-01": {
+"rows": [
+{
+"allotted": null,
+"bids": 300.0,
+"coupon": null,
+"limit": null,
+"maturity": "30/12/2024",
+"max": 2.9,
+"min": 2.85,
+"tenor": "26 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 2325.6,
+"coupon": 3.25,
+"limit": null,
+"maturity": "14/09/2026",
+"max": 100.3,
+"min": 100.14,
+"tenor": "2 ans",
+"wavg": null
+},
+{
+"allotted": 1150.0,
+"bids": 6457.2,
+"coupon": 4.0,
+"limit": 103.31,
+"maturity": "18/09/2034",
+"max": 103.31,
+"min": 102.45,
+"tenor": "10 ans",
+"wavg": 103.31
+},
+{
+"allotted": 850.0,
+"bids": 1320.0,
+"coupon": 4.6,
+"limit": 106.65,
+"maturity": "15/08/2044",
+"max": 106.93,
+"min": 105.83,
+"tenor": "20 ans",
+"wavg": 106.79
+},
+{
+"allotted": 5010.0,
+"bids": 9144.4,
+"coupon": 4.9,
+"limit": 102.62,
+"maturity": "15/02/2055",
+"max": 103.36,
+"min": 100.81,
+"tenor": "30 ans",
+"wavg": 102.75
+}
+],
+"total": {
+"allotted": 7010.0,
+"bids": 19547.2
+}
+},
+"2024-07-02": null,
+"2024-07-03": null,
+"2024-07-04": null,
+"2024-07-05": null,
+"2024-07-08": {
+"rows": [
+{
+"allotted": 400.0,
+"bids": 700.0,
+"coupon": null,
+"limit": 2.74,
+"maturity": "07/10/2024",
+"max": 2.75,
+"min": 2.74,
+"tenor": "13 semaines",
+"wavg": 2.74
+},
+{
+"allotted": 300.0,
+"bids": 700.0,
+"coupon": 2.9,
+"limit": 100.02,
+"maturity": "21/07/2025",
+"max": 100.02,
+"min": 99.93,
+"tenor": "52 semaines",
+"wavg": 100.02
+},
+{
+"allotted": 1300.0,
+"bids": 5770.0,
+"coupon": 3.25,
+"limit": 100.5,
+"maturity": "14/09/2026",
+"max": 100.52,
+"min": 100.27,
+"tenor": "2 ans",
+"wavg": 100.51
+}
+],
+"total": {
+"allotted": 2000.0,
+"bids": 7170.0
+}
+},
+"2024-07-09": null,
+"2024-07-10": null,
+"2024-07-11": null,
+"2024-07-12": null,
+"2024-07-15": {
+"rows": [
+{
+"allotted": 300.0,
+"bids": 700.0,
+"coupon": null,
+"limit": 2.75,
+"maturity": "13/01/2025",
+"max": 2.8,
+"min": 2.75,
+"tenor": "26 semaines",
+"wavg": 2.75
+},
+{
+"allotted": 1000.0,
+"bids": 3340.0,
+"coupon": 2.9,
+"limit": 100.05,
+"maturity": "21/07/2025",
+"max": 100.05,
+"min": 100.02,
+"tenor": "52 semaines",
+"wavg": 100.05
+},
+{
+"allotted": 1000.0,
+"bids": 3856.0,
+"coupon": 3.3,
+"limit": 100.21,
+"maturity": "15/04/2030",
+"max": 100.21,
+"min": 99.83,
+"tenor": "5 ans",
+"wavg": 100.21
+},
+{
+"allotted": 1530.0,
+"bids": 2066.0,
+"coupon": 4.25,
+"limit": 104.55,
+"maturity": "18/07/2039",
+"max": 104.7,
+"min": 104.45,
+"tenor": "15 ans",
+"wavg": 104.62
+}
+],
+"total": {
+"allotted": 3830.0,
+"bids": 9962.0
+}
+},
+"2024-07-16": null,
+"2024-07-17": null,
+"2024-07-18": null,
+"2024-07-19": null,
+"2024-07-22": {
+"rows": [
+{
+"allotted": 200.0,
+"bids": 1300.0,
+"coupon": null,
+"limit": 2.69,
+"maturity": "21/10/2024",
+"max": 2.75,
+"min": 2.69,
+"tenor": "13 semaines",
+"wavg": 2.69
+},
+{
+"allotted": 800.0,
+"bids": 2300.0,
+"coupon": 2.9,
+"limit": 100.08,
+"maturity": "21/07/2025",
+"max": 100.08,
+"min": 100.01,
+"tenor": "52 semaines",
+"wavg": 100.08
+},
+{
+"allotted": 1000.0,
+"bids": 4232.3,
+"coupon": 3.25,
+"limit": 100.66,
+"maturity": "14/09/2026",
+"max": 100.66,
+"min": 100.38,
+"tenor": "2 ans",
+"wavg": 100.66
+}
+],
+"total": {
+"allotted": 2000.0,
+"bids": 7832.3
+}
+},
+"2024-07-23": null,
+"2024-07-24": null,
+"2024-07-25": null,
+"2024-07-26": null,
+"2024-07-29": {
+"rows": [
+{
+"allotted": 300.0,
+"bids": 800.0,
+"coupon": null,
+"limit": 2.65,
+"maturity": "28/10/2024",
+"max": 2.76,
+"min": 2.65,
+"tenor": "13 semaines",
+"wavg": 2.65
+},
+{
+"allotted": 600.0,
+"bids": 980.0,
+"coupon": 2.9,
+"limit": 100.1,
+"maturity": "21/07/2025",
+"max": 100.1,
+"min": 100.04,
+"tenor": "52 semaines",
+"wavg": 100.1
+},
+{
+"allotted": 1000.0,
+"bids": 4300.0,
+"coupon": 3.25,
+"limit": 100.76,
+"maturity": "14/09/2026",
+"max": 100.76,
+"min": 100.59,
+"tenor": "2 ans",
+"wavg": 100.76
+}
+],
+"total": {
+"allotted": 1900.0,
+"bids": 6080.0
+}
+},
+"2024-07-30": null,
+"2024-07-31": null,
+"2024-08-01": null,
+"2024-08-02": null,
+"2024-08-05": {
+"rows": [
+{
+"allotted": 200.0,
+"bids": 450.0,
+"coupon": null,
+"limit": 2.64,
+"maturity": "03/02/2025",
+"max": 2.75,
+"min": 2.64,
+"tenor": "26 semaines",
+"wavg": 2.64
+},
+{
+"allotted": 500.0,
+"bids": 2100.0,
+"coupon": 3.25,
+"limit": 100.78,
+"maturity": "14/09/2026",
+"max": 100.78,
+"min": 100.57,
+"tenor": "2 ans",
+"wavg": 100.78
+},
+{
+"allotted": 1650.0,
+"bids": 3070.0,
+"coupon": 3.55,
+"limit": 99.63,
+"maturity": "18/06/2035",
+"max": 99.92,
+"min": 99.32,
+"tenor": "10 ans",
+"wavg": 99.65
+},
+{
+"allotted": 113.7,
+"bids": 293.7,
+"coupon": 4.6,
+"limit": 107.22,
+"maturity": "15/08/2044",
+"max": 107.22,
+"min": 106.77,
+"tenor": "20 ans",
+"wavg": 107.22
+}
+],
+"total": {
+"allotted": 2463.7,
+"bids": 5913.7
+}
+},
+"2024-08-06": null,
+"2024-08-07": null,
+"2024-08-08": null,
+"2024-08-09": null,
+"2024-08-12": {
+"rows": [
+{
+"allotted": 300.0,
+"bids": 700.0,
+"coupon": null,
+"limit": 2.58,
+"maturity": "11/11/2024",
+"max": 2.65,
+"min": 2.58,
+"tenor": "13 semaines",
+"wavg": 2.58
+},
+{
+"allotted": 200.0,
+"bids": 400.0,
+"coupon": 2.9,
+"limit": 100.11,
+"maturity": "21/07/2025",
+"max": 100.11,
+"min": 100.1,
+"tenor": "52 semaines",
+"wavg": 100.11
+},
+{
+"allotted": 1000.0,
+"bids": 3230.0,
+"coupon": 2.85,
+"limit": 99.95,
+"maturity": "16/11/2026",
+"max": 99.96,
+"min": 99.83,
+"tenor": "2 ans",
+"wavg": 99.96
+}
+],
+"total": {
+"allotted": 1500.0,
+"bids": 4330.0
+}
+},
+"2024-08-13": null,
+"2024-08-14": null,
+"2024-08-15": null,
+"2024-08-16": null,
+"2024-08-19": {
+"rows": [
+{
+"allotted": null,
+"bids": 250.0,
+"coupon": null,
+"limit": null,
+"maturity": "17/02/2025",
+"max": 2.75,
+"min": 2.6,
+"tenor": "26 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 300.0,
+"coupon": 2.9,
+"limit": null,
+"maturity": "21/07/2025",
+"max": 100.12,
+"min": 100.12,
+"tenor": "52 semaines",
+"wavg": null
+},
+{
+"allotted": 2383.0,
+"bids": 4733.0,
+"coupon": 3.3,
+"limit": 100.53,
+"maturity": "15/04/2030",
+"max": 100.8,
+"min": 100.25,
+"tenor": "5 ans",
+"wavg": 100.66
+},
+{
+"allotted": 420.0,
+"bids": 964.8,
+"coupon": 4.25,
+"limit": 105.26,
+"maturity": "18/07/2039",
+"max": 105.36,
+"min": 104.8,
+"tenor": "15 ans",
+"wavg": 105.27
+}
+],
+"total": {
+"allotted": 2803.0,
+"bids": 6247.8
+}
+},
+"2024-08-20": null,
+"2024-08-21": null,
+"2024-08-22": null,
+"2024-08-23": null,
+"2024-08-26": {
+"rows": [
+{
+"allotted": null,
+"bids": 550.0,
+"coupon": null,
+"limit": null,
+"maturity": "25/11/2024",
+"max": 2.6,
+"min": 2.54,
+"tenor": "13 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 100.0,
+"coupon": 2.9,
+"limit": null,
+"maturity": "21/07/2025",
+"max": 100.12,
+"min": 100.12,
+"tenor": "52 semaines",
+"wavg": null
+},
+{
+"allotted": 1000.0,
+"bids": 3050.0,
+"coupon": 2.85,
+"limit": 99.99,
+"maturity": "16/11/2026",
+"max": 100.0,
+"min": 99.9,
+"tenor": "2 ans",
+"wavg": 99.99
+}
+],
+"total": {
+"allotted": 1000.0,
+"bids": 3700.0
+}
+},
+"2024-08-27": null,
+"2024-08-28": null,
+"2024-08-29": null,
+"2024-08-30": null,
+"2024-09-02": {
+"rows": [
+{
+"allotted": null,
+"bids": 350.0,
+"coupon": null,
+"limit": null,
+"maturity": "03/03/2025",
+"max": 2.65,
+"min": 2.59,
+"tenor": "26 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 1350.0,
+"coupon": 2.85,
+"limit": null,
+"maturity": "16/11/2026",
+"max": 100.0,
+"min": 99.99,
+"tenor": "2 ans",
+"wavg": null
+},
+{
+"allotted": 500.0,
+"bids": 2171.3,
+"coupon": 3.55,
+"limit": 100.4,
+"maturity": "18/06/2035",
+"max": 100.42,
+"min": 99.81,
+"tenor": "10 ans",
+"wavg": 100.41
+},
+{
+"allotted": 1810.0,
+"bids": 3564.3,
+"coupon": 4.6,
+"limit": 107.96,
+"maturity": "15/08/2044",
+"max": 108.06,
+"min": 107.2,
+"tenor": "20 ans",
+"wavg": 108.01
+}
+],
+"total": {
+"allotted": 2310.0,
+"bids": 7435.6
+}
+},
+"2024-09-03": null,
+"2024-09-04": null,
+"2024-09-05": null,
+"2024-09-06": null,
+"2024-09-09": {
+"rows": [
+{
+"allotted": 450.0,
+"bids": 1200.0,
+"coupon": null,
+"limit": 2.48,
+"maturity": "09/12/2024",
+"max": 2.6,
+"min": 2.48,
+"tenor": "13 semaines",
+"wavg": 2.48
+},
+{
+"allotted": 200.0,
+"bids": 400.0,
+"coupon": 2.9,
+"limit": 100.13,
+"maturity": "21/07/2025",
+"max": 100.13,
+"min": 100.1,
+"tenor": "52 semaines",
+"wavg": 100.13
+},
+{
+"allotted": 1500.0,
+"bids": 2525.0,
+"coupon": 2.85,
+"limit": 100.05,
+"maturity": "16/11/2026",
+"max": 100.07,
+"min": 100.0,
+"tenor": "2 ans",
+"wavg": 100.06
+}
+],
+"total": {
+"allotted": 2150.0,
+"bids": 4125.0
+}
+},
+"2024-09-10": null,
+"2024-09-11": null,
+"2024-09-12": null,
+"2024-09-13": null,
+"2024-09-16": null,
+"2024-09-17": null,
+"2024-09-18": {
+"rows": [
+{
+"allotted": null,
+"bids": 400.0,
+"coupon": null,
+"limit": null,
+"maturity": "19/03/2025",
+"max": 2.6,
+"min": 2.54,
+"tenor": "26 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": null,
+"coupon": 2.9,
+"limit": null,
+"maturity": "21/07/2025",
+"max": null,
+"min": null,
+"tenor": "52 semaines",
+"wavg": null
+},
+{
+"allotted": 1300.0,
+"bids": 5751.1,
+"coupon": 3.3,
+"limit": 101.36,
+"maturity": "15/04/2030",
+"max": 101.36,
+"min": 100.9,
+"tenor": "5 ans",
+"wavg": 101.36
+},
+{
+"allotted": 2210.0,
+"bids": 5447.7,
+"coupon": 3.65,
+"limit": 100.2,
+"maturity": "16/07/2040",
+"max": 100.38,
+"min": 99.08,
+"tenor": "15 ans",
+"wavg": 100.3
+}
+],
+"total": {
+"allotted": 3510.0,
+"bids": 11598.8
+}
+},
+"2024-09-19": null,
+"2024-09-20": null,
+"2024-09-23": {
+"rows": [
+{
+"allotted": 200.0,
+"bids": 800.0,
+"coupon": null,
+"limit": 2.44,
+"maturity": "23/12/2024",
+"max": 2.6,
+"min": 2.44,
+"tenor": "13 semaines",
+"wavg": 2.44
+},
+{
+"allotted": 200.0,
+"bids": 760.0,
+"coupon": 2.9,
+"limit": 100.15,
+"maturity": "21/07/2025",
+"max": 100.15,
+"min": 100.12,
+"tenor": "52 semaines",
+"wavg": 100.15
+},
+{
+"allotted": 1000.0,
+"bids": 3550.0,
+"coupon": 2.85,
+"limit": 100.12,
+"maturity": "16/11/2026",
+"max": 100.13,
+"min": 100.07,
+"tenor": "2 ans",
+"wavg": 100.13
+}
+],
+"total": {
+"allotted": 1400.0,
+"bids": 5110.0
+}
+},
+"2024-09-24": null,
+"2024-09-25": null,
+"2024-09-26": null,
+"2024-09-27": null,
+"2024-09-30": {
+"rows": [
+{
+"allotted": null,
+"bids": null,
+"coupon": null,
+"limit": null,
+"maturity": "31/03/2025",
+"max": null,
+"min": null,
+"tenor": "26 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": null,
+"coupon": 2.85,
+"limit": null,
+"maturity": "16/11/2026",
+"max": null,
+"min": null,
+"tenor": "2 ans",
+"wavg": null
+},
+{
+"allotted": 500.0,
+"bids": 4000.0,
+"coupon": 3.55,
+"limit": 102.12,
+"maturity": "18/06/2035",
+"max": 102.12,
+"min": 100.42,
+"tenor": "10 ans",
+"wavg": 102.12
+},
+{
+"allotted": 500.0,
+"bids": 1000.0,
+"coupon": 4.0,
+"limit": 100.0,
+"maturity": "14/08/2045",
+"max": 100.0,
+"min": 99.26,
+"tenor": "20 ans",
+"wavg": 100.0
+},
+{
+"allotted": 1570.0,
+"bids": 3425.0,
+"coupon": 4.5,
+"limit": 100.33,
+"maturity": "19/04/2055",
+"max": 101.01,
+"min": 97.75,
+"tenor": "30 ans",
+"wavg": 100.4
+}
+],
+"total": {
+"allotted": 2570.0,
+"bids": 8425.0
+}
+},
+"2024-10-01": null,
+"2024-10-02": null,
+"2024-10-03": null,
+"2024-10-04": null,
+"2024-10-07": {
+"rows": [
+{
+"allotted": 100.0,
+"bids": 480.0,
+"coupon": null,
+"limit": 2.49,
+"maturity": "06/01/2025",
+"max": 2.54,
+"min": 2.49,
+"tenor": "13 semaines",
+"wavg": 2.49
+},
+{
+"allotted": null,
+"bids": null,
+"coupon": 2.9,
+"limit": null,
+"maturity": "21/07/2025",
+"max": null,
+"min": null,
+"tenor": "52 semaines",
+"wavg": null
+},
+{
+"allotted": 500.0,
+"bids": 3484.2,
+"coupon": 2.85,
+"limit": 100.0,
+"maturity": "16/11/2026",
+"max": 100.0,
+"min": 99.96,
+"tenor": "2 ans",
+"wavg": 100.0
+}
+],
+"total": {
+"allotted": 600.0,
+"bids": 3964.2
+}
+},
+"2024-10-08": null,
+"2024-10-09": null,
+"2024-10-10": null,
+"2024-10-11": null,
+"2024-10-14": {
+"rows": [
+{
+"allotted": 100.0,
+"bids": 450.0,
+"coupon": null,
+"limit": 2.58,
+"maturity": "14/04/2025",
+"max": 2.79,
+"min": 2.58,
+"tenor": "26 semaines",
+"wavg": 2.58
+},
+{
+"allotted": null,
+"bids": null,
+"coupon": 2.9,
+"limit": null,
+"maturity": "21/07/2025",
+"max": null,
+"min": null,
+"tenor": "52 semaines",
+"wavg": null
+},
+{
+"allotted": 600.0,
+"bids": 2120.0,
+"coupon": 3.3,
+"limit": 101.47,
+"maturity": "15/04/2030",
+"max": 101.47,
+"min": 101.02,
+"tenor": "5 ans",
+"wavg": 101.47
+},
+{
+"allotted": 300.0,
+"bids": 1643.4,
+"coupon": 3.65,
+"limit": 100.56,
+"maturity": "16/07/2040",
+"max": 100.56,
+"min": 100.23,
+"tenor": "15 ans",
+"wavg": 100.56
+}
+],
+"total": {
+"allotted": 1000.0,
+"bids": 4213.4
+}
+},
+"2024-10-15": null,
+"2024-10-16": null,
+"2024-10-17": null,
+"2024-10-18": null,
+"2024-10-21": {
+"rows": [
+{
+"allotted": null,
+"bids": 300.0,
+"coupon": null,
+"limit": null,
+"maturity": "20/01/2025",
+"max": 2.74,
+"min": 2.4,
+"tenor": "13 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 200.0,
+"coupon": 2.9,
+"limit": null,
+"maturity": "21/07/2025",
+"max": 100.06,
+"min": 100.05,
+"tenor": "52 semaines",
+"wavg": null
+},
+{
+"allotted": 500.0,
+"bids": 3100.0,
+"coupon": 2.85,
+"limit": 100.09,
+"maturity": "16/11/2026",
+"max": 100.09,
+"min": 99.96,
+"tenor": "2 ans",
+"wavg": 100.09
+}
+],
+"total": {
+"allotted": 500.0,
+"bids": 3600.0
+}
+},
+"2024-10-22": null,
+"2024-10-23": null,
+"2024-10-24": null,
+"2024-10-25": null,
+"2024-10-28": {
+"rows": [
+{
+"allotted": 200.0,
+"bids": 400.0,
+"coupon": null,
+"limit": 2.39,
+"maturity": "27/01/2025",
+"max": 2.71,
+"min": 2.39,
+"tenor": "13 semaines",
+"wavg": 2.39
+},
+{
+"allotted": null,
+"bids": 100.0,
+"coupon": 2.9,
+"limit": null,
+"maturity": "21/07/2025",
+"max": 100.11,
+"min": 100.11,
+"tenor": "52 semaines",
+"wavg": null
+},
+{
+"allotted": 800.0,
+"bids": 2680.0,
+"coupon": 2.85,
+"limit": 100.11,
+"maturity": "16/11/2026",
+"max": 100.12,
+"min": 100.01,
+"tenor": "2 ans",
+"wavg": 100.11
+}
+],
+"total": {
+"allotted": 1000.0,
+"bids": 3180.0
+}
+},
+"2024-10-29": null,
+"2024-10-30": null,
+"2024-10-31": null,
+"2024-11-01": null,
+"2024-11-04": {
+"rows": [
+{
+"allotted": 195.0,
+"bids": 195.0,
+"coupon": null,
+"limit": 2.58,
+"maturity": "05/05/2025",
+"max": 2.58,
+"min": 2.58,
+"tenor": "26 semaines",
+"wavg": 2.58
+},
+{
+"allotted": 700.0,
+"bids": 1000.0,
+"coupon": 2.85,
+"limit": 100.11,
+"maturity": "16/11/2026",
+"max": 100.11,
+"min": 100.08,
+"tenor": "2 ans",
+"wavg": 100.11
+},
+{
+"allotted": 330.0,
+"bids": 830.0,
+"coupon": 3.55,
+"limit": 102.32,
+"maturity": "18/06/2035",
+"max": 102.32,
+"min": 101.82,
+"tenor": "10 ans",
+"wavg": 102.32
+},
+{
+"allotted": 1775.0,
+"bids": 6089.2,
+"coupon": 4.0,
+"limit": 101.44,
+"maturity": "14/08/2045",
+"max": 101.77,
+"min": 100.64,
+"tenor": "20 ans",
+"wavg": 101.59
+}
+],
+"total": {
+"allotted": 3000.0,
+"bids": 8114.2
+}
+},
+"2024-11-05": null,
+"2024-11-06": null,
+"2024-11-07": null,
+"2024-11-08": null,
+"2024-11-11": {
+"rows": [
+{
+"allotted": null,
+"bids": 696.7,
+"coupon": null,
+"limit": null,
+"maturity": "10/02/2025",
+"max": 2.76,
+"min": 2.35,
+"tenor": "13 semaines",
+"wavg": null
+},
+{
+"allotted": 1200.0,
+"bids": 1360.0,
+"coupon": 2.7,
+"limit": 99.99,
+"maturity": "19/01/2026",
+"max": 99.99,
+"min": 99.88,
+"tenor": "52 semaines",
+"wavg": 99.99
+},
+{
+"allotted": 400.0,
+"bids": 2580.0,
+"coupon": 2.85,
+"limit": 100.17,
+"maturity": "16/11/2026",
+"max": 100.18,
+"min": 99.99,
+"tenor": "2 ans",
+"wavg": 100.17
+}
+],
+"total": {
+"allotted": 1600.0,
+"bids": 4636.7
+}
+},
+"2024-11-12": null,
+"2024-11-13": null,
+"2024-11-14": null,
+"2024-11-15": null,
+"2024-11-18": null,
+"2024-11-19": {
+"rows": [
+{
+"allotted": 100.0,
+"bids": 250.0,
+"coupon": null,
+"limit": 2.54,
+"maturity": "20/05/2025",
+"max": 2.58,
+"min": 2.54,
+"tenor": "26 semaines",
+"wavg": 2.54
+},
+{
+"allotted": 200.0,
+"bids": 500.0,
+"coupon": 2.7,
+"limit": 100.01,
+"maturity": "19/01/2026",
+"max": 100.01,
+"min": 99.99,
+"tenor": "52 semaines",
+"wavg": 100.01
+},
+{
+"allotted": 1000.0,
+"bids": 3050.0,
+"coupon": 3.3,
+"limit": 101.65,
+"maturity": "15/04/2030",
+"max": 101.7,
+"min": 101.43,
+"tenor": "5 ans",
+"wavg": 101.68
+},
+{
+"allotted": null,
+"bids": 642.0,
+"coupon": 3.65,
+"limit": null,
+"maturity": "16/07/2040",
+"max": 101.18,
+"min": 100.52,
+"tenor": "15 ans",
+"wavg": null
+}
+],
+"total": {
+"allotted": 1300.0,
+"bids": 4442.0
+}
+},
+"2024-11-20": null,
+"2024-11-21": null,
+"2024-11-22": null,
+"2024-11-25": {
+"rows": [
+{
+"allotted": null,
+"bids": 550.0,
+"coupon": null,
+"limit": null,
+"maturity": "24/02/2025",
+"max": 2.65,
+"min": 2.34,
+"tenor": "13 semaines",
+"wavg": null
+},
+{
+"allotted": 200.0,
+"bids": 550.0,
+"coupon": 2.7,
+"limit": 100.06,
+"maturity": "19/01/2026",
+"max": 100.06,
+"min": 99.99,
+"tenor": "52 semaines",
+"wavg": 100.06
+},
+{
+"allotted": 200.0,
+"bids": 1500.0,
+"coupon": 2.85,
+"limit": 100.27,
+"maturity": "16/11/2026",
+"max": 100.27,
+"min": 100.07,
+"tenor": "2 ans",
+"wavg": 100.27
+}
+],
+"total": {
+"allotted": 400.0,
+"bids": 2600.0
+}
+},
+"2024-11-26": null,
+"2024-11-27": null,
+"2024-11-28": null,
+"2024-11-29": null,
+"2024-12-02": {
+"rows": [
+{
+"allotted": null,
+"bids": 200.0,
+"coupon": null,
+"limit": null,
+"maturity": "02/06/2025",
+"max": 2.7,
+"min": 2.57,
+"tenor": "26 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 700.0,
+"coupon": 2.85,
+"limit": null,
+"maturity": "16/11/2026",
+"max": 100.15,
+"min": 99.97,
+"tenor": "2 ans",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 100.0,
+"coupon": 3.55,
+"limit": null,
+"maturity": "18/06/2035",
+"max": 101.91,
+"min": 101.91,
+"tenor": "10 ans",
+"wavg": null
+},
+{
+"allotted": 950.0,
+"bids": 1790.0,
+"coupon": 4.0,
+"limit": 102.3,
+"maturity": "14/08/2045",
+"max": 102.3,
+"min": 101.56,
+"tenor": "20 ans",
+"wavg": 102.3
+}
+],
+"total": {
+"allotted": 950.0,
+"bids": 2790.0
+}
+},
+"2024-12-03": null,
+"2024-12-04": null,
+"2024-12-05": null,
+"2024-12-06": null,
+"2024-12-09": {
+"rows": [
+{
+"allotted": null,
+"bids": 400.0,
+"coupon": null,
+"limit": null,
+"maturity": "10/03/2025",
+"max": 2.66,
+"min": 2.3,
+"tenor": "13 semaines",
+"wavg": null
+},
+{
+"allotted": 500.0,
+"bids": 600.0,
+"coupon": 2.7,
+"limit": 100.06,
+"maturity": "19/01/2026",
+"max": 100.14,
+"min": 99.89,
+"tenor": "52 semaines",
+"wavg": 100.11
+},
+{
+"allotted": null,
+"bids": 1150.0,
+"coupon": 2.85,
+"limit": null,
+"maturity": "16/11/2026",
+"max": 100.38,
+"min": 100.0,
+"tenor": "2 ans",
+"wavg": null
+}
+],
+"total": {
+"allotted": 500.0,
+"bids": 2150.0
+}
+},
+"2024-12-10": null,
+"2024-12-11": null,
+"2024-12-12": null,
+"2024-12-13": null,
+"2024-12-16": {
+"rows": [
+{
+"allotted": null,
+"bids": 300.0,
+"coupon": null,
+"limit": null,
+"maturity": "16/06/2025",
+"max": 2.49,
+"min": 2.38,
+"tenor": "26 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 350.0,
+"coupon": 2.7,
+"limit": null,
+"maturity": "19/01/2026",
+"max": 100.12,
+"min": 99.86,
+"tenor": "52 semaines",
+"wavg": null
+},
+{
+"allotted": 400.0,
+"bids": 1650.0,
+"coupon": 3.3,
+"limit": 101.68,
+"maturity": "15/04/2030",
+"max": 101.73,
+"min": 101.04,
+"tenor": "5 ans",
+"wavg": 101.69
+},
+{
+"allotted": null,
+"bids": 140.0,
+"coupon": 3.65,
+"limit": null,
+"maturity": "16/07/2040",
+"max": 99.72,
+"min": 99.61,
+"tenor": "15 ans",
+"wavg": null
+}
+],
+"total": {
+"allotted": 400.0,
+"bids": 2440.0
+}
+},
+"2024-12-17": null,
+"2024-12-18": null,
+"2024-12-19": null,
+"2024-12-20": null,
+"2024-12-23": {
+"rows": [
+{
+"allotted": 100.0,
+"bids": 1200.0,
+"coupon": null,
+"limit": 2.28,
+"maturity": "24/03/2025",
+"max": 2.55,
+"min": 2.28,
+"tenor": "13 semaines",
+"wavg": 2.28
+},
+{
+"allotted": null,
+"bids": 300.0,
+"coupon": 2.7,
+"limit": null,
+"maturity": "19/01/2026",
+"max": 100.21,
+"min": 99.95,
+"tenor": "52 semaines",
+"wavg": null
+},
+{
+"allotted": 400.0,
+"bids": 1500.0,
+"coupon": 2.85,
+"limit": 100.39,
+"maturity": "16/11/2026",
+"max": 100.5,
+"min": 100.1,
+"tenor": "2 ans",
+"wavg": 100.43
+}
+],
+"total": {
+"allotted": 500.0,
+"bids": 3000.0
+}
+},
+"2024-12-24": null,
+"2024-12-25": null,
+"2024-12-26": null,
+"2024-12-27": null,
+"2024-12-30": {
+"rows": [
+{
+"allotted": null,
+"bids": 800.0,
+"coupon": null,
+"limit": null,
+"maturity": "31/03/2025",
+"max": 2.5,
+"min": 2.28,
+"tenor": "13 semaines",
+"wavg": null
+},
+{
+"allotted": 100.0,
+"bids": 850.0,
+"coupon": 2.7,
+"limit": 100.21,
+"maturity": "19/01/2026",
+"max": 100.21,
+"min": 100.02,
+"tenor": "52 semaines",
+"wavg": 100.21
+},
+{
+"allotted": null,
+"bids": 600.0,
+"coupon": 2.85,
+"limit": null,
+"maturity": "16/11/2026",
+"max": 100.5,
+"min": 100.1,
+"tenor": "2 ans",
+"wavg": null
+}
+],
+"total": {
+"allotted": 100.0,
+"bids": 2250.0
+}
+},
+"2024-12-31": null,
+"2025-01-01": null,
+"2025-01-02": null,
+"2025-01-03": null,
+"2025-01-06": {
+"rows": [
+{
+"allotted": 100.0,
+"bids": 100.0,
+"coupon": null,
+"limit": 2.54,
+"maturity": "07/07/2025",
+"max": 2.54,
+"min": 2.54,
+"tenor": "26 semaines",
+"wavg": 2.54
+},
+{
+"allotted": 550.0,
+"bids": 2800.0,
+"coupon": 2.65,
+"limit": 100.03,
+"maturity": "15/03/2027",
+"max": 100.06,
+"min": 99.87,
+"tenor": "2 ans",
+"wavg": 100.03
+},
+{
+"allotted": 4310.0,
+"bids": 4710.0,
+"coupon": 3.55,
+"limit": 102.68,
+"maturity": "18/06/2035",
+"max": 103.0,
+"min": 102.5,
+"tenor": "10 ans",
+"wavg": 102.77
+},
+{
+"allotted": 670.0,
+"bids": 730.6,
+"coupon": 4.0,
+"limit": 102.95,
+"maturity": "14/08/2045",
+"max": 103.12,
+"min": 102.37,
+"tenor": "20 ans",
+"wavg": 103.08
+},
+{
+"allotted": 1425.0,
+"bids": 3762.1,
+"coupon": 4.5,
+"limit": 104.31,
+"maturity": "19/04/2055",
+"max": 104.76,
+"min": 102.23,
+"tenor": "30 ans",
+"wavg": 104.37
+}
+],
+"total": {
+"allotted": 7055.0,
+"bids": 12102.7
+}
+},
+"2025-01-07": null,
+"2025-01-08": null,
+"2025-01-09": null,
+"2025-01-10": null,
+"2025-01-13": {
+"rows": [
+{
+"allotted": null,
+"bids": 1000.0,
+"coupon": null,
+"limit": null,
+"maturity": "14/04/2025",
+"max": 2.52,
+"min": 2.38,
+"tenor": "13 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 340.0,
+"coupon": 2.7,
+"limit": null,
+"maturity": "19/01/2026",
+"max": 100.11,
+"min": 100.1,
+"tenor": "52 semaines",
+"wavg": null
+},
+{
+"allotted": 3000.0,
+"bids": 5100.0,
+"coupon": 2.65,
+"limit": 100.03,
+"maturity": "15/03/2027",
+"max": 100.06,
+"min": 99.93,
+"tenor": "2 ans",
+"wavg": 100.05
+}
+],
+"total": {
+"allotted": 3000.0,
+"bids": 6440.0
+}
+},
+"2025-01-14": null,
+"2025-01-15": null,
+"2025-01-16": null,
+"2025-01-17": null,
+"2025-01-20": {
+"rows": [
+{
+"allotted": null,
+"bids": 1350.0,
+"coupon": null,
+"limit": null,
+"maturity": "21/07/2025",
+"max": 2.54,
+"min": 2.48,
+"tenor": "26 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 600.0,
+"coupon": 2.7,
+"limit": null,
+"maturity": "19/01/2026",
+"max": 100.14,
+"min": 100.08,
+"tenor": "52 semaines",
+"wavg": null
+},
+{
+"allotted": 2980.0,
+"bids": 3430.0,
+"coupon": 3.3,
+"limit": 102.02,
+"maturity": "15/04/2030",
+"max": 102.26,
+"min": 101.78,
+"tenor": "5 ans",
+"wavg": 102.17
+},
+{
+"allotted": 1885.0,
+"bids": 2445.0,
+"coupon": 3.65,
+"limit": 101.82,
+"maturity": "16/07/2040",
+"max": 102.14,
+"min": 101.42,
+"tenor": "15 ans",
+"wavg": 101.97
+}
+],
+"total": {
+"allotted": 4865.0,
+"bids": 7825.0
+}
+},
+"2025-01-21": null,
+"2025-01-22": null,
+"2025-01-23": null,
+"2025-01-24": null,
+"2025-01-27": {
+"rows": [
+{
+"allotted": 100.0,
+"bids": 1400.0,
+"coupon": null,
+"limit": 2.28,
+"maturity": "28/04/2025",
+"max": 2.55,
+"min": 2.28,
+"tenor": "13 semaines",
+"wavg": 2.28
+},
+{
+"allotted": 100.0,
+"bids": 470.0,
+"coupon": 2.7,
+"limit": 100.16,
+"maturity": "19/01/2026",
+"max": 100.16,
+"min": 100.1,
+"tenor": "52 semaines",
+"wavg": 100.16
+},
+{
+"allotted": 2800.0,
+"bids": 5760.0,
+"coupon": 2.65,
+"limit": 100.1,
+"maturity": "15/03/2027",
+"max": 100.1,
+"min": 100.0,
+"tenor": "2 ans",
+"wavg": 100.1
+}
+],
+"total": {
+"allotted": 3000.0,
+"bids": 7630.0
+}
+},
+"2025-01-28": null,
+"2025-01-29": null,
+"2025-01-30": null,
+"2025-01-31": null,
+"2025-02-03": {
+"rows": [
+{
+"allotted": 250.0,
+"bids": 750.0,
+"coupon": null,
+"limit": 2.44,
+"maturity": "04/08/2025",
+"max": 2.52,
+"min": 2.4,
+"tenor": "26 semaines",
+"wavg": 2.43
+},
+{
+"allotted": null,
+"bids": 1300.0,
+"coupon": 2.65,
+"limit": null,
+"maturity": "15/03/2027",
+"max": 100.12,
+"min": 100.03,
+"tenor": "2 ans",
+"wavg": null
+},
+{
+"allotted": 1000.0,
+"bids": 3590.0,
+"coupon": 3.55,
+"limit": 103.22,
+"maturity": "18/06/2035",
+"max": 103.22,
+"min": 102.63,
+"tenor": "10 ans",
+"wavg": 103.22
+},
+{
+"allotted": 165.0,
+"bids": 880.0,
+"coupon": 4.0,
+"limit": 103.48,
+"maturity": "14/08/2045",
+"max": 103.5,
+"min": 102.91,
+"tenor": "20 ans",
+"wavg": 103.49
+}
+],
+"total": {
+"allotted": 1415.0,
+"bids": 6520.0
+}
+},
+"2025-02-04": null,
+"2025-02-05": null,
+"2025-02-06": null,
+"2025-02-07": null,
+"2025-02-10": {
+"rows": [
+{
+"allotted": 200.0,
+"bids": 750.0,
+"coupon": null,
+"limit": 2.38,
+"maturity": "12/05/2025",
+"max": 2.5,
+"min": 2.27,
+"tenor": "13 semaines",
+"wavg": 2.33
+},
+{
+"allotted": 450.0,
+"bids": 950.0,
+"coupon": 2.7,
+"limit": 100.06,
+"maturity": "19/01/2026",
+"max": 100.09,
+"min": 100.02,
+"tenor": "52 semaines",
+"wavg": 100.06
+},
+{
+"allotted": 3015.0,
+"bids": 3115.0,
+"coupon": 2.65,
+"limit": 99.98,
+"maturity": "15/03/2027",
+"max": 100.13,
+"min": 99.96,
+"tenor": "2 ans",
+"wavg": 100.06
+}
+],
+"total": {
+"allotted": 3665.0,
+"bids": 4815.0
+}
+},
+"2025-02-11": null,
+"2025-02-12": null,
+"2025-02-13": null,
+"2025-02-14": null,
+"2025-02-17": {
+"rows": [
+{
+"allotted": 100.0,
+"bids": 980.0,
+"coupon": null,
+"limit": 2.43,
+"maturity": "18/08/2025",
+"max": 2.62,
+"min": 2.43,
+"tenor": "26 semaines",
+"wavg": 2.43
+},
+{
+"allotted": 2830.0,
+"bids": 2870.0,
+"coupon": 2.7,
+"limit": 100.04,
+"maturity": "19/01/2026",
+"max": 100.06,
+"min": 100.02,
+"tenor": "52 semaines",
+"wavg": 100.05
+},
+{
+"allotted": 1750.0,
+"bids": 2915.0,
+"coupon": 2.85,
+"limit": 99.71,
+"maturity": "14/10/2030",
+"max": 99.8,
+"min": 99.53,
+"tenor": "5 ans",
+"wavg": 99.74
+},
+{
+"allotted": null,
+"bids": 215.0,
+"coupon": 3.65,
+"limit": null,
+"maturity": "16/07/2040",
+"max": 101.9,
+"min": 101.34,
+"tenor": "15 ans",
+"wavg": null
+}
+],
+"total": {
+"allotted": 4680.0,
+"bids": 6980.0
+}
+},
+"2025-02-18": null,
+"2025-02-19": null,
+"2025-02-20": null,
+"2025-02-21": null,
+"2025-02-24": {
+"rows": [
+{
+"allotted": 100.0,
+"bids": 895.0,
+"coupon": null,
+"limit": 2.32,
+"maturity": "26/05/2025",
+"max": 2.52,
+"min": 2.32,
+"tenor": "13 semaines",
+"wavg": 2.32
+},
+{
+"allotted": 1470.0,
+"bids": 2320.0,
+"coupon": 2.6,
+"limit": 99.97,
+"maturity": "16/03/2026",
+"max": 99.99,
+"min": 99.82,
+"tenor": "52 semaines",
+"wavg": 99.98
+},
+{
+"allotted": 1500.0,
+"bids": 4492.1,
+"coupon": 2.65,
+"limit": 99.94,
+"maturity": "19/07/2027",
+"max": 99.98,
+"min": 99.86,
+"tenor": "2 ans",
+"wavg": 99.94
+}
+],
+"total": {
+"allotted": 3070.0,
+"bids": 7707.1
+}
+},
+"2025-02-25": null,
+"2025-02-26": null,
+"2025-02-27": null,
+"2025-02-28": null,
+"2025-03-03": {
+"rows": [
+{
+"allotted": 600.0,
+"bids": 1600.0,
+"coupon": null,
+"limit": 2.39,
+"maturity": "01/09/2025",
+"max": 2.56,
+"min": 2.39,
+"tenor": "26 semaines",
+"wavg": 2.39
+},
+{
+"allotted": 1300.0,
+"bids": 3630.0,
+"coupon": 2.65,
+"limit": 99.94,
+"maturity": "19/07/2027",
+"max": 99.98,
+"min": 99.89,
+"tenor": "2 ans",
+"wavg": 99.95
+},
+{
+"allotted": 2610.0,
+"bids": 4344.5,
+"coupon": 3.55,
+"limit": 103.06,
+"maturity": "18/06/2035",
+"max": 103.2,
+"min": 102.81,
+"tenor": "10 ans",
+"wavg": 103.09
+},
+{
+"allotted": null,
+"bids": 335.0,
+"coupon": 4.0,
+"limit": null,
+"maturity": "14/08/2045",
+"max": 103.4,
+"min": 103.09,
+"tenor": "20 ans",
+"wavg": null
+}
+],
+"total": {
+"allotted": 4510.0,
+"bids": 9909.5
+}
+},
+"2025-03-04": null,
+"2025-03-05": null,
+"2025-03-06": null,
+"2025-03-07": null,
+"2025-03-10": {
+"rows": [
+{
+"allotted": null,
+"bids": 450.0,
+"coupon": null,
+"limit": null,
+"maturity": "09/06/2025",
+"max": 2.9,
+"min": 2.27,
+"tenor": "13 semaines",
+"wavg": null
+},
+{
+"allotted": 1500.0,
+"bids": 1900.0,
+"coupon": 2.6,
+"limit": 99.97,
+"maturity": "16/03/2026",
+"max": 100.02,
+"min": 99.95,
+"tenor": "52 semaines",
+"wavg": 99.98
+},
+{
+"allotted": 1080.0,
+"bids": 2720.0,
+"coupon": 2.65,
+"limit": 99.93,
+"maturity": "19/07/2027",
+"max": 99.95,
+"min": 99.86,
+"tenor": "2 ans",
+"wavg": 99.94
+}
+],
+"total": {
+"allotted": 2580.0,
+"bids": 5070.0
+}
+},
+"2025-03-11": null,
+"2025-03-12": null,
+"2025-03-13": null,
+"2025-03-14": null,
+"2025-03-17": {
+"rows": [
+{
+"allotted": null,
+"bids": 250.0,
+"coupon": null,
+"limit": null,
+"maturity": "15/09/2025",
+"max": 2.58,
+"min": 2.4,
+"tenor": "26 semaines",
+"wavg": null
+},
+{
+"allotted": 500.0,
+"bids": 750.0,
+"coupon": 2.6,
+"limit": 99.99,
+"maturity": "16/03/2026",
+"max": 99.99,
+"min": 99.96,
+"tenor": "52 semaines",
+"wavg": 99.99
+},
+{
+"allotted": 1700.0,
+"bids": 3210.0,
+"coupon": 2.85,
+"limit": 99.78,
+"maturity": "14/10/2030",
+"max": 99.8,
+"min": 99.55,
+"tenor": "5 ans",
+"wavg": 99.78
+},
+{
+"allotted": 300.0,
+"bids": 530.0,
+"coupon": 3.65,
+"limit": 101.97,
+"maturity": "16/07/2040",
+"max": 101.97,
+"min": 101.67,
+"tenor": "15 ans",
+"wavg": 101.97
+}
+],
+"total": {
+"allotted": 2500.0,
+"bids": 4740.0
+}
+},
+"2025-03-18": null,
+"2025-03-19": null,
+"2025-03-20": null,
+"2025-03-21": null,
+"2025-03-24": {
+"rows": [
+{
+"allotted": 100.0,
+"bids": 950.0,
+"coupon": null,
+"limit": 2.2,
+"maturity": "23/06/2025",
+"max": 2.3,
+"min": 2.2,
+"tenor": "13 semaines",
+"wavg": 2.2
+},
+{
+"allotted": 250.0,
+"bids": 1150.0,
+"coupon": 2.6,
+"limit": 100.23,
+"maturity": "16/03/2026",
+"max": 100.25,
+"min": 100.12,
+"tenor": "52 semaines",
+"wavg": 100.24
+},
+{
+"allotted": 700.0,
+"bids": 2040.0,
+"coupon": 2.65,
+"limit": 100.47,
+"maturity": "19/07/2027",
+"max": 100.54,
+"min": 100.26,
+"tenor": "2 ans",
+"wavg": 100.48
+}
+],
+"total": {
+"allotted": 1050.0,
+"bids": 4140.0
+}
+},
+"2025-03-25": null,
+"2025-03-26": null,
+"2025-03-27": null,
+"2025-03-28": null,
+"2025-03-31": null,
+"2025-04-01": null,
+"2025-04-02": null,
+"2025-04-03": {
+"rows": [
+{
+"allotted": 100.0,
+"bids": 220.0,
+"coupon": null,
+"limit": 2.18,
+"maturity": "02/10/2025",
+"max": 2.25,
+"min": 2.18,
+"tenor": "26 semaines",
+"wavg": 2.18
+},
+{
+"allotted": null,
+"bids": 450.0,
+"coupon": 2.65,
+"limit": null,
+"maturity": "19/07/2027",
+"max": 100.53,
+"min": 100.48,
+"tenor": "2 ans",
+"wavg": null
+},
+{
+"allotted": 150.0,
+"bids": 518.8,
+"coupon": 3.55,
+"limit": 105.49,
+"maturity": "18/06/2035",
+"max": 105.67,
+"min": 104.9,
+"tenor": "10 ans",
+"wavg": 105.5
+},
+{
+"allotted": 200.0,
+"bids": 2341.5,
+"coupon": 4.0,
+"limit": 106.4,
+"maturity": "14/08/2045",
+"max": 106.4,
+"min": 105.37,
+"tenor": "20 ans",
+"wavg": 106.4
+},
+{
+"allotted": 400.0,
+"bids": 3171.5,
+"coupon": 4.5,
+"limit": 110.59,
+"maturity": "19/04/2055",
+"max": 111.71,
+"min": 108.51,
+"tenor": "30 ans",
+"wavg": 111.15
+}
+],
+"total": {
+"allotted": 850.0,
+"bids": 6701.8
+}
+},
+"2025-04-04": null,
+"2025-04-07": {
+"rows": [
+{
+"allotted": null,
+"bids": 450.0,
+"coupon": null,
+"limit": null,
+"maturity": "07/07/2025",
+"max": 2.19,
+"min": 2.13,
+"tenor": "13 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 450.0,
+"coupon": 2.6,
+"limit": null,
+"maturity": "16/03/2026",
+"max": 100.26,
+"min": 100.22,
+"tenor": "52 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 500.0,
+"coupon": 2.65,
+"limit": null,
+"maturity": "19/07/2027",
+"max": 100.56,
+"min": 100.5,
+"tenor": "2 ans",
+"wavg": null
+}
+],
+"total": {
+"allotted": 0.0,
+"bids": 1400.0
+}
+},
+"2025-04-08": null,
+"2025-04-09": null,
+"2025-04-10": null,
+"2025-04-11": null,
+"2025-04-14": {
+"rows": [
+{
+"allotted": null,
+"bids": 250.0,
+"coupon": null,
+"limit": null,
+"maturity": "13/10/2025",
+"max": 2.17,
+"min": 2.14,
+"tenor": "26 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 150.0,
+"coupon": 2.6,
+"limit": null,
+"maturity": "16/03/2026",
+"max": 100.3,
+"min": 100.28,
+"tenor": "52 semaines",
+"wavg": null
+},
+{
+"allotted": 300.0,
+"bids": 1050.0,
+"coupon": 2.85,
+"limit": 101.08,
+"maturity": "14/10/2030",
+"max": 101.09,
+"min": 100.78,
+"tenor": "5 ans",
+"wavg": 101.08
+},
+{
+"allotted": null,
+"bids": 1080.0,
+"coupon": 3.65,
+"limit": null,
+"maturity": "16/07/2040",
+"max": 104.54,
+"min": 104.14,
+"tenor": "15 ans",
+"wavg": null
+}
+],
+"total": {
+"allotted": 300.0,
+"bids": 2530.0
+}
+},
+"2025-04-15": null,
+"2025-04-16": null,
+"2025-04-17": null,
+"2025-04-18": null,
+"2025-04-21": {
+"rows": [
+{
+"allotted": null,
+"bids": 850.0,
+"coupon": null,
+"limit": null,
+"maturity": "21/07/2025",
+"max": 2.25,
+"min": 2.05,
+"tenor": "13 semaines",
+"wavg": null
+},
+{
+"allotted": 100.0,
+"bids": 550.0,
+"coupon": 2.6,
+"limit": 100.3,
+"maturity": "16/03/2026",
+"max": 100.3,
+"min": 100.23,
+"tenor": "52 semaines",
+"wavg": 100.3
+},
+{
+"allotted": 100.0,
+"bids": 1560.0,
+"coupon": 2.65,
+"limit": 100.59,
+"maturity": "19/07/2027",
+"max": 100.59,
+"min": 100.5,
+"tenor": "2 ans",
+"wavg": 100.59
+}
+],
+"total": {
+"allotted": 200.0,
+"bids": 2960.0
+}
+},
+"2025-04-22": null,
+"2025-04-23": null,
+"2025-04-24": null,
+"2025-04-25": null,
+"2025-04-28": {
+"rows": [
+{
+"allotted": null,
+"bids": 800.0,
+"coupon": null,
+"limit": null,
+"maturity": "28/07/2025",
+"max": 2.15,
+"min": 1.98,
+"tenor": "13 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 440.0,
+"coupon": 2.6,
+"limit": null,
+"maturity": "16/03/2026",
+"max": 100.33,
+"min": 100.23,
+"tenor": "52 semaines",
+"wavg": null
+},
+{
+"allotted": 500.0,
+"bids": 2877.8,
+"coupon": 2.65,
+"limit": 100.61,
+"maturity": "19/07/2027",
+"max": 100.65,
+"min": 100.52,
+"tenor": "2 ans",
+"wavg": 100.64
+}
+],
+"total": {
+"allotted": 500.0,
+"bids": 4117.8
+}
+},
+"2025-04-29": null,
+"2025-04-30": null,
+"2025-05-01": null,
+"2025-05-02": null,
+"2025-05-05": {
+"rows": [
+{
+"allotted": null,
+"bids": 520.0,
+"coupon": null,
+"limit": null,
+"maturity": "03/11/2025",
+"max": 2.15,
+"min": 1.98,
+"tenor": "26 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 2210.0,
+"coupon": 2.65,
+"limit": null,
+"maturity": "19/07/2027",
+"max": 100.76,
+"min": 100.64,
+"tenor": "2 ans",
+"wavg": null
+},
+{
+"allotted": 300.0,
+"bids": 2220.0,
+"coupon": 2.9,
+"limit": 100.47,
+"maturity": "14/05/2035",
+"max": 100.47,
+"min": 100.04,
+"tenor": "10 ans",
+"wavg": 100.47
+},
+{
+"allotted": 180.0,
+"bids": 730.0,
+"coupon": 4.0,
+"limit": 107.64,
+"maturity": "14/08/2045",
+"max": 107.67,
+"min": 106.45,
+"tenor": "20 ans",
+"wavg": 107.65
+}
+],
+"total": {
+"allotted": 480.0,
+"bids": 5680.0
+}
+},
+"2025-05-06": null,
+"2025-05-07": null,
+"2025-05-08": null,
+"2025-05-09": null,
+"2025-05-12": {
+"rows": [
+{
+"allotted": null,
+"bids": 950.0,
+"coupon": null,
+"limit": null,
+"maturity": "11/08/2025",
+"max": 2.2,
+"min": 1.95,
+"tenor": "13 semaines",
+"wavg": null
+},
+{
+"allotted": 200.0,
+"bids": 1100.0,
+"coupon": 2.6,
+"limit": 100.32,
+"maturity": "16/03/2026",
+"max": 100.34,
+"min": 100.28,
+"tenor": "52 semaines",
+"wavg": 100.33
+},
+{
+"allotted": 500.0,
+"bids": 3710.0,
+"coupon": 2.65,
+"limit": 100.79,
+"maturity": "19/07/2027",
+"max": 100.81,
+"min": 100.64,
+"tenor": "2 ans",
+"wavg": 100.8
+}
+],
+"total": {
+"allotted": 700.0,
+"bids": 5760.0
+}
+},
+"2025-05-13": null,
+"2025-05-14": null,
+"2025-05-15": null,
+"2025-05-16": null,
+"2025-05-19": {
+"rows": [
+{
+"allotted": 300.0,
+"bids": 450.0,
+"coupon": null,
+"limit": 2.0,
+"maturity": "17/11/2025",
+"max": 2.1,
+"min": 2.0,
+"tenor": "26 semaines",
+"wavg": 2.0
+},
+{
+"allotted": null,
+"bids": 400.0,
+"coupon": 2.6,
+"limit": null,
+"maturity": "16/03/2026",
+"max": 100.39,
+"min": 100.33,
+"tenor": "52 semaines",
+"wavg": null
+},
+{
+"allotted": 1300.0,
+"bids": 4485.0,
+"coupon": 2.85,
+"limit": 101.86,
+"maturity": "14/10/2030",
+"max": 101.91,
+"min": 101.33,
+"tenor": "5 ans",
+"wavg": 101.87
+},
+{
+"allotted": 500.0,
+"bids": 3560.0,
+"coupon": 3.65,
+"limit": 105.8,
+"maturity": "16/07/2040",
+"max": 105.8,
+"min": 105.02,
+"tenor": "15 ans",
+"wavg": 105.8
+}
+],
+"total": {
+"allotted": 2100.0,
+"bids": 8895.0
+}
+},
+"2025-05-20": null,
+"2025-05-21": null,
+"2025-05-22": null,
+"2025-05-23": null,
+"2025-05-26": {
+"rows": [
+{
+"allotted": null,
+"bids": 1000.0,
+"coupon": null,
+"limit": null,
+"maturity": "25/08/2025",
+"max": 2.18,
+"min": 1.79,
+"tenor": "13 semaines",
+"wavg": null
+},
+{
+"allotted": 200.0,
+"bids": 1350.0,
+"coupon": 2.6,
+"limit": 100.42,
+"maturity": "16/03/2026",
+"max": 100.42,
+"min": 100.32,
+"tenor": "52 semaines",
+"wavg": 100.42
+},
+{
+"allotted": 200.0,
+"bids": 2400.0,
+"coupon": 2.65,
+"limit": 100.99,
+"maturity": "19/07/2027",
+"max": 100.99,
+"min": 100.79,
+"tenor": "2 ans",
+"wavg": 100.99
+}
+],
+"total": {
+"allotted": 400.0,
+"bids": 4750.0
+}
+},
+"2025-05-27": null,
+"2025-05-28": null,
+"2025-05-29": null,
+"2025-05-30": null,
+"2025-06-02": {
+"rows": [
+{
+"allotted": null,
+"bids": 550.0,
+"coupon": null,
+"limit": null,
+"maturity": "01/12/2025",
+"max": 1.95,
+"min": 1.89,
+"tenor": "26 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 1950.0,
+"coupon": 2.65,
+"limit": null,
+"maturity": "19/07/2027",
+"max": 101.22,
+"min": 100.88,
+"tenor": "2 ans",
+"wavg": null
+},
+{
+"allotted": 2450.0,
+"bids": 2895.0,
+"coupon": 2.9,
+"limit": 101.95,
+"maturity": "14/05/2035",
+"max": 102.61,
+"min": 101.04,
+"tenor": "10 ans",
+"wavg": 102.04
+},
+{
+"allotted": 1100.0,
+"bids": 3258.0,
+"coupon": 3.4,
+"limit": 100.84,
+"maturity": "21/08/2045",
+"max": 101.47,
+"min": 100.0,
+"tenor": "20 ans",
+"wavg": 100.9
+}
+],
+"total": {
+"allotted": 3550.0,
+"bids": 8653.0
+}
+},
+"2025-06-03": null,
+"2025-06-04": null,
+"2025-06-05": null,
+"2025-06-06": null,
+"2025-06-09": null,
+"2025-06-10": {
+"rows": [
+{
+"allotted": 660.0,
+"bids": 1560.0,
+"coupon": null,
+"limit": 1.95,
+"maturity": "09/09/2025",
+"max": 2.08,
+"min": 1.68,
+"tenor": "13 semaines",
+"wavg": 1.84
+},
+{
+"allotted": null,
+"bids": 1100.0,
+"coupon": 2.6,
+"limit": null,
+"maturity": "16/03/2026",
+"max": 100.51,
+"min": 100.39,
+"tenor": "52 semaines",
+"wavg": null
+},
+{
+"allotted": 3050.0,
+"bids": 4270.0,
+"coupon": 2.65,
+"limit": 101.08,
+"maturity": "19/07/2027",
+"max": 101.28,
+"min": 100.88,
+"tenor": "2 ans",
+"wavg": 101.18
+}
+],
+"total": {
+"allotted": 3710.0,
+"bids": 6930.0
+}
+},
+"2025-06-11": null,
+"2025-06-12": null,
+"2025-06-13": null,
+"2025-06-16": {
+"rows": [
+{
+"allotted": null,
+"bids": 600.0,
+"coupon": null,
+"limit": null,
+"maturity": "15/12/2025",
+"max": 2.05,
+"min": 1.6,
+"tenor": "26 semaines",
+"wavg": null
+},
+{
+"allotted": 600.0,
+"bids": 950.0,
+"coupon": 2.1,
+"limit": 100.09,
+"maturity": "17/08/2026",
+"max": 100.6,
+"min": 100.02,
+"tenor": "52 semaines",
+"wavg": 100.26
+},
+{
+"allotted": 2020.0,
+"bids": 2620.0,
+"coupon": 2.85,
+"limit": 102.08,
+"maturity": "14/10/2030",
+"max": 103.09,
+"min": 101.8,
+"tenor": "5 ans",
+"wavg": 102.37
+},
+{
+"allotted": 670.0,
+"bids": 900.0,
+"coupon": 3.05,
+"limit": 100.08,
+"maturity": "16/07/2040",
+"max": 101.89,
+"min": 99.7,
+"tenor": "15 ans",
+"wavg": 100.71
+}
+],
+"total": {
+"allotted": 3290.0,
+"bids": 5070.0
+}
+},
+"2025-06-17": null,
+"2025-06-18": null,
+"2025-06-19": null,
+"2025-06-20": null,
+"2025-06-23": {
+"rows": [
+{
+"allotted": 960.0,
+"bids": 960.0,
+"coupon": null,
+"limit": 1.83,
+"maturity": "22/09/2025",
+"max": 1.83,
+"min": 1.39,
+"tenor": "13 semaines",
+"wavg": 1.73
+},
+{
+"allotted": 1060.0,
+"bids": 1260.0,
+"coupon": 2.1,
+"limit": 100.09,
+"maturity": "17/08/2026",
+"max": 100.55,
+"min": 99.97,
+"tenor": "52 semaines",
+"wavg": 100.3
+},
+{
+"allotted": 1500.0,
+"bids": 1900.0,
+"coupon": 2.2,
+"limit": 100.02,
+"maturity": "20/09/2027",
+"max": 100.4,
+"min": 99.9,
+"tenor": "2 ans",
+"wavg": 100.27
+}
+],
+"total": {
+"allotted": 3520.0,
+"bids": 4120.0
+}
+},
+"2025-06-24": null,
+"2025-06-25": null,
+"2025-06-26": null,
+"2025-06-27": null,
+"2025-06-30": {
+"rows": [
+{
+"allotted": null,
+"bids": 550.0,
+"coupon": null,
+"limit": null,
+"maturity": "29/12/2025",
+"max": 2.28,
+"min": 2.07,
+"tenor": "26 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 2400.0,
+"coupon": 2.2,
+"limit": null,
+"maturity": "20/09/2027",
+"max": 100.24,
+"min": 99.64,
+"tenor": "2 ans",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 1750.0,
+"coupon": 2.9,
+"limit": null,
+"maturity": "14/05/2035",
+"max": 101.1,
+"min": 99.51,
+"tenor": "10 ans",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 200.0,
+"coupon": 3.4,
+"limit": null,
+"maturity": "21/08/2045",
+"max": 100.49,
+"min": 99.89,
+"tenor": "20 ans",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 180.0,
+"coupon": 3.8,
+"limit": null,
+"maturity": "14/02/2056",
+"max": 99.57,
+"min": 98.51,
+"tenor": "30 ans",
+"wavg": null
+}
+],
+"total": {
+"allotted": 0.0,
+"bids": 5080.0
+}
+},
+"2025-07-01": null,
+"2025-07-02": null,
+"2025-07-03": null,
+"2025-07-04": null,
+"2025-07-07": null,
+"2025-07-08": null,
+"2025-07-09": null,
+"2025-07-10": null,
+"2025-07-11": null,
+"2025-07-14": {
+"rows": [
+{
+"allotted": null,
+"bids": 700.0,
+"coupon": null,
+"limit": null,
+"maturity": "12/01/2026",
+"max": 2.13,
+"min": 1.9,
+"tenor": "26 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 1700.0,
+"coupon": 2.1,
+"limit": null,
+"maturity": "17/08/2026",
+"max": 100.08,
+"min": 99.83,
+"tenor": "52 semaines",
+"wavg": null
+},
+{
+"allotted": 3070.0,
+"bids": 4830.0,
+"coupon": 2.85,
+"limit": 102.03,
+"maturity": "14/10/2030",
+"max": 102.17,
+"min": 101.83,
+"tenor": "5 ans",
+"wavg": 102.09
+},
+{
+"allotted": 1770.0,
+"bids": 2805.0,
+"coupon": 3.05,
+"limit": 99.64,
+"maturity": "16/07/2040",
+"max": 99.66,
+"min": 98.57,
+"tenor": "15 ans",
+"wavg": 99.64
+}
+],
+"total": {
+"allotted": 4840.0,
+"bids": 10035.0
+}
+},
+"2025-07-15": null,
+"2025-07-16": null,
+"2025-07-17": null,
+"2025-07-18": null,
+"2025-07-21": {
+"rows": [
+{
+"allotted": null,
+"bids": 1200.0,
+"coupon": null,
+"limit": null,
+"maturity": "20/10/2025",
+"max": 2.15,
+"min": 1.72,
+"tenor": "13 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 1120.0,
+"coupon": 2.1,
+"limit": null,
+"maturity": "17/08/2026",
+"max": 100.04,
+"min": 99.89,
+"tenor": "52 semaines",
+"wavg": null
+},
+{
+"allotted": 2000.0,
+"bids": 4940.0,
+"coupon": 2.2,
+"limit": 99.89,
+"maturity": "20/09/2027",
+"max": 100.06,
+"min": 99.77,
+"tenor": "2 ans",
+"wavg": 99.93
+}
+],
+"total": {
+"allotted": 2000.0,
+"bids": 7260.0
+}
+},
+"2025-07-22": null,
+"2025-07-23": null,
+"2025-07-24": null,
+"2025-07-25": null,
+"2025-07-28": {
+"rows": [
+{
+"allotted": null,
+"bids": 1500.0,
+"coupon": null,
+"limit": null,
+"maturity": "27/10/2025",
+"max": 2.0,
+"min": 1.72,
+"tenor": "13 semaines",
+"wavg": null
+},
+{
+"allotted": 150.0,
+"bids": 850.0,
+"coupon": 2.1,
+"limit": 100.03,
+"maturity": "17/08/2026",
+"max": 100.03,
+"min": 99.9,
+"tenor": "52 semaines",
+"wavg": 100.03
+},
+{
+"allotted": 2650.0,
+"bids": 3950.0,
+"coupon": 2.2,
+"limit": 99.89,
+"maturity": "20/09/2027",
+"max": 99.95,
+"min": 99.79,
+"tenor": "2 ans",
+"wavg": 99.92
+}
+],
+"total": {
+"allotted": 2800.0,
+"bids": 6300.0
+}
+},
+"2025-07-29": null,
+"2025-07-30": null,
+"2025-07-31": null,
+"2025-08-01": null,
+"2025-08-04": {
+"rows": [
+{
+"allotted": 400.0,
+"bids": 600.0,
+"coupon": null,
+"limit": 1.99,
+"maturity": "02/02/2026",
+"max": 2.1,
+"min": 1.75,
+"tenor": "26 semaines",
+"wavg": 1.94
+},
+{
+"allotted": 1500.0,
+"bids": 2650.0,
+"coupon": 2.25,
+"limit": 100.0,
+"maturity": "16/08/2027",
+"max": 100.07,
+"min": 99.94,
+"tenor": "2 ans",
+"wavg": 100.02
+},
+{
+"allotted": 1230.0,
+"bids": 1915.0,
+"coupon": 2.9,
+"limit": 101.48,
+"maturity": "14/05/2035",
+"max": 101.8,
+"min": 101.23,
+"tenor": "10 ans",
+"wavg": 101.67
+},
+{
+"allotted": 1870.0,
+"bids": 2520.0,
+"coupon": 3.4,
+"limit": 100.63,
+"maturity": "21/08/2045",
+"max": 101.18,
+"min": 100.38,
+"tenor": "20 ans",
+"wavg": 100.93
+}
+],
+"total": {
+"allotted": 5000.0,
+"bids": 7685.0
+}
+},
+"2025-08-05": null,
+"2025-08-06": null,
+"2025-08-07": null,
+"2025-08-08": null,
+"2025-08-11": {
+"rows": [
+{
+"allotted": null,
+"bids": 750.0,
+"coupon": null,
+"limit": null,
+"maturity": "10/11/2025",
+"max": 1.94,
+"min": 1.73,
+"tenor": "13 semaines",
+"wavg": null
+},
+{
+"allotted": 500.0,
+"bids": 850.0,
+"coupon": 2.1,
+"limit": 100.04,
+"maturity": "17/08/2026",
+"max": 100.04,
+"min": 99.88,
+"tenor": "52 semaines",
+"wavg": 100.04
+},
+{
+"allotted": 2410.0,
+"bids": 2860.0,
+"coupon": 2.25,
+"limit": 99.99,
+"maturity": "16/08/2027",
+"max": 100.04,
+"min": 99.94,
+"tenor": "2 ans",
+"wavg": 100.01
+}
+],
+"total": {
+"allotted": 2910.0,
+"bids": 4460.0
+}
+},
+"2025-08-12": null,
+"2025-08-13": null,
+"2025-08-14": null,
+"2025-08-15": null,
+"2025-08-18": {
+"rows": [
+{
+"allotted": null,
+"bids": 800.0,
+"coupon": null,
+"limit": null,
+"maturity": "16/02/2026",
+"max": 1.95,
+"min": 1.9,
+"tenor": "26 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 300.0,
+"coupon": 2.1,
+"limit": null,
+"maturity": "17/08/2026",
+"max": 100.06,
+"min": 100.04,
+"tenor": "52 semaines",
+"wavg": null
+},
+{
+"allotted": 1000.0,
+"bids": 3045.0,
+"coupon": 2.4,
+"limit": 99.72,
+"maturity": "14/04/2031",
+"max": 99.77,
+"min": 99.5,
+"tenor": "5 ans",
+"wavg": 99.75
+},
+{
+"allotted": 3000.0,
+"bids": 4691.9,
+"coupon": 3.05,
+"limit": 99.71,
+"maturity": "16/07/2040",
+"max": 100.03,
+"min": 99.47,
+"tenor": "15 ans",
+"wavg": 99.78
+}
+],
+"total": {
+"allotted": 4000.0,
+"bids": 8836.9
+}
+},
+"2025-08-19": null,
+"2025-08-20": null,
+"2025-08-21": null,
+"2025-08-22": null,
+"2025-08-25": {
+"rows": [
+{
+"allotted": 400.0,
+"bids": 1050.0,
+"coupon": null,
+"limit": 1.7,
+"maturity": "24/11/2025",
+"max": 2.19,
+"min": 1.62,
+"tenor": "13 semaines",
+"wavg": 1.68
+},
+{
+"allotted": null,
+"bids": 1050.0,
+"coupon": 2.1,
+"limit": null,
+"maturity": "17/08/2026",
+"max": 100.08,
+"min": 99.82,
+"tenor": "52 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 1550.0,
+"coupon": 2.25,
+"limit": null,
+"maturity": "16/08/2027",
+"max": 100.07,
+"min": 99.9,
+"tenor": "2 ans",
+"wavg": null
+}
+],
+"total": {
+"allotted": 400.0,
+"bids": 3650.0
+}
+},
+"2025-08-26": null,
+"2025-08-27": null,
+"2025-08-28": null,
+"2025-08-29": null,
+"2025-09-01": {
+"rows": [
+{
+"allotted": null,
+"bids": 500.0,
+"coupon": null,
+"limit": null,
+"maturity": "02/03/2026",
+"max": 2.2,
+"min": 1.88,
+"tenor": "26 semaines",
+"wavg": null
+},
+{
+"allotted": 400.0,
+"bids": 1150.0,
+"coupon": 2.25,
+"limit": 100.04,
+"maturity": "16/08/2027",
+"max": 100.07,
+"min": 99.94,
+"tenor": "2 ans",
+"wavg": 100.06
+},
+{
+"allotted": 1325.0,
+"bids": 2180.0,
+"coupon": 2.9,
+"limit": 101.54,
+"maturity": "14/05/2035",
+"max": 101.75,
+"min": 101.25,
+"tenor": "10 ans",
+"wavg": 101.61
+},
+{
+"allotted": 230.0,
+"bids": 1160.0,
+"coupon": 3.4,
+"limit": 101.42,
+"maturity": "21/08/2045",
+"max": 101.43,
+"min": 100.7,
+"tenor": "20 ans",
+"wavg": 101.42
+}
+],
+"total": {
+"allotted": 1955.0,
+"bids": 4990.0
+}
+},
+"2025-09-02": null,
+"2025-09-03": null,
+"2025-09-04": null,
+"2025-09-05": null,
+"2025-09-08": {
+"rows": [
+{
+"allotted": 200.0,
+"bids": 800.0,
+"coupon": null,
+"limit": 1.69,
+"maturity": "08/12/2025",
+"max": 2.18,
+"min": 1.67,
+"tenor": "13 semaines",
+"wavg": 1.68
+},
+{
+"allotted": 360.0,
+"bids": 795.0,
+"coupon": 2.1,
+"limit": 100.01,
+"maturity": "17/08/2026",
+"max": 100.1,
+"min": 99.86,
+"tenor": "52 semaines",
+"wavg": 100.06
+},
+{
+"allotted": 2000.0,
+"bids": 3770.0,
+"coupon": 2.25,
+"limit": 100.0,
+"maturity": "16/08/2027",
+"max": 100.07,
+"min": 99.94,
+"tenor": "2 ans",
+"wavg": 100.03
+}
+],
+"total": {
+"allotted": 2560.0,
+"bids": 5365.0
+}
+},
+"2025-09-09": null,
+"2025-09-10": null,
+"2025-09-11": null,
+"2025-09-12": null,
+"2025-09-15": {
+"rows": [
+{
+"allotted": null,
+"bids": 600.0,
+"coupon": null,
+"limit": null,
+"maturity": "16/03/2026",
+"max": 2.21,
+"min": 1.89,
+"tenor": "26 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 1000.0,
+"coupon": 2.1,
+"limit": null,
+"maturity": "17/08/2026",
+"max": 100.1,
+"min": 99.86,
+"tenor": "52 semaines",
+"wavg": null
+},
+{
+"allotted": 2020.0,
+"bids": 3714.0,
+"coupon": 2.4,
+"limit": 99.63,
+"maturity": "14/04/2031",
+"max": 99.8,
+"min": 98.72,
+"tenor": "5 ans",
+"wavg": 99.72
+},
+{
+"allotted": 1420.0,
+"bids": 1910.0,
+"coupon": 3.05,
+"limit": 99.76,
+"maturity": "16/07/2040",
+"max": 100.06,
+"min": 99.53,
+"tenor": "15 ans",
+"wavg": 99.92
+}
+],
+"total": {
+"allotted": 3440.0,
+"bids": 7224.0
+}
+},
+"2025-09-16": null,
+"2025-09-17": null,
+"2025-09-18": null,
+"2025-09-19": null,
+"2025-09-22": {
+"rows": [
+{
+"allotted": 350.0,
+"bids": 700.0,
+"coupon": null,
+"limit": 1.68,
+"maturity": "22/12/2025",
+"max": 2.15,
+"min": 1.67,
+"tenor": "13 semaines",
+"wavg": 1.67
+},
+{
+"allotted": 580.0,
+"bids": 1180.0,
+"coupon": 2.1,
+"limit": 100.06,
+"maturity": "17/08/2026",
+"max": 100.06,
+"min": 99.89,
+"tenor": "52 semaines",
+"wavg": 100.06
+},
+{
+"allotted": 2070.0,
+"bids": 2770.0,
+"coupon": 2.25,
+"limit": 100.0,
+"maturity": "16/08/2027",
+"max": 100.03,
+"min": 99.99,
+"tenor": "2 ans",
+"wavg": 100.01
+}
+],
+"total": {
+"allotted": 3000.0,
+"bids": 4650.0
+}
+},
+"2025-09-23": null,
+"2025-09-24": null,
+"2025-09-25": null,
+"2025-09-26": null,
+"2025-09-29": {
+"rows": [
+{
+"allotted": null,
+"bids": 150.0,
+"coupon": null,
+"limit": null,
+"maturity": "29/12/2025",
+"max": 2.2,
+"min": 2.08,
+"tenor": "13 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 920.0,
+"coupon": 2.1,
+"limit": null,
+"maturity": "17/08/2026",
+"max": 100.05,
+"min": 99.83,
+"tenor": "52 semaines",
+"wavg": null
+},
+{
+"allotted": 1900.0,
+"bids": 2700.0,
+"coupon": 2.25,
+"limit": 99.92,
+"maturity": "17/01/2028",
+"max": 99.96,
+"min": 99.62,
+"tenor": "2 ans",
+"wavg": 99.93
+}
+],
+"total": {
+"allotted": 1900.0,
+"bids": 3770.0
+}
+},
+"2025-09-30": null,
+"2025-10-01": null,
+"2025-10-02": null,
+"2025-10-03": null,
+"2025-10-06": {
+"rows": [
+{
+"allotted": 650.0,
+"bids": 750.0,
+"coupon": null,
+"limit": 2.1,
+"maturity": "06/04/2026",
+"max": 2.18,
+"min": 1.92,
+"tenor": "26 semaines",
+"wavg": 2.09
+},
+{
+"allotted": 1050.0,
+"bids": 2300.0,
+"coupon": 2.25,
+"limit": 99.84,
+"maturity": "17/01/2028",
+"max": 99.92,
+"min": 99.65,
+"tenor": "2 ans",
+"wavg": 99.87
+},
+{
+"allotted": null,
+"bids": 500.0,
+"coupon": 2.9,
+"limit": null,
+"maturity": "14/05/2035",
+"max": 101.26,
+"min": 100.49,
+"tenor": "10 ans",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 250.0,
+"coupon": 3.4,
+"limit": null,
+"maturity": "21/08/2045",
+"max": 101.12,
+"min": 100.77,
+"tenor": "20 ans",
+"wavg": null
+},
+{
+"allotted": 300.0,
+"bids": 470.0,
+"coupon": 3.8,
+"limit": 100.53,
+"maturity": "14/02/2056",
+"max": 100.53,
+"min": 99.58,
+"tenor": "30 ans",
+"wavg": 100.53
+}
+],
+"total": {
+"allotted": 2000.0,
+"bids": 4270.0
+}
+},
+"2025-10-07": null,
+"2025-10-08": null,
+"2025-10-09": null,
+"2025-10-10": null,
+"2025-10-13": {
+"rows": [
+{
+"allotted": null,
+"bids": 1200.0,
+"coupon": null,
+"limit": null,
+"maturity": "12/01/2026",
+"max": 2.09,
+"min": 1.82,
+"tenor": "13 semaines",
+"wavg": null
+},
+{
+"allotted": 350.0,
+"bids": 1110.0,
+"coupon": 2.1,
+"limit": 99.91,
+"maturity": "17/08/2026",
+"max": 99.92,
+"min": 99.83,
+"tenor": "52 semaines",
+"wavg": 99.91
+},
+{
+"allotted": 3250.0,
+"bids": 3600.0,
+"coupon": 2.25,
+"limit": 99.75,
+"maturity": "17/01/2028",
+"max": 99.85,
+"min": 99.66,
+"tenor": "2 ans",
+"wavg": 99.8
+}
+],
+"total": {
+"allotted": 3600.0,
+"bids": 5910.0
+}
+},
+"2025-10-14": null,
+"2025-10-15": null,
+"2025-10-16": null,
+"2025-10-17": null,
+"2025-10-20": {
+"rows": [
+{
+"allotted": null,
+"bids": 600.0,
+"coupon": null,
+"limit": null,
+"maturity": "20/04/2026",
+"max": 2.25,
+"min": 2.06,
+"tenor": "26 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 1000.0,
+"coupon": 2.1,
+"limit": null,
+"maturity": "17/08/2026",
+"max": 99.85,
+"min": 99.8,
+"tenor": "52 semaines",
+"wavg": null
+},
+{
+"allotted": 6330.0,
+"bids": 6430.0,
+"coupon": 2.4,
+"limit": 98.86,
+"maturity": "14/04/2031",
+"max": 99.07,
+"min": 98.4,
+"tenor": "5 ans",
+"wavg": 98.9
+},
+{
+"allotted": 632.0,
+"bids": 1452.0,
+"coupon": 3.05,
+"limit": 99.25,
+"maturity": "16/07/2040",
+"max": 99.25,
+"min": 96.0,
+"tenor": "15 ans",
+"wavg": 99.25
+}
+],
+"total": {
+"allotted": 6962.0,
+"bids": 9482.0
+}
+},
+"2025-10-21": null,
+"2025-10-22": null,
+"2025-10-23": null,
+"2025-10-24": null,
+"2025-10-27": {
+"rows": [
+{
+"allotted": null,
+"bids": 1350.0,
+"coupon": null,
+"limit": null,
+"maturity": "26/01/2026",
+"max": 2.28,
+"min": 1.9,
+"tenor": "13 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 830.0,
+"coupon": 2.1,
+"limit": null,
+"maturity": "17/08/2026",
+"max": 99.84,
+"min": 99.8,
+"tenor": "52 semaines",
+"wavg": null
+},
+{
+"allotted": 5620.0,
+"bids": 10770.0,
+"coupon": 2.25,
+"limit": 99.58,
+"maturity": "17/01/2028",
+"max": 99.66,
+"min": 99.43,
+"tenor": "2 ans",
+"wavg": 99.6
+}
+],
+"total": {
+"allotted": 5620.0,
+"bids": 12950.0
+}
+},
+"2025-10-28": null,
+"2025-10-29": null,
+"2025-10-30": null,
+"2025-10-31": null,
+"2025-11-03": {
+"rows": [
+{
+"allotted": null,
+"bids": 1040.0,
+"coupon": null,
+"limit": null,
+"maturity": "04/05/2026",
+"max": 2.27,
+"min": 2.09,
+"tenor": "26 semaines",
+"wavg": null
+},
+{
+"allotted": 2000.0,
+"bids": 8525.3,
+"coupon": 2.4,
+"limit": 100.05,
+"maturity": "15/05/2028",
+"max": 100.09,
+"min": 99.83,
+"tenor": "2 ans",
+"wavg": 100.07
+},
+{
+"allotted": 1000.0,
+"bids": 3935.0,
+"coupon": 2.9,
+"limit": 101.4,
+"maturity": "14/05/2035",
+"max": 101.4,
+"min": 99.4,
+"tenor": "10 ans",
+"wavg": 101.4
+},
+{
+"allotted": null,
+"bids": 416.0,
+"coupon": 3.4,
+"limit": null,
+"maturity": "21/08/2045",
+"max": 99.67,
+"min": 99.14,
+"tenor": "20 ans",
+"wavg": null
+}
+],
+"total": {
+"allotted": 3000.0,
+"bids": 13916.3
+}
+},
+"2025-11-04": null,
+"2025-11-05": null,
+"2025-11-06": null,
+"2025-11-07": null,
+"2025-11-10": {
+"rows": [
+{
+"allotted": null,
+"bids": 850.0,
+"coupon": null,
+"limit": null,
+"maturity": "09/02/2026",
+"max": 2.21,
+"min": 1.78,
+"tenor": "13 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 770.0,
+"coupon": 2.1,
+"limit": null,
+"maturity": "17/08/2026",
+"max": 99.91,
+"min": 99.86,
+"tenor": "52 semaines",
+"wavg": null
+},
+{
+"allotted": 1170.0,
+"bids": 2800.0,
+"coupon": 2.4,
+"limit": 100.07,
+"maturity": "15/05/2028",
+"max": 100.11,
+"min": 99.86,
+"tenor": "2 ans",
+"wavg": 100.09
+}
+],
+"total": {
+"allotted": 1170.0,
+"bids": 4420.0
+}
+},
+"2025-11-11": null,
+"2025-11-12": null,
+"2025-11-13": null,
+"2025-11-14": null,
+"2025-11-17": {
+"rows": [
+{
+"allotted": 1350.0,
+"bids": 1550.0,
+"coupon": null,
+"limit": 2.08,
+"maturity": "18/05/2026",
+"max": 2.15,
+"min": 1.95,
+"tenor": "26 semaines",
+"wavg": 2.07
+},
+{
+"allotted": 1000.0,
+"bids": 1450.0,
+"coupon": 2.1,
+"limit": 99.93,
+"maturity": "17/08/2026",
+"max": 99.93,
+"min": 99.87,
+"tenor": "52 semaines",
+"wavg": 99.93
+},
+{
+"allotted": 4650.0,
+"bids": 8280.0,
+"coupon": 2.4,
+"limit": 98.35,
+"maturity": "14/04/2031",
+"max": 99.02,
+"min": 98.35,
+"tenor": "5 ans",
+"wavg": 98.73
+},
+{
+"allotted": null,
+"bids": 600.0,
+"coupon": 3.05,
+"limit": null,
+"maturity": "16/07/2040",
+"max": 98.54,
+"min": 98.3,
+"tenor": "15 ans",
+"wavg": null
+}
+],
+"total": {
+"allotted": 7000.0,
+"bids": 11880.0
+}
+},
+"2025-11-18": null,
+"2025-11-19": null,
+"2025-11-20": null,
+"2025-11-21": null,
+"2025-11-24": {
+"rows": [
+{
+"allotted": null,
+"bids": 900.0,
+"coupon": null,
+"limit": null,
+"maturity": "23/02/2026",
+"max": 2.19,
+"min": 2.0,
+"tenor": "13 semaines",
+"wavg": null
+},
+{
+"allotted": 300.0,
+"bids": 670.0,
+"coupon": 2.1,
+"limit": 99.93,
+"maturity": "17/08/2026",
+"max": 99.94,
+"min": 99.83,
+"tenor": "52 semaines",
+"wavg": 99.94
+},
+{
+"allotted": 4000.0,
+"bids": 6423.6,
+"coupon": 2.4,
+"limit": 99.71,
+"maturity": "15/05/2028",
+"max": 99.82,
+"min": 99.65,
+"tenor": "2 ans",
+"wavg": 99.74
+}
+],
+"total": {
+"allotted": 4300.0,
+"bids": 7993.6
+}
+},
+"2025-11-25": null,
+"2025-11-26": null,
+"2025-11-27": null,
+"2025-11-28": null,
+"2025-12-01": {
+"rows": [
+{
+"allotted": 450.0,
+"bids": 1850.0,
+"coupon": null,
+"limit": 2.25,
+"maturity": "01/06/2026",
+"max": 2.35,
+"min": 2.07,
+"tenor": "26 semaines",
+"wavg": 2.15
+},
+{
+"allotted": 3540.0,
+"bids": 5230.0,
+"coupon": 2.4,
+"limit": 99.61,
+"maturity": "15/05/2028",
+"max": 99.7,
+"min": 99.45,
+"tenor": "2 ans",
+"wavg": 99.66
+},
+{
+"allotted": null,
+"bids": 3030.0,
+"coupon": 2.9,
+"limit": null,
+"maturity": "14/05/2035",
+"max": 99.1,
+"min": 98.45,
+"tenor": "10 ans",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": null,
+"coupon": 3.4,
+"limit": null,
+"maturity": "21/08/2045",
+"max": null,
+"min": null,
+"tenor": "20 ans",
+"wavg": null
+}
+],
+"total": {
+"allotted": 3990.0,
+"bids": 10110.0
+}
+},
+"2025-12-02": null,
+"2025-12-03": null,
+"2025-12-04": null,
+"2025-12-05": null,
+"2025-12-08": {
+"rows": [
+{
+"allotted": null,
+"bids": 1200.0,
+"coupon": null,
+"limit": null,
+"maturity": "09/03/2026",
+"max": 2.28,
+"min": 2.1,
+"tenor": "13 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 360.0,
+"coupon": 2.1,
+"limit": null,
+"maturity": "17/08/2026",
+"max": 99.83,
+"min": 99.77,
+"tenor": "52 semaines",
+"wavg": null
+},
+{
+"allotted": 3000.0,
+"bids": 3860.0,
+"coupon": 2.45,
+"limit": 99.58,
+"maturity": "17/07/2028",
+"max": 99.7,
+"min": 99.55,
+"tenor": "2 ans",
+"wavg": 99.62
+}
+],
+"total": {
+"allotted": 3000.0,
+"bids": 5420.0
+}
+},
+"2025-12-09": null,
+"2025-12-10": null,
+"2025-12-11": null,
+"2025-12-12": null,
+"2025-12-15": {
+"rows": [
+{
+"allotted": null,
+"bids": 600.0,
+"coupon": null,
+"limit": null,
+"maturity": "15/06/2026",
+"max": 2.4,
+"min": 2.25,
+"tenor": "26 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 400.0,
+"coupon": 2.1,
+"limit": null,
+"maturity": "17/08/2026",
+"max": 99.83,
+"min": 99.72,
+"tenor": "52 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 2590.0,
+"coupon": 2.4,
+"limit": null,
+"maturity": "14/04/2031",
+"max": 98.27,
+"min": 97.9,
+"tenor": "5 ans",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 800.0,
+"coupon": 3.05,
+"limit": null,
+"maturity": "16/07/2040",
+"max": 96.56,
+"min": 95.7,
+"tenor": "15 ans",
+"wavg": null
+}
+],
+"total": {
+"allotted": 0.0,
+"bids": 4390.0
+}
+},
+"2025-12-16": null,
+"2025-12-17": null,
+"2025-12-18": null,
+"2025-12-19": null,
+"2025-12-22": {
+"rows": [
+{
+"allotted": null,
+"bids": 600.0,
+"coupon": null,
+"limit": null,
+"maturity": "23/03/2026",
+"max": 2.3,
+"min": 2.18,
+"tenor": "13 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 200.0,
+"coupon": 2.1,
+"limit": null,
+"maturity": "17/08/2026",
+"max": 99.87,
+"min": 99.77,
+"tenor": "52 semaines",
+"wavg": null
+},
+{
+"allotted": 100.0,
+"bids": 1300.0,
+"coupon": 2.45,
+"limit": 99.78,
+"maturity": "17/07/2028",
+"max": 99.78,
+"min": 99.62,
+"tenor": "2 ans",
+"wavg": 99.78
+}
+],
+"total": {
+"allotted": 100.0,
+"bids": 2100.0
+}
+},
+"2025-12-23": null,
+"2025-12-24": null,
+"2025-12-25": null,
+"2025-12-26": null,
+"2025-12-29": {
+"rows": [
+{
+"allotted": null,
+"bids": 400.0,
+"coupon": null,
+"limit": null,
+"maturity": "30/03/2026",
+"max": 2.3,
+"min": 2.25,
+"tenor": "13 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 450.0,
+"coupon": 2.1,
+"limit": null,
+"maturity": "17/08/2026",
+"max": 99.83,
+"min": 99.77,
+"tenor": "52 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 560.0,
+"coupon": 2.45,
+"limit": null,
+"maturity": "17/07/2028",
+"max": 99.78,
+"min": 99.62,
+"tenor": "2 ans",
+"wavg": null
+}
+],
+"total": {
+"allotted": 0.0,
+"bids": 1410.0
+}
+},
+"2025-12-30": null,
+"2025-12-31": null,
+"2026-01-01": null,
+"2026-01-02": null,
+"2026-01-05": {
+"rows": [
+{
+"allotted": 900.0,
+"bids": 1700.0,
+"coupon": null,
+"limit": 2.2,
+"maturity": "06/07/2026",
+"max": 2.28,
+"min": 2.15,
+"tenor": "26 semaines",
+"wavg": 2.19
+},
+{
+"allotted": 2250.0,
+"bids": 3500.0,
+"coupon": 2.45,
+"limit": 99.76,
+"maturity": "17/07/2028",
+"max": 99.84,
+"min": 99.63,
+"tenor": "2 ans",
+"wavg": 99.8
+},
+{
+"allotted": null,
+"bids": 2450.0,
+"coupon": 2.9,
+"limit": null,
+"maturity": "14/05/2035",
+"max": 99.88,
+"min": 98.79,
+"tenor": "10 ans",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 230.0,
+"coupon": 3.4,
+"limit": null,
+"maturity": "21/08/2045",
+"max": 98.12,
+"min": 97.96,
+"tenor": "20 ans",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 1200.0,
+"coupon": 3.8,
+"limit": null,
+"maturity": "14/02/2056",
+"max": 96.62,
+"min": 93.95,
+"tenor": "30 ans",
+"wavg": null
+}
+],
+"total": {
+"allotted": 3150.0,
+"bids": 9080.0
+}
+},
+"2026-01-06": null,
+"2026-01-07": null,
+"2026-01-08": null,
+"2026-01-09": null,
+"2026-01-12": {
+"rows": [
+{
+"allotted": null,
+"bids": 600.0,
+"coupon": null,
+"limit": null,
+"maturity": "13/04/2026",
+"max": 2.28,
+"min": 2.14,
+"tenor": "13 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 400.0,
+"coupon": 2.1,
+"limit": null,
+"maturity": "17/08/2026",
+"max": 99.88,
+"min": 99.75,
+"tenor": "52 semaines",
+"wavg": null
+},
+{
+"allotted": 4105.0,
+"bids": 5575.0,
+"coupon": 2.45,
+"limit": 99.68,
+"maturity": "17/07/2028",
+"max": 99.88,
+"min": 99.58,
+"tenor": "2 ans",
+"wavg": 99.74
+}
+],
+"total": {
+"allotted": 4105.0,
+"bids": 6575.0
+}
+},
+"2026-01-13": null,
+"2026-01-14": null,
+"2026-01-15": null,
+"2026-01-16": null,
+"2026-01-19": {
+"rows": [
+{
+"allotted": null,
+"bids": 250.0,
+"coupon": null,
+"limit": null,
+"maturity": "20/07/2026",
+"max": 2.35,
+"min": 2.33,
+"tenor": "26 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 380.0,
+"coupon": 2.1,
+"limit": null,
+"maturity": "17/08/2026",
+"max": 99.84,
+"min": 99.78,
+"tenor": "52 semaines",
+"wavg": null
+},
+{
+"allotted": 6000.0,
+"bids": 6343.6,
+"coupon": 2.6,
+"limit": 98.5,
+"maturity": "20/10/2031",
+"max": 98.83,
+"min": 98.4,
+"tenor": "5 ans",
+"wavg": 98.71
+},
+{
+"allotted": null,
+"bids": 350.0,
+"coupon": 3.05,
+"limit": null,
+"maturity": "16/07/2040",
+"max": 96.85,
+"min": 96.45,
+"tenor": "15 ans",
+"wavg": null
+}
+],
+"total": {
+"allotted": 6000.0,
+"bids": 7323.6
+}
+},
+"2026-01-20": null,
+"2026-01-21": null,
+"2026-01-22": null,
+"2026-01-23": null,
+"2026-01-26": {
+"rows": [
+{
+"allotted": null,
+"bids": 1130.0,
+"coupon": null,
+"limit": null,
+"maturity": "27/04/2026",
+"max": 2.38,
+"min": 2.25,
+"tenor": "13 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 500.0,
+"coupon": 2.35,
+"limit": null,
+"maturity": "25/01/2027",
+"max": 99.86,
+"min": 99.75,
+"tenor": "52 semaines",
+"wavg": null
+},
+{
+"allotted": 4780.0,
+"bids": 4940.0,
+"coupon": 2.55,
+"limit": 99.35,
+"maturity": "18/09/2028",
+"max": 99.66,
+"min": 99.25,
+"tenor": "2 ans",
+"wavg": 99.44
+}
+],
+"total": {
+"allotted": 4780.0,
+"bids": 6570.0
+}
+},
+"2026-01-27": null,
+"2026-01-28": null,
+"2026-01-29": null,
+"2026-01-30": null,
+"2026-02-02": {
+"rows": [
+{
+"allotted": null,
+"bids": 900.0,
+"coupon": null,
+"limit": null,
+"maturity": "03/08/2026",
+"max": 2.55,
+"min": 2.35,
+"tenor": "26 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 7000.0,
+"coupon": 2.55,
+"limit": null,
+"maturity": "18/09/2028",
+"max": 99.35,
+"min": 99.08,
+"tenor": "2 ans",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 2820.0,
+"coupon": 2.9,
+"limit": null,
+"maturity": "14/05/2035",
+"max": 98.48,
+"min": 95.69,
+"tenor": "10 ans",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": null,
+"coupon": 3.4,
+"limit": null,
+"maturity": "21/08/2045",
+"max": null,
+"min": null,
+"tenor": "20 ans",
+"wavg": null
+}
+],
+"total": {
+"allotted": 0.0,
+"bids": 10720.0
+}
+},
+"2026-02-03": null,
+"2026-02-04": null,
+"2026-02-05": null,
+"2026-02-06": null,
+"2026-02-09": {
+"rows": [
+{
+"allotted": null,
+"bids": 1640.0,
+"coupon": null,
+"limit": null,
+"maturity": "11/05/2026",
+"max": 2.45,
+"min": 2.35,
+"tenor": "13 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 640.0,
+"coupon": 2.4,
+"limit": null,
+"maturity": "15/02/2027",
+"max": 99.88,
+"min": 99.83,
+"tenor": "52 semaines",
+"wavg": null
+},
+{
+"allotted": 1900.0,
+"bids": 9175.4,
+"coupon": 2.55,
+"limit": 99.44,
+"maturity": "18/09/2028",
+"max": 99.6,
+"min": 99.14,
+"tenor": "2 ans",
+"wavg": 99.47
+}
+],
+"total": {
+"allotted": 1900.0,
+"bids": 11455.4
+}
+},
+"2026-02-10": null,
+"2026-02-11": null,
+"2026-02-12": null,
+"2026-02-13": null,
+"2026-02-16": {
+"rows": [
+{
+"allotted": null,
+"bids": 860.0,
+"coupon": null,
+"limit": null,
+"maturity": "17/08/2026",
+"max": 2.45,
+"min": 2.3,
+"tenor": "26 semaines",
+"wavg": null
+},
+{
+"allotted": 1200.0,
+"bids": 2430.0,
+"coupon": 2.4,
+"limit": 100.0,
+"maturity": "15/02/2027",
+"max": 100.0,
+"min": 99.8,
+"tenor": "52 semaines",
+"wavg": 100.0
+},
+{
+"allotted": 4400.0,
+"bids": 10769.9,
+"coupon": 2.6,
+"limit": 98.14,
+"maturity": "20/10/2031",
+"max": 98.32,
+"min": 97.74,
+"tenor": "5 ans",
+"wavg": 98.17
+},
+{
+"allotted": null,
+"bids": 330.0,
+"coupon": 3.05,
+"limit": null,
+"maturity": "16/07/2040",
+"max": 95.94,
+"min": 95.72,
+"tenor": "15 ans",
+"wavg": null
+}
+],
+"total": {
+"allotted": 5600.0,
+"bids": 14389.9
+}
+},
+"2026-02-17": null,
+"2026-02-18": null,
+"2026-02-19": null,
+"2026-02-20": null,
+"2026-02-23": {
+"rows": [
+{
+"allotted": null,
+"bids": 1100.0,
+"coupon": null,
+"limit": null,
+"maturity": "25/05/2026",
+"max": 2.26,
+"min": 2.12,
+"tenor": "13 semaines",
+"wavg": null
+},
+{
+"allotted": 1350.0,
+"bids": 3995.0,
+"coupon": 2.4,
+"limit": 100.07,
+"maturity": "15/02/2027",
+"max": 100.1,
+"min": 99.95,
+"tenor": "52 semaines",
+"wavg": 100.08
+},
+{
+"allotted": 3150.0,
+"bids": 11973.0,
+"coupon": 2.5,
+"limit": 99.64,
+"maturity": "16/10/2028",
+"max": 99.72,
+"min": 99.39,
+"tenor": "2 ans",
+"wavg": 99.68
+}
+],
+"total": {
+"allotted": 4500.0,
+"bids": 17068.0
+}
+},
+"2026-02-24": null,
+"2026-02-25": null,
+"2026-02-26": null,
+"2026-02-27": null,
+"2026-03-02": {
+"rows": [
+{
+"allotted": null,
+"bids": 1600.0,
+"coupon": null,
+"limit": null,
+"maturity": "31/08/2026",
+"max": 2.28,
+"min": 2.24,
+"tenor": "26 semaines",
+"wavg": null
+},
+{
+"allotted": 1420.0,
+"bids": 7552.6,
+"coupon": 2.5,
+"limit": 99.8,
+"maturity": "16/10/2028",
+"max": 99.85,
+"min": 99.62,
+"tenor": "2 ans",
+"wavg": 99.82
+},
+{
+"allotted": 2080.0,
+"bids": 4544.9,
+"coupon": 2.9,
+"limit": 99.71,
+"maturity": "14/05/2035",
+"max": 99.85,
+"min": 98.65,
+"tenor": "10 ans",
+"wavg": 99.8
+},
+{
+"allotted": null,
+"bids": 830.0,
+"coupon": 3.4,
+"limit": null,
+"maturity": "21/08/2045",
+"max": 97.53,
+"min": 97.48,
+"tenor": "20 ans",
+"wavg": null
+}
+],
+"total": {
+"allotted": 3500.0,
+"bids": 14527.5
+}
+},
+"2026-03-03": null,
+"2026-03-04": null,
+"2026-03-05": null,
+"2026-03-06": null,
+"2026-03-09": {
+"rows": [
+{
+"allotted": null,
+"bids": 300.0,
+"coupon": null,
+"limit": null,
+"maturity": "08/06/2026",
+"max": 2.4,
+"min": 2.21,
+"tenor": "13 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 445.0,
+"coupon": 2.4,
+"limit": null,
+"maturity": "15/02/2027",
+"max": 100.07,
+"min": 99.9,
+"tenor": "52 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 815.0,
+"coupon": 2.5,
+"limit": null,
+"maturity": "16/10/2028",
+"max": 99.78,
+"min": 99.61,
+"tenor": "2 ans",
+"wavg": null
+}
+],
+"total": {
+"allotted": 0.0,
+"bids": 1560.0
+}
+},
+"2026-03-10": null,
+"2026-03-11": null,
+"2026-03-12": null,
+"2026-03-13": null,
+"2026-03-16": {
+"rows": [
+{
+"allotted": null,
+"bids": 735.0,
+"coupon": null,
+"limit": null,
+"maturity": "14/09/2026",
+"max": 2.4,
+"min": 2.35,
+"tenor": "26 semaines",
+"wavg": null
+},
+{
+"allotted": 1400.0,
+"bids": 2840.0,
+"coupon": 2.4,
+"limit": 100.0,
+"maturity": "15/02/2027",
+"max": 100.01,
+"min": 99.82,
+"tenor": "52 semaines",
+"wavg": 100.01
+},
+{
+"allotted": 1100.0,
+"bids": 3285.0,
+"coupon": 2.6,
+"limit": 98.28,
+"maturity": "20/10/2031",
+"max": 98.39,
+"min": 97.86,
+"tenor": "5 ans",
+"wavg": 98.31
+},
+{
+"allotted": null,
+"bids": 800.0,
+"coupon": 3.05,
+"limit": null,
+"maturity": "16/07/2040",
+"max": 97.72,
+"min": 97.33,
+"tenor": "15 ans",
+"wavg": null
+}
+],
+"total": {
+"allotted": 2500.0,
+"bids": 7660.0
+}
+},
+"2026-03-17": null,
+"2026-03-18": null,
+"2026-03-19": null,
+"2026-03-20": null,
+"2026-03-23": null,
+"2026-03-24": {
+"rows": [
+{
+"allotted": null,
+"bids": 200.0,
+"coupon": null,
+"limit": null,
+"maturity": "23/06/2026",
+"max": 2.35,
+"min": 2.25,
+"tenor": "13 semaines",
+"wavg": null
+},
+{
+"allotted": 800.0,
+"bids": 930.0,
+"coupon": 2.4,
+"limit": 99.85,
+"maturity": "15/02/2027",
+"max": 100.01,
+"min": 99.85,
+"tenor": "52 semaines",
+"wavg": 99.96
+},
+{
+"allotted": null,
+"bids": 1090.0,
+"coupon": 2.5,
+"limit": null,
+"maturity": "16/10/2028",
+"max": 99.33,
+"min": 99.22,
+"tenor": "2 ans",
+"wavg": null
+}
+],
+"total": {
+"allotted": 800.0,
+"bids": 2220.0
+}
+},
+"2026-03-25": null,
+"2026-03-26": null,
+"2026-03-27": null,
+"2026-03-30": {
+"rows": [
+{
+"allotted": null,
+"bids": 900.0,
+"coupon": null,
+"limit": null,
+"maturity": "29/06/2026",
+"max": 2.4,
+"min": 2.3,
+"tenor": "13 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 1780.0,
+"coupon": 2.4,
+"limit": null,
+"maturity": "15/02/2027",
+"max": 99.89,
+"min": 99.79,
+"tenor": "52 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 880.0,
+"coupon": 2.5,
+"limit": null,
+"maturity": "16/10/2028",
+"max": 99.28,
+"min": 99.1,
+"tenor": "2 ans",
+"wavg": null
+}
+],
+"total": {
+"allotted": 0.0,
+"bids": 3560.0
+}
+},
+"2026-03-31": null,
+"2026-04-01": null,
+"2026-04-02": null,
+"2026-04-03": null,
+"2026-04-06": {
+"rows": [
+{
+"allotted": null,
+"bids": 450.0,
+"coupon": null,
+"limit": null,
+"maturity": "05/10/2026",
+"max": 2.52,
+"min": 2.38,
+"tenor": "26 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 2550.0,
+"coupon": 2.5,
+"limit": null,
+"maturity": "16/10/2028",
+"max": 99.38,
+"min": 98.97,
+"tenor": "2 ans",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 200.0,
+"coupon": 2.9,
+"limit": null,
+"maturity": "14/05/2035",
+"max": 97.2,
+"min": 97.2,
+"tenor": "10 ans",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": null,
+"coupon": 3.4,
+"limit": null,
+"maturity": "21/08/2045",
+"max": null,
+"min": null,
+"tenor": "20 ans",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": null,
+"coupon": 3.8,
+"limit": null,
+"maturity": "14/02/2056",
+"max": null,
+"min": null,
+"tenor": "30 ans",
+"wavg": null
+}
+],
+"total": {
+"allotted": 0.0,
+"bids": 3200.0
+}
+},
+"2026-04-07": null,
+"2026-04-08": null,
+"2026-04-09": null,
+"2026-04-10": null,
+"2026-04-13": {
+"rows": [
+{
+"allotted": null,
+"bids": 600.0,
+"coupon": null,
+"limit": null,
+"maturity": "13/07/2026",
+"max": 2.4,
+"min": 2.29,
+"tenor": "13 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 200.0,
+"coupon": 2.4,
+"limit": null,
+"maturity": "15/02/2027",
+"max": 99.95,
+"min": 99.95,
+"tenor": "52 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 2350.0,
+"coupon": 2.5,
+"limit": null,
+"maturity": "16/10/2028",
+"max": 99.2,
+"min": 99.02,
+"tenor": "2 ans",
+"wavg": null
+}
+],
+"total": {
+"allotted": 0.0,
+"bids": 3150.0
+}
+},
+"2026-04-14": null,
+"2026-04-15": null,
+"2026-04-16": null,
+"2026-04-17": null,
+"2026-04-20": {
+"rows": [
+{
+"allotted": null,
+"bids": 350.0,
+"coupon": null,
+"limit": null,
+"maturity": "19/10/2026",
+"max": 2.4,
+"min": 2.33,
+"tenor": "26 semaines",
+"wavg": null
+},
+{
+"allotted": 100.0,
+"bids": 1600.0,
+"coupon": 2.4,
+"limit": 99.97,
+"maturity": "15/02/2027",
+"max": 99.97,
+"min": 99.92,
+"tenor": "52 semaines",
+"wavg": 99.97
+},
+{
+"allotted": 500.0,
+"bids": 2155.0,
+"coupon": 2.6,
+"limit": 98.38,
+"maturity": "20/10/2031",
+"max": 98.41,
+"min": 97.32,
+"tenor": "5 ans",
+"wavg": 98.4
+},
+{
+"allotted": null,
+"bids": null,
+"coupon": 3.05,
+"limit": null,
+"maturity": "16/07/2040",
+"max": null,
+"min": null,
+"tenor": "15 ans",
+"wavg": null
+}
+],
+"total": {
+"allotted": 600.0,
+"bids": 4105.0
+}
+},
+"2026-04-21": null,
+"2026-04-22": null,
+"2026-04-23": null,
+"2026-04-24": null,
+"2026-04-27": {
+"rows": [
+{
+"allotted": null,
+"bids": 1350.0,
+"coupon": null,
+"limit": null,
+"maturity": "27/07/2026",
+"max": 2.3,
+"min": 2.18,
+"tenor": "13 semaines",
+"wavg": null
+},
+{
+"allotted": 1000.0,
+"bids": 3535.0,
+"coupon": 2.4,
+"limit": 100.09,
+"maturity": "15/02/2027",
+"max": 100.12,
+"min": 100.02,
+"tenor": "52 semaines",
+"wavg": 100.1
+},
+{
+"allotted": 500.0,
+"bids": 3095.0,
+"coupon": 2.5,
+"limit": 100.05,
+"maturity": "16/10/2028",
+"max": 100.06,
+"min": 99.58,
+"tenor": "2 ans",
+"wavg": 100.05
+}
+],
+"total": {
+"allotted": 1500.0,
+"bids": 7980.0
+}
+},
+"2026-04-28": null,
+"2026-04-29": null,
+"2026-04-30": null,
+"2026-05-01": null,
+"2026-05-04": {
+"rows": [
+{
+"allotted": 500.0,
+"bids": 1600.0,
+"coupon": null,
+"limit": 2.22,
+"maturity": "02/11/2026",
+"max": 2.35,
+"min": 2.19,
+"tenor": "26 semaines",
+"wavg": 2.21
+},
+{
+"allotted": 2000.0,
+"bids": 3030.0,
+"coupon": 2.5,
+"limit": 99.99,
+"maturity": "16/10/2028",
+"max": 100.09,
+"min": 99.73,
+"tenor": "2 ans",
+"wavg": 100.04
+},
+{
+"allotted": null,
+"bids": 2580.0,
+"coupon": 2.9,
+"limit": null,
+"maturity": "14/05/2035",
+"max": 98.89,
+"min": 97.81,
+"tenor": "10 ans",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 40.0,
+"coupon": 3.4,
+"limit": null,
+"maturity": "21/08/2045",
+"max": 94.97,
+"min": 94.5,
+"tenor": "20 ans",
+"wavg": null
+}
+],
+"total": {
+"allotted": 2500.0,
+"bids": 7250.0
+}
+},
+"2026-05-05": null,
+"2026-05-06": null,
+"2026-05-07": null,
+"2026-05-08": null,
+"2026-05-11": {
+"rows": [
+{
+"allotted": null,
+"bids": 850.0,
+"coupon": null,
+"limit": null,
+"maturity": "10/08/2026",
+"max": 2.3,
+"min": 2.17,
+"tenor": "13 semaines",
+"wavg": null
+},
+{
+"allotted": 1100.0,
+"bids": 1495.0,
+"coupon": 2.35,
+"limit": 99.95,
+"maturity": "11/10/2027",
+"max": 99.99,
+"min": 99.77,
+"tenor": "52 semaines",
+"wavg": 99.98
+},
+{
+"allotted": 1500.0,
+"bids": 2170.0,
+"coupon": 2.45,
+"limit": 99.93,
+"maturity": "13/11/2028",
+"max": 99.96,
+"min": 99.49,
+"tenor": "2 ans",
+"wavg": 99.95
+}
+],
+"total": {
+"allotted": 2600.0,
+"bids": 4515.0
+}
+},
+"2026-05-12": null,
+"2026-05-13": null,
+"2026-05-14": null,
+"2026-05-15": null,
+"2026-05-18": {
+"rows": [
+{
+"allotted": 150.0,
+"bids": 1180.0,
+"coupon": null,
+"limit": 2.21,
+"maturity": "16/11/2026",
+"max": 2.3,
+"min": 2.19,
+"tenor": "26 semaines",
+"wavg": 2.2
+},
+{
+"allotted": 1080.0,
+"bids": 1270.0,
+"coupon": 2.35,
+"limit": 99.96,
+"maturity": "11/10/2027",
+"max": 99.99,
+"min": 99.91,
+"tenor": "52 semaines",
+"wavg": 99.97
+},
+{
+"allotted": 2380.0,
+"bids": 3240.0,
+"coupon": 2.6,
+"limit": 98.21,
+"maturity": "20/10/2031",
+"max": 98.48,
+"min": 97.95,
+"tenor": "5 ans",
+"wavg": 98.35
+},
+{
+"allotted": null,
+"bids": 200.0,
+"coupon": 3.05,
+"limit": null,
+"maturity": "16/07/2040",
+"max": 94.18,
+"min": 94.18,
+"tenor": "15 ans",
+"wavg": null
+}
+],
+"total": {
+"allotted": 3610.0,
+"bids": 5890.0
+}
+},
+"2026-05-19": null,
+"2026-05-20": null,
+"2026-05-21": null,
+"2026-05-22": null,
+"2026-05-25": {
+"rows": [
+{
+"allotted": null,
+"bids": 980.0,
+"coupon": null,
+"limit": null,
+"maturity": "24/08/2026",
+"max": 2.24,
+"min": 2.17,
+"tenor": "13 semaines",
+"wavg": null
+},
+{
+"allotted": 500.0,
+"bids": 2350.0,
+"coupon": 2.35,
+"limit": 100.01,
+"maturity": "11/10/2027",
+"max": 100.01,
+"min": 99.9,
+"tenor": "52 semaines",
+"wavg": 100.01
+},
+{
+"allotted": 500.0,
+"bids": 2050.0,
+"coupon": 2.45,
+"limit": 99.98,
+"maturity": "13/11/2028",
+"max": 99.98,
+"min": 99.48,
+"tenor": "2 ans",
+"wavg": 99.98
+}
+],
+"total": {
+"allotted": 1000.0,
+"bids": 5380.0
+}
+},
+"2026-05-26": null,
+"2026-05-27": null,
+"2026-05-28": null,
+"2026-05-29": null,
+"2026-06-01": {
+"rows": [
+{
+"allotted": 200.0,
+"bids": 1200.0,
+"coupon": null,
+"limit": 2.18,
+"maturity": "30/11/2026",
+"max": 2.23,
+"min": 2.18,
+"tenor": "26 semaines",
+"wavg": 2.18
+},
+{
+"allotted": 2000.0,
+"bids": 3050.0,
+"coupon": 2.45,
+"limit": 99.98,
+"maturity": "13/11/2028",
+"max": 100.01,
+"min": 99.24,
+"tenor": "2 ans",
+"wavg": 99.98
+},
+{
+"allotted": null,
+"bids": 630.0,
+"coupon": 2.9,
+"limit": null,
+"maturity": "14/05/2035",
+"max": 98.53,
+"min": 97.49,
+"tenor": "10 ans",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": null,
+"coupon": 3.4,
+"limit": null,
+"maturity": "21/08/2045",
+"max": null,
+"min": null,
+"tenor": "20 ans",
+"wavg": null
+}
+],
+"total": {
+"allotted": 2200.0,
+"bids": 4880.0
+}
+},
 "2026-06-02": null,
 "2026-06-03": null,
 "2026-06-04": null,
@@ -7879,6 +15837,12 @@
 "monia": 2.246,
 "published": "2026-11-30",
 "volume": 9455.0
+},
+{
+"date": "2026-11-30",
+"monia": 2.236,
+"published": "2026-12-01",
+"volume": 11117.0
 }
 ]
 }

@@ -8,6 +8,8 @@ function prISO(t){ return new Date(t).toISOString().slice(0,10); }
 function prDays(a,b){ return Math.round((b-a)/PR_DAY); }
 function prAddYears(t,k){ const d=new Date(t), y=d.getUTCFullYear()+k, m=d.getUTCMonth(), last=new Date(Date.UTC(y,m+1,0)).getUTCDate(); return Date.UTC(y,m,Math.min(d.getUTCDate(),last)); }
 function prLeap(y){ return (y%4===0 && y%100!==0) || y%400===0; }
+/* Un 29 fevrier dans [a, b[ ? (a, b en ms UTC) */
+function prHas29(a,b){ for(let y=new Date(a).getUTCFullYear(); y<=new Date(b).getUTCFullYear(); y++){ if(prLeap(y)){ const f=Date.UTC(y,1,29); if(f>=a && f<b) return true; } } return false; }
 function prDate(t){ return new Date(t).toLocaleDateString(locale(),{day:"2-digit",month:"2-digit",year:"numeric",timeZone:"UTC"}); }
 function prNum(v,d){ return Number(v).toLocaleString(locale(),{minimumFractionDigits:d,maximumFractionDigits:d}); }
 function prPct(v,d){ return prNum(v*100, d==null?3:d)+String.fromCharCode(160)+"%"; }
@@ -44,12 +46,15 @@ function prAnalyze(q){
   const c1 = (q.c1 && !isNaN(q.c1)) ? q.c1 : Math.min(prAddYears(q.em,1), q.mat);
   if(!(c1>q.em && c1<=q.mat)) err.push(fr?"La date du premier coupon doit être comprise entre l'émission et l'échéance.":"First coupon date must fall between issue and maturity.");
   if(err.length) return {err};
-  const A=prLeap(new Date(q.val).getUTCFullYear())?366:365;
   const Mi=prDays(q.em,q.mat), Mr=prDays(q.val,q.mat);
   const post=c1>prAddYears(q.em,1);
   const dates=[]; let d=c1; while(d<q.mat){ dates.push(d); d=prAddYears(d,1); } dates.push(q.mat);
   const single=dates.length===1;
   const up=dates.filter(x=>x>q.val), n=up.length, nj=n?prDays(q.val,up[0]):0;
+  // A (« 366 si l'annee en cours est bissextile ») : annee de la periode de coupon en cours, [coupon precedent
+  // ou emission, prochain coupon[. Convention qui reproduit au centime les coupons courus publies par le Tresor.
+  const nxt=n?up[0]:q.mat, prev=(nxt===dates[0])?q.em:prAddYears(nxt,-1);
+  const A=prHas29(prev,nxt)?366:365;
   let f;
   if(Mi<=365) f="1";
   else if(Mr<=365) f=(post&&single)?"3":"2";
@@ -233,7 +238,7 @@ function renderPricer(){
         "Taux d'actualisation tiré de la courbe BAM : interpolation linéaire entre les deux maturités qui encadrent, extrapolation linéaire au-delà du dernier point, courbe plate entre 0 et le premier point (8 à 13 semaines), arrondi à 3 décimales, conversion monétaire/actuariel quand l'interpolation franchit un an.",
         "Titres privés : le taux des bons du Trésor est augmenté de la prime de risque p, définie par l'article II.2.35 de la circulaire et à saisir ici.",
         "Sensibilité : S = 50 / P(t) × ( P(t − 0,01) − P(t + 0,01) ), annexe II.2.M.",
-        "Points que l'annexe ne précise pas et qui sont des choix d'implémentation : conversion entre taux par l'équivalence (1 + t<sub>m</sub>·m/360) = (1 + t<sub>a</sub>)<sup>m/365</sup> ; A lu comme l'année civile de la date d'évaluation ; maturité de chaque point de courbe = échéance moins date de valeur publiée par BAM.",
+        "Points que l'annexe ne précise pas et qui sont des choix d'implémentation : conversion entre taux par l'équivalence (1 + t<sub>m</sub>·m/360) = (1 + t<sub>a</sub>)<sup>m/365</sup> ; A (« 366 si l'année en cours est bissextile ») lu comme la période de coupon en cours : 366 si elle contient un 29 février, 365 sinon, la lecture qui reproduit au centime les 33 coupons courus publiés par le Trésor dans ses communiqués d'émission de juin à novembre 2026 (la lecture « année civile de la date d'évaluation » en manque 7) ; maturité de chaque point de courbe = échéance moins date de valeur publiée par BAM.",
         "Hors champ : titres amortissables (courbe zéro coupon), taux révisables, coupons non annuels.",
         "Source : circulaire du CDVM (AMMC), annexes du Livre II, version d'octobre 2014, annexe II.2.N (pp. 85 à 89) et annexe II.2.M (p. 84). Outil pédagogique, pas une valorisation officielle."
       ]:[
@@ -242,7 +247,7 @@ function renderPricer(){
         "Discount rate from the BAM curve: linear interpolation between the two bracketing maturities, linear extrapolation beyond the last point, flat curve between 0 and the first point (8 to 13 weeks), rounded to 3 decimals, money-market/actuarial conversion when the interpolation crosses one year.",
         "Private issuers: the Treasury rate is increased by the risk premium p, defined in article II.2.35 of the circular and entered here.",
         "Sensitivity: S = 50 / P(t) × ( P(t − 0.01) − P(t + 0.01) ), annex II.2.M.",
-        "Points the annex leaves open, handled as implementation choices: rate conversion through the equivalence (1 + t<sub>m</sub>·m/360) = (1 + t<sub>a</sub>)<sup>m/365</sup>; A read as the calendar year of the valuation date; maturity of each curve point = maturity date minus the value date published by BAM.",
+        "Points the annex leaves open, handled as implementation choices: rate conversion through the equivalence (1 + t<sub>m</sub>·m/360) = (1 + t<sub>a</sub>)<sup>m/365</sup>; A (\"366 if the current year is a leap year\") read as the current coupon period: 366 if it contains a 29 February, 365 otherwise, the reading that reproduces to the centime the 33 accrued coupons published by the Treasury in its issuance notices from June to November 2026 (reading it as the calendar year of the valuation date misses 7); maturity of each curve point = maturity date minus the value date published by BAM.",
         "Out of scope: amortising securities (zero-coupon curve), floating rates, non-annual coupons.",
         "Source: CDVM (AMMC) circular, Book II annexes, October 2014 version, annex II.2.N (pp. 85 to 89) and annex II.2.M (p. 84). Teaching tool, not an official valuation."
       ]).map(x=>`<li>${x}</li>`).join("")}</ul>

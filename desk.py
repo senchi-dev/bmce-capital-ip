@@ -38,7 +38,8 @@ ADJ_BLOCK = "f8d362b3c0ed59471cdd44431682a04a"
 MONIA_URL = BKAM + "Marche-monetaire/Indice-monia-moroccan-overnight-index-average"
 
 CURVE_WINDOW_DAYS = 190        # ~6 mois calendaires d'historique de courbe
-AUCTION_WINDOW_DAYS = 182      # ~26 semaines d'adjudications
+AUCTION_DISPLAY_DAYS = 182     # ~26 semaines d'adjudications affichees
+AUCTION_ARCHIVE_START = date(2023, 6, 1)   # archive complete : sert a dater la premiere apparition de chaque ligne
 REFRESH_DAYS = 7               # dates recentes re-interrogees a chaque build (publication tardive)
 Z_MIN_OBS = 20                 # nombre minimal d'observations pour un z-score
 
@@ -114,11 +115,22 @@ def parse_ref_curve(page):
     return pts or None
 
 
-def fetch_ref_curve(d):
-    page = _get(REF_URL, {"date": d.strftime("%d/%m/%Y"), "block": REF_BLOCK})
+def _checked_page(url, block, d):
+    """Page BAM pour la date d. Leve RuntimeError si la page n'est pas la bonne : un tableau absent ne veut dire
+    « pas de donnee ce jour » que si le formulaire de la page affiche bien la date demandee (sinon page d'erreur
+    ou de limitation renvoyee en HTTP 200, constate le 10/08/2026 sur les adjudications)."""
+    ds = d.strftime("%d/%m/%Y")
+    page = _get(url, {"date": ds, "block": block})
     if page is None:
         raise RuntimeError("BAM injoignable")
-    return parse_ref_curve(page)
+    m = re.search(r"name='date'[^>]*value=\"([^\"]*)\"", page)
+    if not m or m.group(1) != ds:
+        raise RuntimeError(f"page BAM inattendue pour {ds}")
+    return page
+
+
+def fetch_ref_curve(d):
+    return parse_ref_curve(_checked_page(REF_URL, REF_BLOCK, d))
 
 
 def parse_auction(page):
@@ -144,10 +156,7 @@ def parse_auction(page):
 
 
 def fetch_auction(d):
-    page = _get(ADJ_URL, {"date": d.strftime("%d/%m/%Y"), "block": ADJ_BLOCK})
-    if page is None:
-        raise RuntimeError("BAM injoignable")
-    return parse_auction(page)
+    return parse_auction(_checked_page(ADJ_URL, ADJ_BLOCK, d))
 
 
 def parse_monia(page):
@@ -188,7 +197,7 @@ def sync_bam(today=None, log=print):
     Met aussi a jour data/courbe_bam_latest.json, la courbe du pricer, au meme format que build.load_courbe_bam."""
     today = today or date.today()
     curves, n1 = _sync("curve", fetch_ref_curve, CURVE_WINDOW_DAYS, today)
-    auctions, n2 = _sync("auction", fetch_auction, AUCTION_WINDOW_DAYS, today)
+    auctions, n2 = _sync("auction", fetch_auction, (today - AUCTION_ARCHIVE_START).days, today)
     monia = sync_monia()
     if curves:
         last = max(curves)
@@ -314,7 +323,157 @@ def fit_day(points):
     return fit, lines
 
 
-# ---------------------------------------------------------------- prix -> taux (annexe II.2.N)
+# ---------------------------------------------------------------- prix -> taux (annexe II.2.N, miroir de pricer.js)
+def has29(a, b):
+    """Un 29 fevrier dans [a, b[ ?"""
+    for y in range(a.year, b.year + 1):
+        if calendar.isleap(y) and a <= date(y, 2, 29) < b:
+            return True
+    return False
+
+
+def first_coupon(em, mat):
+    """Premier coupon : premier anniversaire de l'echeance >= emission + 1 an (premier coupon long si > 1 an).
+    Regle verifiee sur les communiques du Tresor (coupons courus publies, voir tests)."""
+    lim, d1 = add_years(em, 1), mat
+    while add_years(d1, -1) >= lim:
+        d1 = add_years(d1, -1)
+    return d1
+
+
+def analyze(em, mat, val, c1=None):
+    """Miroir de prAnalyze : formule de l'annexe et parametres. Dates : objets date."""
+    c1 = c1 or min(add_years(em, 1), mat)
+    Mi, Mr = (mat - em).days, (mat - val).days
+    post = c1 > add_years(em, 1)
+    dates, d = [], c1
+    while d < mat:
+        dates.append(d)
+        d = add_years(d, 1)
+    dates.append(mat)
+    single = len(dates) == 1
+    up = [x for x in dates if x > val]
+    n = len(up)
+    nj = (up[0] - val).days if n else 0
+    nxt = up[0] if n else mat
+    prev = em if nxt == dates[0] else add_years(nxt, -1)
+    A = 366 if has29(prev, nxt) else 365
+    if Mi <= 365:
+        f = "1"
+    elif Mr <= 365:
+        f = "3" if (post and single) else "2"
+    else:
+        f = "4.2" if (post and single) else ("4.3" if (post and val < c1) else "4.1")
+    return {"em": em, "mat": mat, "val": val, "c1": c1, "Mi": Mi, "Mr": Mr, "post": post, "up": up, "n": n,
+            "nj": nj, "A": A, "f": f, "prev": prev, "nxt": nxt}
+
+
+def price(an, tf, tr):
+    """Miroir de prPrice, pour 100 de nominal (tf, tr en fraction)."""
+    f, A, Mi, Mr, nj, n = an["f"], an["A"], an["Mi"], an["Mr"], an["nj"], an["n"]
+    if f == "1":
+        return 100 * (1 + tf * Mi / 360) / (1 + tr * Mr / 360)
+    if f == "2":
+        return 100 * (1 + tf) / (1 + tr * Mr / 360)
+    if f == "3":
+        return 100 * (1 + tf * Mi / A) / (1 + tr * Mr / 360)
+    if f == "4.2":
+        return 100 * (1 + tf * Mi / A) / (1 + tr) ** (nj / A)
+    P = 0.0
+    for i in range(1, n + 1):
+        c = 100 * tf
+        if f == "4.3" and i == 1:
+            c = 100 * tf * (an["c1"] - an["em"]).days / A
+        if i == n:
+            c += 100
+        P += c / (1 + tr) ** (nj / A + i - 1)
+    return P
+
+
+def accrued(an, tf):
+    """Coupon couru pour 100 : tf x jours depuis le debut de la periode (emission ou coupon precedent) / A,
+    A = 366 si la periode de coupon en cours contient un 29 fevrier. Reproduit au centime les coupons courus
+    des communiques du Tresor (lignes de maturite initiale > 1 an)."""
+    return 100 * tf * (an["val"] - an["prev"]).days / an["A"]
+
+
+def implied_yield(an, tf, full):
+    lo, hi = -0.05, 0.5
+    for _ in range(200):
+        mid = (lo + hi) / 2
+        if price(an, tf, mid) > full:
+            lo = mid
+        else:
+            hi = mid
+    return (lo + hi) / 2
+
+
+# ---------------------------------------------------------------- registre des lignes (communiques du Tresor)
+COMMUNIQUES = ROOT / "data" / "tresor_communiques.json"
+
+
+def load_registry(auctions_all):
+    """Date d'emission officielle par ligne (echeance|coupon), tiree des communiques d'emission du Tresor :
+    - ligne citee avec un code ISIN : date d'emission du communique (tous les communiques doivent concorder) ;
+    - nouvelle ligne proposee (sans ISIN) : emise a cette date seulement si BAM publie un montant adjuge ce jour-la
+      (sinon la ligne n'a pas ete creee : cas du 14/02/2028 propose le 27/07/2026, emis le 10/08/2026)."""
+    if not COMMUNIQUES.exists():
+        return {}
+    reg, proposals = {}, []
+    for n in json.loads(COMMUNIQUES.read_text(encoding="utf-8"))["notices"]:
+        for r in n["rows"]:
+            if r["coupon"] is None:
+                continue
+            key = f"{r['maturity']}|{r['coupon']:.2f}"
+            if r["isin"]:
+                em = fr_date(r["emission"])
+                if key in reg and reg[key]["em"] != em:
+                    raise ValueError(f"communiques en desaccord sur la date d'emission de {key}")
+                reg[key] = {"em": em, "isin": r["isin"], "src": "isin"}
+            else:
+                proposals.append((key, n["settle"]))
+    for key, settle in proposals:
+        if key in reg:
+            continue
+        a = auctions_all.get(settle)
+        if a and any(f"{r['maturity']}|{(r['coupon'] or 0):.2f}" == key and r["allotted"] for r in a["rows"]):
+            reg[key] = {"em": date.fromisoformat(settle), "isin": None, "src": "first"}
+    return reg
+
+
+def first_seen(auctions_all, curves):
+    """Premiere adjudication ou la ligne est servie. Une ligne n'est servie qu'une fois creee, donc emission <= cette
+    date (une simple proposition non servie ne compte pas : le 14/02/2028 est propose le 27/07/2026, emis le 10/08)."""
+    fs = {}
+    for iso in sorted(auctions_all):
+        for r in auctions_all[iso]["rows"]:
+            if r["coupon"] is not None and r["allotted"]:
+                fs.setdefault(f"{r['maturity']}|{r['coupon']:.2f}", date.fromisoformat(iso))
+    return fs
+
+
+def line_analysis(settle, mat, cpn, reg, fs):
+    """Analyse exacte d'une ligne cotee en prix, ou (None, raison) si un parametre manque.
+    Ligne au registre : emission officielle. Sinon, si la ligne existait deja 2 ans avant le reglement, son premier
+    coupon (< emission + 2 ans) est forcement passe et le calendrier est standard. Sinon : non calcule."""
+    key = f"{mat.strftime('%d/%m/%Y')}|{cpn:.2f}"
+    if key in reg:
+        em = reg[key]["em"]
+        if settle < em:
+            return None, "pas_emise"
+        an = analyze(em, mat, settle, first_coupon(em, mat))
+        how = "registre"
+    elif key in fs and settle >= add_years(fs[key], 2):
+        nxt = coupon_dates(settle, mat)[0]
+        an = analyze(add_years(nxt, -2), mat, settle)
+        how = "standard"
+    else:
+        return None, "emission"
+    if an["Mi"] <= 365 and settle != an["em"]:
+        return None, "court"         # convention de coupon couru non verifiee pour ces lignes
+    return dict(an, how=how), None
+
+
 def coupon_dates(settle, maturity):
     ds = [maturity]
     while add_years(ds[-1], -1) > settle:
@@ -322,40 +481,8 @@ def coupon_dates(settle, maturity):
     return sorted(ds)
 
 
-def accrued(settle, maturity, cpn):
-    """Coupon couru par 100 de nominal : coupon x jours courus / jours de la periode (ligne normale)."""
-    nxt = coupon_dates(settle, maturity)[0]
-    prev = add_years(nxt, -1)
-    return cpn * (settle - prev).days / (nxt - prev).days
-
-
-def full_price(settle, maturity, cpn, tr):
-    """Prix pour 100 selon l'annexe II.2.N, ligne normale de maturite initiale > 1 an :
-    formule (2) si maturite residuelle <= 365 j (tr monetaire), (4.1) sinon (tr actuariel)."""
-    Mr = (maturity - settle).days
-    if Mr <= 365:
-        return 100 * (1 + cpn / 100) / (1 + tr * Mr / 360)
-    A = 366 if calendar.isleap(settle.year) else 365
-    ds = coupon_dates(settle, maturity)
-    nj, n = (ds[0] - settle).days, len(ds)
-    return (sum(cpn / (1 + tr) ** (nj / A + i) for i in range(n)) + 100 / (1 + tr) ** (nj / A + n - 1))
-
-
-def price_to_yield(settle, maturity, cpn, clean):
-    """Taux implicite d'un prix pied de coupon (prix BAM des lignes reouvertes). Bisection, precision 1e-10."""
-    target = clean + accrued(settle, maturity, cpn)
-    lo, hi = -0.05, 0.5
-    for _ in range(200):
-        mid = (lo + hi) / 2
-        if full_price(settle, maturity, cpn, mid) > target:
-            lo = mid
-        else:
-            hi = mid
-    return (lo + hi) / 2
-
-
 # ---------------------------------------------------------------- adjudications
-def auction_metrics(settle_iso, auc, curves):
+def auction_metrics(settle_iso, auc, curves, reg, fs):
     settle = date.fromisoformat(settle_iso)
     prev = sorted(k for k in curves if k < settle_iso)
     ref_date = prev[-1] if prev else None
@@ -367,7 +494,7 @@ def auction_metrics(settle_iso, auc, curves):
         vals = [v for v in (r["min"], r["max"], r["limit"], r["wavg"]) if v is not None]
         quote = "price" if vals and max(vals) > 20 else "rate"
         row = dict(r, m=m, quote=quote, y_wavg=None, y_limit=None, tail_bp=None, curve=None, spread_bp=None,
-                   cover=None, served=None, accrued=None)
+                   cover=None, served=None, accrued=None, formula=None, emission=None, line_how=None, na=None)
         if r["allotted"]:
             row["cover"] = r["bids"] / r["allotted"]
             row["served"] = r["allotted"] / r["bids"]
@@ -375,14 +502,22 @@ def auction_metrics(settle_iso, auc, curves):
             if quote == "rate":
                 row["y_wavg"], row["y_limit"] = r["wavg"] / 100, r["limit"] / 100
             else:
-                row["accrued"] = accrued(settle, mat, r["coupon"])
-                row["y_wavg"] = price_to_yield(settle, mat, r["coupon"], r["wavg"])
-                row["y_limit"] = price_to_yield(settle, mat, r["coupon"], r["limit"])
-            row["tail_bp"] = (row["y_limit"] - row["y_wavg"]) * 1e4
-            cr = curve_rate(P, m) if P else None
-            if cr is not None:
-                row["curve"] = cr
-                row["spread_bp"] = (row["y_wavg"] - cr) * 1e4
+                an, why = line_analysis(settle, mat, r["coupon"], reg, fs)
+                if an is None:
+                    row["na"] = why
+                else:
+                    tf = r["coupon"] / 100
+                    cc = accrued(an, tf)
+                    row.update(accrued=cc, formula=an["f"], line_how=an["how"],
+                               emission=an["em"].isoformat() if an["how"] == "registre" else None,
+                               y_wavg=implied_yield(an, tf, r["wavg"] + cc),
+                               y_limit=implied_yield(an, tf, r["limit"] + cc))
+            if row["y_wavg"] is not None:
+                row["tail_bp"] = (row["y_limit"] - row["y_wavg"]) * 1e4
+                cr = curve_rate(P, m) if P else None
+                if cr is not None:
+                    row["curve"] = cr
+                    row["spread_bp"] = (row["y_wavg"] - cr) * 1e4
         out.append(row)
     bids = sum(r["bids"] or 0 for r in auc["rows"])
     allot = sum(r["allotted"] or 0 for r in auc["rows"])
@@ -450,7 +585,7 @@ def build_desk(policy, today=None, fred_key=None, log=print):
     """policy = {"date": "AAAA-MM-JJ", "rate": 2.25} : derniere decision de BAM (data/Decisions_BAM.csv)."""
     today = today or date.today()
     curves, n1 = _sync("curve", fetch_ref_curve, CURVE_WINDOW_DAYS, today)
-    auctions, n2 = _sync("auction", fetch_auction, AUCTION_WINDOW_DAYS, today)
+    auctions, n2 = _sync("auction", fetch_auction, (today - AUCTION_ARCHIVE_START).days, today)
     log(f"{'Desk : courbes BAM':<30} {len(curves)} jours ({n1} requetes)")
     log(f"{'Desk : adjudications':<30} {len(auctions)} reglements ({n2} requetes)")
     if not curves:
@@ -502,7 +637,10 @@ def build_desk(policy, today=None, fred_key=None, log=print):
              "prev_obs": [[ln["years"], ln["act"]] for ln in fits[week]["lines"]] if week else None}
 
     # 3) adjudications
-    auc = [auction_metrics(iso, auctions[iso], curves) for iso in sorted(auctions)]
+    reg, fs = load_registry(auctions), first_seen(auctions, curves)
+    shown = [iso for iso in sorted(auctions) if iso >= (today - timedelta(days=AUCTION_DISPLAY_DAYS)).isoformat()]
+    auc = [auction_metrics(iso, auctions[iso], curves, reg, fs) for iso in shown]
+    log(f"{'Desk : registre des lignes':<30} {len(reg)} lignes datees par les communiques du Tresor")
 
     # 4) MONIA
     monia = sync_monia()
@@ -594,7 +732,7 @@ def build_note(D, lang):
         served = [r for r in a["rows"] if r["allotted"]]
         parts = []
         for r in served:
-            y = _pct(r["y_wavg"] * 100, lang)
+            y = _pct(r["y_wavg"] * 100, lang) if r["y_wavg"] is not None else ("taux n.d." if fr else "yield n/a")
             sp = f", {_bp(r['spread_bp'], lang)} vs {'courbe' if fr else 'curve'}" if r["spread_bp"] is not None else ""
             amt = (_f(r["allotted"], 0, lang) + " MDH") if fr else ("MAD " + _f(r["allotted"], 0, lang) + "m")
             parts.append(f"{r['tenor'] if fr else tenor_en(r['tenor'])} {amt} {'à' if fr else 'at'} {y}{sp}")

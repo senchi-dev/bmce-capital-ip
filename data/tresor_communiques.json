@@ -1,0 +1,704 @@
+{
+ "notices": [
+  {
+   "seance": "2026-06-24",
+   "settle": "2026-06-29",
+   "url": "https://www.bkam.ma/fr/content/download/846318/9154596/Communique%20-%202026-06-23T163238.079.pdf",
+   "rows": [
+    {
+     "isin": null,
+     "tenor": "13 semaines",
+     "emission": "29/06/2026",
+     "maturity": "28/09/2026",
+     "coupon": null,
+     "cc": 0.0
+    },
+    {
+     "isin": "MA0002019455",
+     "tenor": "52 semaines",
+     "emission": "11/05/2026",
+     "maturity": "11/10/2027",
+     "coupon": 2.35,
+     "cc": 315.48
+    },
+    {
+     "isin": "MA0002019448",
+     "tenor": "2 ans",
+     "emission": "11/05/2026",
+     "maturity": "13/11/2028",
+     "coupon": 2.45,
+     "cc": 328.9
+    }
+   ]
+  },
+  {
+   "seance": "2026-07-07",
+   "settle": "2026-07-13",
+   "url": "https://www.bkam.ma/content/download/847034/9159513/Communique%20-%202026-07-06T163320.408.pdf",
+   "rows": [
+    {
+     "isin": null,
+     "tenor": "13 semaines",
+     "emission": "13/07/2026",
+     "maturity": "12/10/2026",
+     "coupon": null,
+     "cc": 0.0
+    },
+    {
+     "isin": "MA0002019455",
+     "tenor": "52 semaines",
+     "emission": "11/05/2026",
+     "maturity": "11/10/2027",
+     "coupon": 2.35,
+     "cc": 405.62
+    },
+    {
+     "isin": "MA0002019448",
+     "tenor": "2 ans",
+     "emission": "11/05/2026",
+     "maturity": "13/11/2028",
+     "coupon": 2.45,
+     "cc": 422.88
+    }
+   ]
+  },
+  {
+   "seance": "2026-07-14",
+   "settle": "2026-07-20",
+   "url": "https://www.bkam.ma/content/download/847465/9162563/Communique%20-%202026-07-14T083723.766.pdf",
+   "rows": [
+    {
+     "isin": null,
+     "tenor": "26 semaines",
+     "emission": "20/07/2026",
+     "maturity": "18/01/2027",
+     "coupon": null,
+     "cc": 0.0
+    },
+    {
+     "isin": "MA0002019455",
+     "tenor": "52 semaines",
+     "emission": "11/05/2026",
+     "maturity": "11/10/2027",
+     "coupon": 2.35,
+     "cc": 450.68
+    },
+    {
+     "isin": "MA0002019497",
+     "tenor": "5 ans",
+     "emission": "09/06/2026",
+     "maturity": "19/04/2032",
+     "coupon": 2.8,
+     "cc": 313.66
+    },
+    {
+     "isin": "MA0002019059",
+     "tenor": "15 ans",
+     "emission": "16/06/2025",
+     "maturity": "16/07/2040",
+     "coupon": 3.05,
+     "cc": 33.42
+    }
+   ]
+  },
+  {
+   "seance": "2026-07-21",
+   "settle": "2026-07-27",
+   "url": "https://www.bkam.ma/content/download/847879/9165362/Communique%20-%202026-07-21.pdf",
+   "rows": [
+    {
+     "isin": null,
+     "tenor": "13 semaines",
+     "emission": "27/07/2026",
+     "maturity": "26/10/2026",
+     "coupon": null,
+     "cc": 0.0
+    },
+    {
+     "isin": null,
+     "tenor": "52 semaines",
+     "emission": "27/07/2026",
+     "maturity": "14/02/2028",
+     "coupon": 2.3,
+     "cc": 0.0
+    },
+    {
+     "isin": "MA0002019448",
+     "tenor": "2 ans",
+     "emission": "11/05/2026",
+     "maturity": "13/11/2028",
+     "coupon": 2.45,
+     "cc": 516.85
+    }
+   ]
+  },
+  {
+   "seance": "2026-07-28",
+   "settle": "2026-08-03",
+   "url": "https://www.bkam.ma/fr/content/download/848251/9167863/Communique%20-%202026-07-27T155223.447.pdf",
+   "rows": [
+    {
+     "isin": null,
+     "tenor": "26 semaines",
+     "emission": "03/08/2026",
+     "maturity": "01/02/2027",
+     "coupon": null,
+     "cc": 0.0
+    },
+    {
+     "isin": "MA0002019448",
+     "tenor": "2 ans",
+     "emission": "11/05/2026",
+     "maturity": "13/11/2028",
+     "coupon": 2.45,
+     "cc": 563.84
+    },
+    {
+     "isin": "MA0002018960",
+     "tenor": "10 ans",
+     "emission": "05/05/2025",
+     "maturity": "14/05/2035",
+     "coupon": 2.9,
+     "cc": 643.56
+    },
+    {
+     "isin": "MA0002018986",
+     "tenor": "20 ans",
+     "emission": "02/06/2025",
+     "maturity": "21/08/2045",
+     "coupon": 3.4,
+     "cc": 3977.53
+    }
+   ]
+  },
+  {
+   "seance": "2026-08-04",
+   "settle": "2026-08-10",
+   "url": "https://www.bkam.ma/content/download/848559/9169935/Communiqu%C3%A9%20adju%20s%C3%A9ance%2004-08-2026.pdf",
+   "rows": [
+    {
+     "isin": null,
+     "tenor": "13 semaines",
+     "emission": "10/08/2026",
+     "maturity": "09/11/2026",
+     "coupon": null,
+     "cc": 0.0
+    },
+    {
+     "isin": null,
+     "tenor": "52 semaines",
+     "emission": "10/08/2026",
+     "maturity": "14/02/2028",
+     "coupon": 2.3,
+     "cc": 0.0
+    },
+    {
+     "isin": "MA0002019448",
+     "tenor": "2 ans",
+     "emission": "11/05/2026",
+     "maturity": "13/11/2028",
+     "coupon": 2.45,
+     "cc": 610.82
+    }
+   ]
+  },
+  {
+   "seance": "2026-08-11",
+   "settle": "2026-08-17",
+   "url": "https://www.bkam.ma/fr/content/download/848975/9172758/Communiqu%C3%A9%20adju%20s%C3%A9ance%2011-08-2026.pdf",
+   "rows": [
+    {
+     "isin": null,
+     "tenor": "26 semaines",
+     "emission": "17/08/2026",
+     "maturity": "15/02/2027",
+     "coupon": null,
+     "cc": 0.0
+    },
+    {
+     "isin": "MA0002019562",
+     "tenor": "52 semaines",
+     "emission": "10/08/2026",
+     "maturity": "14/02/2028",
+     "coupon": 2.3,
+     "cc": 44.11
+    },
+    {
+     "isin": "MA0002019497",
+     "tenor": "5 ans",
+     "emission": "09/06/2026",
+     "maturity": "19/04/2032",
+     "coupon": 2.8,
+     "cc": 527.87
+    },
+    {
+     "isin": "MA0002019059",
+     "tenor": "15 ans",
+     "emission": "16/06/2025",
+     "maturity": "16/07/2040",
+     "coupon": 3.05,
+     "cc": 267.4
+    }
+   ]
+  },
+  {
+   "seance": "2026-08-18",
+   "settle": "2026-08-24",
+   "url": "https://www.bkam.ma/content/download/849289/9174890/Communiqu%C3%A9%20adju%20s%C3%A9ance%2018-08-2026.pdf",
+   "rows": [
+    {
+     "isin": null,
+     "tenor": "13 semaines",
+     "emission": "24/08/2026",
+     "maturity": "23/11/2026",
+     "coupon": null,
+     "cc": 0.0
+    },
+    {
+     "isin": "MA0002019562",
+     "tenor": "52 semaines",
+     "emission": "10/08/2026",
+     "maturity": "14/02/2028",
+     "coupon": 2.3,
+     "cc": 88.22
+    },
+    {
+     "isin": "MA0002019448",
+     "tenor": "2 ans",
+     "emission": "11/05/2026",
+     "maturity": "13/11/2028",
+     "coupon": 2.45,
+     "cc": 704.79
+    }
+   ]
+  },
+  {
+   "seance": "2026-08-27",
+   "settle": "2026-08-31",
+   "url": "https://www.bkam.ma/fr/content/download/849520/9176448/Communique%20-%202026-08-24T161729.314.pdf",
+   "rows": [
+    {
+     "isin": null,
+     "tenor": "26 semaines",
+     "emission": "31/08/2026",
+     "maturity": "01/03/2027",
+     "coupon": null,
+     "cc": 0.0
+    },
+    {
+     "isin": "MA0002019448",
+     "tenor": "2 ans",
+     "emission": "11/05/2026",
+     "maturity": "13/11/2028",
+     "coupon": 2.45,
+     "cc": 751.78
+    },
+    {
+     "isin": "MA0002018960",
+     "tenor": "10 ans",
+     "emission": "05/05/2025",
+     "maturity": "14/05/2035",
+     "coupon": 2.9,
+     "cc": 866.03
+    },
+    {
+     "isin": "MA0002018986",
+     "tenor": "20 ans",
+     "emission": "02/06/2025",
+     "maturity": "21/08/2045",
+     "coupon": 3.4,
+     "cc": 93.15
+    }
+   ]
+  },
+  {
+   "seance": "2026-09-01",
+   "settle": "2026-09-07",
+   "url": "https://www.bkam.ma/content/download/849814/9178323/Communique%20-%202026-08-31T161452.264.pdf",
+   "rows": [
+    {
+     "isin": null,
+     "tenor": "13 semaines",
+     "emission": "07/09/2026",
+     "maturity": "07/12/2026",
+     "coupon": null,
+     "cc": 0.0
+    },
+    {
+     "isin": "MA0002019562",
+     "tenor": "52 semaines",
+     "emission": "10/08/2026",
+     "maturity": "14/02/2028",
+     "coupon": 2.3,
+     "cc": 176.44
+    },
+    {
+     "isin": "MA0002019448",
+     "tenor": "2 ans",
+     "emission": "11/05/2026",
+     "maturity": "13/11/2028",
+     "coupon": 2.45,
+     "cc": 798.77
+    }
+   ]
+  },
+  {
+   "seance": "2026-09-08",
+   "settle": "2026-09-14",
+   "url": "https://www.bkam.ma/content/download/850162/9180681/Communique%20-%202026-09-08.pdf",
+   "rows": [
+    {
+     "isin": null,
+     "tenor": "26 semaines",
+     "emission": "14/09/2026",
+     "maturity": "15/03/2027",
+     "coupon": null,
+     "cc": 0.0
+    },
+    {
+     "isin": "MA0002019562",
+     "tenor": "52 semaines",
+     "emission": "10/08/2026",
+     "maturity": "14/02/2028",
+     "coupon": 2.3,
+     "cc": 220.55
+    },
+    {
+     "isin": "MA0002019497",
+     "tenor": "5 ans",
+     "emission": "09/06/2026",
+     "maturity": "19/04/2032",
+     "coupon": 2.8,
+     "cc": 742.08
+    },
+    {
+     "isin": "MA0002019059",
+     "tenor": "15 ans",
+     "emission": "16/06/2025",
+     "maturity": "16/07/2040",
+     "coupon": 3.05,
+     "cc": 501.37
+    }
+   ]
+  },
+  {
+   "seance": "2026-09-15",
+   "settle": "2026-09-21",
+   "url": "https://www.bkam.ma/fr/content/download/850595/9183645/Communique%20-%202026-09-14T155929.288.pdf",
+   "rows": [
+    {
+     "isin": null,
+     "tenor": "13 semaines",
+     "emission": "21/09/2026",
+     "maturity": "21/12/2026",
+     "coupon": null,
+     "cc": 0.0
+    },
+    {
+     "isin": "MA0002019562",
+     "tenor": "52 semaines",
+     "emission": "10/08/2026",
+     "maturity": "14/02/2028",
+     "coupon": 2.3,
+     "cc": 264.66
+    },
+    {
+     "isin": "MA0002019448",
+     "tenor": "2 ans",
+     "emission": "11/05/2026",
+     "maturity": "13/11/2028",
+     "coupon": 2.45,
+     "cc": 892.74
+    }
+   ]
+  },
+  {
+   "seance": "2026-09-23",
+   "settle": "2026-09-28",
+   "url": "https://www.bkam.ma/fr/content/download/851100/9187070/Communique%20-%202026-09-22T154658.065.pdf",
+   "rows": [
+    {
+     "isin": null,
+     "tenor": "13 semaines",
+     "emission": "28/09/2026",
+     "maturity": "28/12/2026",
+     "coupon": null,
+     "cc": 0.0
+    },
+    {
+     "isin": "MA0002019562",
+     "tenor": "52 semaines",
+     "emission": "10/08/2026",
+     "maturity": "14/02/2028",
+     "coupon": 2.3,
+     "cc": 308.77
+    },
+    {
+     "isin": "MA0002019448",
+     "tenor": "2 ans",
+     "emission": "11/05/2026",
+     "maturity": "13/11/2028",
+     "coupon": 2.45,
+     "cc": 939.73
+    }
+   ]
+  },
+  {
+   "seance": "2026-09-29",
+   "settle": "2026-10-05",
+   "url": "https://www.bkam.ma/content/download/851374/9189015/Communique%20-%202026-09-28T170810.192.pdf",
+   "rows": [
+    {
+     "isin": null,
+     "tenor": "26 semaines",
+     "emission": "05/10/2026",
+     "maturity": "05/04/2027",
+     "coupon": null,
+     "cc": 0.0
+    },
+    {
+     "isin": "MA0002019448",
+     "tenor": "2 ans",
+     "emission": "11/05/2026",
+     "maturity": "13/11/2028",
+     "coupon": 2.45,
+     "cc": 986.71
+    },
+    {
+     "isin": "MA0002018960",
+     "tenor": "10 ans",
+     "emission": "05/05/2025",
+     "maturity": "14/05/2035",
+     "coupon": 2.9,
+     "cc": 1144.11
+    },
+    {
+     "isin": "MA0002018986",
+     "tenor": "20 ans",
+     "emission": "02/06/2025",
+     "maturity": "21/08/2045",
+     "coupon": 3.4,
+     "cc": 419.18
+    },
+    {
+     "isin": "MA0002019141",
+     "tenor": "30 ans",
+     "emission": "08/07/2025",
+     "maturity": "14/02/2056",
+     "coupon": 3.8,
+     "cc": 4726.58
+    }
+   ]
+  },
+  {
+   "seance": "2026-10-06",
+   "settle": "2026-10-12",
+   "url": "https://www.bkam.ma/content/download/851807/9191975/Communique%20-%202026-10-06T085227.345.pdf",
+   "rows": [
+    {
+     "isin": null,
+     "tenor": "13 semaines",
+     "emission": "12/10/2026",
+     "maturity": "11/01/2027",
+     "coupon": null,
+     "cc": 0.0
+    },
+    {
+     "isin": "MA0002019562",
+     "tenor": "52 semaines",
+     "emission": "10/08/2026",
+     "maturity": "14/02/2028",
+     "coupon": 2.3,
+     "cc": 396.99
+    },
+    {
+     "isin": "MA0002019448",
+     "tenor": "2 ans",
+     "emission": "11/05/2026",
+     "maturity": "13/11/2028",
+     "coupon": 2.45,
+     "cc": 1033.7
+    }
+   ]
+  },
+  {
+   "seance": "2026-10-13",
+   "settle": "2026-10-19",
+   "url": "https://www.bkam.ma/fr/content/download/852268/9194937/Communique%20-%202026-10-13T090331.983.pdf",
+   "rows": [
+    {
+     "isin": null,
+     "tenor": "26 semaines",
+     "emission": "19/10/2026",
+     "maturity": "19/04/2027",
+     "coupon": null,
+     "cc": 0.0
+    },
+    {
+     "isin": null,
+     "tenor": "52 semaines",
+     "emission": "19/10/2026",
+     "maturity": "18/09/2028",
+     "coupon": 2.3,
+     "cc": 0.0
+    },
+    {
+     "isin": null,
+     "tenor": "5 ans",
+     "emission": "19/10/2026",
+     "maturity": "11/10/2032",
+     "coupon": 2.9,
+     "cc": 0.0
+    },
+    {
+     "isin": null,
+     "tenor": "15 ans",
+     "emission": "19/10/2026",
+     "maturity": "14/07/2042",
+     "coupon": 3.4,
+     "cc": 0.0
+    }
+   ]
+  },
+  {
+   "seance": "2026-10-20",
+   "settle": "2026-10-26",
+   "url": "https://www.bkam.ma/fr/content/download/852643/9197491/Communiqu%C3%A9%20adju%20s%C3%A9ance%2020-10-2026.pdf",
+   "rows": [
+    {
+     "isin": null,
+     "tenor": "13 semaines",
+     "emission": "26/10/2026",
+     "maturity": "25/01/2027",
+     "coupon": null,
+     "cc": 0.0
+    },
+    {
+     "isin": "MA0002019679",
+     "tenor": "52 semaines",
+     "emission": "19/10/2026",
+     "maturity": "18/09/2028",
+     "coupon": 2.3,
+     "cc": 43.99
+    },
+    {
+     "isin": null,
+     "tenor": "2 ans",
+     "emission": "26/10/2026",
+     "maturity": "19/03/2029",
+     "coupon": 2.55,
+     "cc": 0.0
+    }
+   ]
+  },
+  {
+   "seance": "2026-10-27",
+   "settle": "2026-11-02",
+   "url": "https://www.bkam.ma/content/download/853030/9200117/Communiqu%C3%A9%20adju%20s%C3%A9ance%2027-10-2026.pdf.pdf",
+   "rows": [
+    {
+     "isin": null,
+     "tenor": "26 semaines",
+     "emission": "02/11/2026",
+     "maturity": "03/05/2027",
+     "coupon": null,
+     "cc": 0.0
+    },
+    {
+     "isin": "MA0002019703",
+     "tenor": "2 ans",
+     "emission": "26/10/2026",
+     "maturity": "19/03/2029",
+     "coupon": 2.55,
+     "cc": 48.77
+    },
+    {
+     "isin": null,
+     "tenor": "10 ans",
+     "emission": "02/11/2026",
+     "maturity": "15/06/2037",
+     "coupon": 3.3,
+     "cc": 0.0
+    },
+    {
+     "isin": "MA0002018986",
+     "tenor": "20 ans",
+     "emission": "02/06/2025",
+     "maturity": "21/08/2045",
+     "coupon": 3.4,
+     "cc": 680.0
+    }
+   ]
+  },
+  {
+   "seance": "2026-11-10",
+   "settle": "2026-11-16",
+   "url": "https://www.bkam.ma/fr/content/download/853689/9204536/Communiqu%C3%A9%20adju%20s%C3%A9ance%2010-11-2026.pdf",
+   "rows": [
+    {
+     "isin": null,
+     "tenor": "26 semaines",
+     "emission": "16/11/2026",
+     "maturity": "17/05/2027",
+     "coupon": null,
+     "cc": 0.0
+    },
+    {
+     "isin": "MA0002019679",
+     "tenor": "52 semaines",
+     "emission": "19/10/2026",
+     "maturity": "18/09/2028",
+     "coupon": 2.3,
+     "cc": 175.96
+    },
+    {
+     "isin": "MA0002019687",
+     "tenor": "5 ans",
+     "emission": "19/10/2026",
+     "maturity": "11/10/2032",
+     "coupon": 2.9,
+     "cc": 221.86
+    },
+    {
+     "isin": "MA0002019059",
+     "tenor": "15 ans",
+     "emission": "16/06/2025",
+     "maturity": "16/07/2040",
+     "coupon": 3.05,
+     "cc": 1027.81
+    }
+   ]
+  },
+  {
+   "seance": "2026-11-17",
+   "settle": "2026-11-23",
+   "url": "https://www.bkam.ma/content/download/854072/9207146/Communique%20-%202026-11-17T081012.005.pdf",
+   "rows": [
+    {
+     "isin": null,
+     "tenor": "13 semaines",
+     "emission": "23/11/2026",
+     "maturity": "22/02/2027",
+     "coupon": null,
+     "cc": 0.0
+    },
+    {
+     "isin": null,
+     "tenor": "52 semaines",
+     "emission": "23/11/2026",
+     "maturity": "22/11/2027",
+     "coupon": 2.3,
+     "cc": 0.0
+    },
+    {
+     "isin": "MA0002019703",
+     "tenor": "2 ans",
+     "emission": "26/10/2026",
+     "maturity": "19/03/2029",
+     "coupon": 2.55,
+     "cc": 195.08
+    }
+   ]
+  }
+ ]
+}

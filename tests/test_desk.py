@@ -82,7 +82,34 @@ check(bad == 0, f"interpolation : {bad} ecarts sur {n} points")
 print(f"   {n} points compares, {bad} ecart")
 
 # ------------------------------------------------------------------ 2. prix -> taux
-print("2. prix -> taux vs prPrice (pricer.js)")
+print("2a. coupons courus : regle du desk vs montants publies par le Tresor (communiques d'emission)")
+notices = json.loads((ROOT / "data" / "tresor_communiques.json").read_text(encoding="utf-8"))["notices"]
+n_cc = 0
+for nt in notices:
+    s = date.fromisoformat(nt["settle"])
+    for r in nt["rows"]:
+        if r["coupon"] is None:
+            continue
+        em, mat = desk.fr_date(r["emission"]), desk.fr_date(r["maturity"])
+        an = desk.analyze(em, mat, s, desk.first_coupon(em, mat))
+        cc = round(desk.accrued(an, r["coupon"] / 100) * 1000, 2)      # DH pour 100 000 de nominal
+        n_cc += 1
+        check(abs(cc - r["cc"]) < 0.005, f"coupon couru {r['maturity']} {r['coupon']} au {nt['settle']} : {cc} vs Tresor {r['cc']}")
+        # contre-epreuve : avec un premier coupon court, la ligne 18/09/2028 ne colle pas
+print(f"   {n_cc} coupons courus publies, tous reproduits au centime")
+an_short = desk.analyze(date(2026, 10, 19), date(2028, 9, 18), date(2026, 11, 16), date(2027, 9, 18))
+check(round(desk.accrued(an_short, 0.023) * 1000, 2) != 175.96, "contre-epreuve : un 1er coupon court ne doit pas reproduire 175,96")
+
+print("2b. registre des lignes")
+reg, fs = desk.load_registry(auctions), desk.first_seen(auctions, curves)
+for k, v in reg.items():
+    check(k not in fs or v["em"] <= fs[k], f"{k} : emission {v['em']} posterieure a sa 1re apparition {fs.get(k)}")
+check(reg.get("14/02/2028|2.30", {}).get("em") == date(2026, 8, 10), "14/02/2028 : emission attendue le 10/08/2026")
+check(reg.get("22/11/2027|2.30", {}).get("em") == date(2026, 11, 23), "22/11/2027 : emission attendue le 23/11/2026")
+check("14/07/2042|3.40" not in reg, "14/07/2042 jamais adjugee : ne doit pas etre au registre")
+print(f"   {len(reg)} lignes datees, emission <= 1re apparition pour toutes")
+
+print("2c. prix -> taux : desk.py vs pricer.js (formule, A, prix plein)")
 cases = []
 for s_iso, a in auctions.items():
     s = date.fromisoformat(s_iso)
@@ -91,29 +118,33 @@ for s_iso, a in auctions.items():
         if not vals or max(vals) <= 20 or r["coupon"] is None:
             continue
         mat = desk.fr_date(r["maturity"])
+        an, why = desk.line_analysis(s, mat, r["coupon"], reg, fs)
+        if an is None:
+            continue
+        tf = r["coupon"] / 100
         for px in (r["min"], r["max"], r["limit"], r["wavg"]):
             if px is None:
                 continue
-            y = desk.price_to_yield(s, mat, r["coupon"], px)
-            em = desk.add_years(desk.coupon_dates(s, mat)[0], -2)   # ligne normale emise avant val, maturite initiale > 1 an
-            cases.append({"val": s_iso, "mat": mat.isoformat(), "em": em.isoformat(), "tf": r["coupon"] / 100,
-                          "y": y, "target": px + desk.accrued(s, mat, r["coupon"])})
+            full = px + desk.accrued(an, tf)
+            cases.append({"val": s_iso, "mat": mat.isoformat(), "em": an["em"].isoformat(), "c1": an["c1"].isoformat(),
+                          "tf": tf, "y": desk.implied_yield(an, tf, full), "target": full, "f": an["f"], "A": an["A"]})
 res = node("""
 for(const c of payload.cases){
-  const q={N:100, tf:c.tf, em:api.prParseISO(c.em), mat:api.prParseISO(c.mat), c1:null, val:api.prParseISO(c.val)};
+  const q={N:100, tf:c.tf, em:api.prParseISO(c.em), mat:api.prParseISO(c.mat), c1:api.prParseISO(c.c1), val:api.prParseISO(c.val)};
   const an=api.prAnalyze(q);
   if(an.err && an.err.length){ out.push({err:an.err}); continue; }
-  out.push({f:an.f, P:api.prPrice(q,an,c.y).P});
+  out.push({f:an.f, A:an.A, P:api.prPrice(q,an,c.y).P});
 }""", {"cases": cases})
-worst = 0
+worst, forms = 0, {}
 for c, r in zip(cases, res):
     if "f" not in r:
         check(False, f"prAnalyze refuse le cas {c} : {r}")
         continue
+    check(r["f"] == c["f"] and r["A"] == c["A"], f"formule/A differents python {c['f']}/{c['A']} js {r['f']}/{r['A']} : {c}")
     worst = max(worst, abs(r["P"] - c["target"]))
-    check(r["f"] in ("2", "4.1"), f"formule inattendue {r['f']} pour {c}")
+    forms[r["f"]] = forms.get(r["f"], 0) + 1
 check(worst < 1e-8, f"prix -> taux : ecart max {worst}")
-print(f"   {len(cases)} prix verifies, ecart max {worst:.2e} (pour 100 de nominal)")
+print(f"   {len(cases)} prix verifies (formules {forms}), ecart max {worst:.2e} pour 100 de nominal")
 
 # ------------------------------------------------------------------ 3. Nelson-Siegel
 print("3. Nelson-Siegel synthetique")
@@ -133,13 +164,16 @@ print(f"   choc +10 pb sur la ligne 7 : residu le plus eleve sur la ligne {int(n
 
 # ------------------------------------------------------------------ 4/5. adjudications
 print("4-5. adjudications : totaux et invariants")
+NA = {}
 for s_iso, a in sorted(auctions.items()):
-    M = desk.auction_metrics(s_iso, a, curves)
+    M = desk.auction_metrics(s_iso, a, curves, reg, fs)
     tb = a["total"]
     check(tb is not None and abs(M["bids"] - (tb["bids"] or 0)) < 0.005 and abs(M["allotted"] - (tb["allotted"] or 0)) < 0.005,
           f"{s_iso} : totaux {M['bids']}/{M['allotted']} vs BAM {tb}")
     for r in M["rows"]:
-        if r["allotted"]:
+        if r["allotted"] and r["y_wavg"] is None:
+            NA[r["na"]] = NA.get(r["na"], 0) + 1
+        if r["allotted"] and r["y_wavg"] is not None:
             check(r["cover"] >= 1 - 1e-12, f"{s_iso} {r['tenor']} couverture < 1")
             check(r["tail_bp"] >= -1e-6, f"{s_iso} {r['tenor']} queue negative {r['tail_bp']}")
             if r["quote"] == "price":
@@ -148,15 +182,17 @@ for s_iso, a in sorted(auctions.items()):
                 check(r["limit"] >= r["wavg"] - 1e-12, f"{s_iso} {r['tenor']} taux limite < taux moyen")
             if r["spread_bp"] is not None:
                 check(abs(r["spread_bp"]) < 60, f"{s_iso} {r['tenor']} ecart a la courbe suspect {r['spread_bp']:.1f} pb")
-print(f"   {len(auctions)} adjudications controlees")
+print(f"   {len(auctions)} adjudications controlees ; lignes servies sans taux calcule (parametre officiel manquant) : {NA or 'aucune'}")
 
 # ------------------------------------------------------------------ 6. coherence BAM
 print("6. ligne 11/10/2032 : taux implicite d'adjudication vs taux de reference BAM")
-y = desk.price_to_yield(date(2026, 11, 16), date(2032, 10, 11), 2.90, 97.93) * 100
+an, _ = desk.line_analysis(date(2026, 11, 16), date(2032, 10, 11), 2.90, reg, fs)
+y = desk.implied_yield(an, 0.029, 97.93 + desk.accrued(an, 0.029)) * 100
+check(an["f"] == "4.3" and an["A"] == 366, f"11/10/2032 : formule {an['f']}, A {an['A']} (attendu 4.3, 366)")
 ref = [p["taux"] for p in curves.get("2026-11-27", []) if p["echeance"] == "11/10/2032"]
 if ref:
     check(abs(y - ref[0]) < 3, f"11/10/2032 : implicite {y:.3f} vs BAM {ref[0]}")
-    print(f"   implicite {y:.3f} % vs reference BAM {ref[0]:.3f} % (27/11/2026)")
+    print(f"   formule {an['f']}, A = {an['A']} : implicite {y:.3f} % vs reference BAM {ref[0]:.3f} % (27/11/2026)")
 else:
     print("   reference BAM du 27/11/2026 hors cache, test saute")
 
