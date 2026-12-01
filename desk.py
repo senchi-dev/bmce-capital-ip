@@ -261,6 +261,8 @@ def sync_auctions(today, log=print):
                     n_req += 1
                 except RuntimeError:
                     pass
+            if src == "api" and v is None:
+                src = None   # l'API est lacunaire (64 reglements reels absents sur 2025-2026) : seul la page peut dire « pas d'adjudication »
             if src is not None:
                 if v is not None:
                     v["src"] = src
