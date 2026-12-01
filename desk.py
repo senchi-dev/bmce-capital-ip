@@ -755,6 +755,18 @@ def build_desk(policy, today=None, fred_key=None, log=print):
              "prev_obs": [[ln["years"], ln["act"]] for ln in fits[week]["lines"]] if week else None}
 
     # 3) adjudications
+    # Controle quotidien de l'API officielle : un appel sur le dernier reglement connu, compare a la page.
+    api_status = None
+    if bam_api_key() and auctions:
+        last_iso = max(auctions)
+        try:
+            v = fetch_auction_api(date.fromisoformat(last_iso))
+            same = v is not None and {k: v[k] for k in ("rows", "total")} == {k: auctions[last_iso][k] for k in ("rows", "total")}
+            api_status = {"date": last_iso, "ok": True, "same": same}
+            log(f"{'Desk : API BAM adjudications':<30} OK, reglement {last_iso} {'identique a la page' if same else 'DIFFERENT de la page'}")
+        except RuntimeError as e:
+            api_status = {"date": last_iso, "ok": False, "same": None}
+            log(f"{'Desk : API BAM adjudications':<30} ECHEC ({e})")
     reg, fs = load_registry(auctions), first_seen(auctions, curves)
     shown = [iso for iso in sorted(auctions) if iso >= (today - timedelta(days=AUCTION_DISPLAY_DAYS)).isoformat()]
     auc = [auction_metrics(iso, auctions[iso], curves, reg, fs) for iso in shown]
@@ -780,7 +792,7 @@ def build_desk(policy, today=None, fred_key=None, log=print):
             "fit": {"tau": fits[last]["fit"]["tau"], "beta": fits[last]["fit"]["beta"],
                     "rmse_bp": fits[last]["fit"]["rmse_bp"], "n_days": len(dates), "first_day": dates[0]},
             "richcheap": rc, "chart": chart, "auctions": auc[::-1], "monia": monia[-10:], "global": glob,
-            "meetings": BAM_MEETINGS, "policy": policy}
+            "meetings": BAM_MEETINGS, "policy": policy, "api_status": api_status}
     desk["note"] = {lang: build_note(desk, lang) for lang in ("fr", "en")}
     return desk
 
