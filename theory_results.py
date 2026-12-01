@@ -56,6 +56,10 @@ def results_section(lang):
     r = json.loads(RES.read_text(encoding="utf-8"))
     s, te, pm, dr = r["scores"], r["test"], r["permutation"], r["direction_rule"]
     preds = r["predictions"]
+    r2 = json.loads((RES.parent / "results_v2.json").read_text(encoding="utf-8"))
+    n_var = sum(1 for _ in RES.parent.glob("results_v*.json"))
+    v2b, v2p = r2["scores"]["p_model"]["brier"], r2["permutation"]["p_value"]
+    sep22 = next(p for p in r2["predictions"] if p["date"].startswith("2022-09"))
 
     def sub(rows):
         return sum((p["p_model"] - p["y"]) ** 2 for p in rows) / len(rows), sum((p["p_coin"] - p["y"]) ** 2 for p in rows) / len(rows)
@@ -98,7 +102,14 @@ def results_section(lang):
               "<p>Selon le critère fixé à l'avance, v1 <b>passe</b>. Honnêtement, il apprend surtout une chose : « quand l'inflation explose, BAM bouge ». "
               "Il ne voit pas les baisses, qui sont la majorité des mouvements. v1 devient la barre à battre. La piste suivante doit expliquer les baisses : "
               "l'activité (croissance, output gap) et les anticipations d'inflation de l'enquête trimestrielle de BAM, extraites des communiqués. "
-              "Chaque nouvelle variante sera inscrite dans <code>model/VARIANTS.md</code> (1 variante testée à ce jour).</p>"
+              f"Chaque nouvelle variante sera inscrite dans <code>model/VARIANTS.md</code> ({n_var} variantes testées à ce jour, voir 13.5).</p>"
+            + "<h4>13.5 Variante v2 : l'écart du taux réel (échec)</h4>"
+              "<p>Idée (logique de la règle de Taylor, section 2) : BAM bouge quand le <b>taux réel</b> (taux directeur moins inflation) s'éloigne trop de son niveau <b>neutre</b>, "
+              "estimé à chaque réunion comme la moyenne du taux réel passé. Spécification figée avant le calcul (<code>model/SPEC_v2.md</code>), en reconnaissant qu'elle a été conçue après avoir vu les erreurs de v1.</p>"
+              f"<p>Résultat : Brier {_f(v2b, 'fr')}, <b>moins bon que v1</b> ({_f(m['brier'], 'fr')}), et le hasard fait aussi bien dans {_pct(v2p, 'fr')} des tirages. <b>v2 est rejetée, v1 reste la référence.</b> "
+              f"Deux leçons. (1) Avant septembre 2022, le modèle n'avait jamais vu un taux réel aussi éloigné du neutre ; il a extrapolé à l'envers et donné {_pct(sep22['p_model'], 'fr')} à la hausse de septembre 2022. "
+              "(2) Les baisses de 2014, 2016 et 2020 ont eu lieu avec un taux réel à moins d'un point du neutre, comme beaucoup de maintiens : ce chiffre seul ne les distingue pas.</p>"
+              "<p>Pistes écartées faute de données : l'enquête d'anticipations d'inflation n'apparaît dans les communiqués qu'à partir de septembre 2022, et le PIB trimestriel ne commence qu'en 2014.</p>"
         ))
 
     head = ["Forecast", "Brier (lower = better)", "Log-loss", "Moves caught (50% threshold)", "False alarms"]
@@ -130,5 +141,12 @@ def results_section(lang):
           "<p>By the criterion fixed in advance, v1 <b>passes</b>. Honestly, it mostly learned one thing: 'when inflation explodes, BAM moves'. "
           "It cannot see the cuts, which are most of the moves. v1 is now the bar to beat. The next step has to explain the cuts: "
           "activity (growth, output gap) and the inflation expectations from BAM's quarterly survey, extracted from the press releases. "
-          "Every new variant will be logged in <code>model/VARIANTS.md</code> (1 variant tested so far).</p>"
+          f"Every new variant will be logged in <code>model/VARIANTS.md</code> ({n_var} variants tested so far, see 13.5).</p>"
+        + "<h4>13.5 Variant v2: the real-rate gap (failed)</h4>"
+          "<p>Idea (Taylor-rule logic, section 2): BAM moves when the <b>real rate</b> (key rate minus inflation) drifts too far from its <b>neutral</b> level, "
+          "estimated at each meeting as the average past real rate. Specification frozen before running (<code>model/SPEC_v2.md</code>), acknowledging it was designed after seeing v1's errors.</p>"
+          f"<p>Result: Brier {_f(v2b, 'en')}, <b>worse than v1</b> ({_f(m['brier'], 'en')}), and chance does as well in {_pct(v2p, 'en')} of shuffles. <b>v2 is rejected; v1 remains the benchmark.</b> "
+          f"Two lessons. (1) Before September 2022 the model had never seen a real rate that far from neutral; it extrapolated the wrong way and gave the September 2022 hike {_pct(sep22['p_model'], 'en')}. "
+          "(2) The cuts of 2014, 2016 and 2020 happened with the real rate less than one point from neutral, like many holds: this number alone cannot tell them apart.</p>"
+          "<p>Leads dropped for lack of data: the inflation-expectations survey only appears in the press releases from September 2022, and quarterly GDP only starts in 2014.</p>"
     ))

@@ -1,6 +1,6 @@
-"""Baseline v1 walk-forward backtest. Follows model/SPEC_v1.md exactly; do not edit the design here.
+"""Walk-forward backtest engine. v1 follows model/SPEC_v1.md, v2 follows model/SPEC_v2.md; do not edit a design here.
 
-Run:  python3 model/backtest_v1.py      (writes model/results_v1.json)
+Run:  python3 model/backtest_v1.py [v1|v2]      (writes model/results_<variant>.json)
 """
 import json
 import sys
@@ -58,7 +58,7 @@ def logloss(p, y):
     return float(-np.mean(y * np.log(p) + (1 - y) * np.log(1 - p)))
 
 
-def main():
+def main(variant="v1"):
     cpi = load_cpi()
     infl = (cpi / cpi.shift(12) - 1) * 100
 
@@ -69,7 +69,23 @@ def main():
     d["infl_month"] = d["date"].dt.to_period("M") - LAG
     d["infl"] = d["infl_month"].map(infl)
     assert d["infl"].notna().all(), d[d["infl"].isna()]
-    d["x"] = (d["infl"] - REF).abs()
+    if variant == "v1":
+        d["x"] = (d["infl"] - REF).abs()
+    elif variant == "v2":
+        # key rate in force in each month (last decision on or before month end), minus inflation
+        dec = pd.read_csv(ROOT / "data" / "Decisions_BAM.csv", parse_dates=["date"]).sort_values("date")
+        months = pd.period_range("2007-01", infl.index.max(), freq="M")
+        rate_m = pd.Series([dec.loc[dec["date"] <= m.end_time, "taux"].iloc[-1] for m in months], index=months)
+        real_m = rate_m - infl.reindex(months)
+        prev_rate = []
+        for D in d["date"]:
+            before = dec.loc[dec["date"] < D, "taux"]
+            prev_rate.append(float(before.iloc[-1]))
+        d["real"] = np.array(prev_rate) - d["infl"]
+        d["neutral"] = [float(real_m[: m].mean()) for m in d["infl_month"]]
+        d["x"] = (d["real"] - d["neutral"]).abs()
+    else:
+        raise ValueError(variant)
 
     X = np.column_stack([np.ones(len(d)), d["x"]])
     y = d["y"].to_numpy(float)
@@ -83,6 +99,7 @@ def main():
             "infl_month": str(d.at[t, "infl_month"]),
             "infl": round(float(d.at[t, "infl"]), 2),
             "x": round(float(d.at[t, "x"]), 2),
+            **({"real": round(float(d.at[t, "real"]), 2), "neutral": round(float(d.at[t, "neutral"]), 2)} if variant == "v2" else {}),
             "y": int(y[t]),
             "change": float(d.at[t, "chg"]),
             "p_model": float(predict(b, X[t:t + 1])[0]),
@@ -126,7 +143,7 @@ def main():
     final = firth_logit(X, y)
     beat_all = all(scores["p_model"]["brier"] < scores[k]["brier"] for k in ["p_hold", "p_repeat", "p_coin"])
     out = {
-        "spec": "model/SPEC_v1.md",
+        "spec": f"model/SPEC_{variant}.md",
         "run_date": pd.Timestamp.today().strftime("%Y-%m-%d"),
         "sample": {"meetings": len(d), "moves": int(y.sum()), "start": SAMPLE_START},
         "test": {"meetings": len(r), "moves": int(yt.sum()), "start": r["date"].iloc[0], "end": r["date"].iloc[-1]},
@@ -139,9 +156,9 @@ def main():
                     "works": bool(beat_all and p_value < 0.05)},
         "predictions": r.round(4).to_dict(orient="records"),
     }
-    (ROOT / "model" / "results_v1.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
+    (ROOT / "model" / f"results_{variant}.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
     print(json.dumps({k: v for k, v in out.items() if k != "predictions"}, indent=1))
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1] if len(sys.argv) > 1 else "v1")
