@@ -1159,6 +1159,40 @@ HTML = r"""<!doctype html>
   @media (max-width:560px){ #dock .mk-l{ display:none; } }
   /* ===== Pricer obligataire ===== */
   #pricer{ max-width:1180px; }
+  /* ===== Desk taux ===== */
+  #desk{ max-width:1180px; }
+  .dk-tabs{ margin:0 0 26px; }
+  .dk-p{ font-size:14px; line-height:1.6; color:var(--muted); margin:0 0 10px; max-width:80ch; }
+  .dk-sub{ font-size:11.5px; color:var(--muted); font-weight:400; }
+  .dk-num td, .dk-num th{ font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .dk-num tr.on td{ background:var(--accent-soft); }
+  .dk-up{ color:var(--hike); } .dk-dn{ color:var(--accent); }
+  .dk-note{ background:var(--navy); color:#FFFFFF; border-radius:28px; padding:30px 32px; margin:0 0 24px;
+            --ink:#FFFFFF; --muted:rgba(255,255,255,.66); --line:rgba(255,255,255,.16); }
+  .dk-note p{ font-size:15.5px; line-height:1.65; margin:0 0 14px; max-width:92ch; }
+  .dk-note p:last-child{ margin-bottom:0; }
+  .dk-note-hd{ display:flex; justify-content:space-between; align-items:flex-start; gap:16px; margin-bottom:18px; }
+  .dk-note-t{ font-family:var(--display); font-weight:740; font-size:28px; letter-spacing:-.01em; margin-top:4px; }
+  .dk-copy{ background:#FFFFFF; color:var(--navy); border:0; border-radius:999px; padding:9px 18px; font-weight:700; cursor:pointer; white-space:nowrap; }
+  .dk-leg{ display:flex; flex-wrap:wrap; gap:8px 20px; font-size:12.5px; color:var(--muted); margin:4px 0 14px; }
+  .dk-leg i{ display:inline-block; vertical-align:middle; margin-right:7px; }
+  .dk-l1{ width:22px; height:3px; background:var(--blue); border-radius:2px; }
+  .dk-l2{ width:22px; height:0; border-top:2px dashed var(--muted); }
+  .dk-d1{ width:10px; height:10px; border-radius:50%; background:var(--ink); }
+  .dk-d2{ width:9px; height:9px; border-radius:50%; border:1.5px solid var(--muted); }
+  .dk-b1{ width:12px; height:12px; border-radius:3px; background:var(--hl); }
+  .dk-b2{ width:12px; height:12px; border-radius:3px; background:var(--accent); }
+  .dk-tag{ display:inline-block; font-size:11px; font-weight:700; color:#FFFFFF; background:var(--hike); border-radius:999px; padding:1px 8px; margin-left:4px; }
+  .dk-kv{ display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; margin:6px 0 0; }
+  .dk-kv div{ background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:10px 14px; }
+  .dk-kv dt{ font-size:12px; color:var(--muted); font-weight:700; } .dk-kv dd{ margin:3px 0 0; font-size:15px; font-variant-numeric:tabular-nums; }
+  .dk-pick{ display:flex; align-items:center; gap:12px; margin:0 0 16px; }
+  .dk-pick label{ font-size:12.5px; font-weight:700; color:var(--muted); }
+  .dk-pick select{ font:inherit; font-size:15px; color:var(--ink); background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:8px 12px; }
+  .dk-kpis{ display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:14px; margin:0 0 22px; }
+  .dk-kpi{ background:var(--panel); border:1px solid var(--line); border-radius:22px; padding:18px 20px; }
+  .dk-kpi-v{ font-family:var(--display); font-weight:740; font-size:26px; margin-top:6px; font-variant-numeric:tabular-nums; }
+  @media (max-width:640px){ .dk-note{ padding:22px 20px; } .dk-note-hd{ flex-direction:column; } }
   .pr-grid{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); gap:24px; align-items:start; margin:8px 0 20px; }
   .pr-form{ background:var(--panel); border:1px solid var(--line); border-radius:28px; padding:26px; display:grid; grid-template-columns:1fr 1fr; gap:16px 18px; }
   .pr-f.full{ grid-column:1 / -1; }
@@ -1248,6 +1282,7 @@ HTML = r"""<!doctype html>
     <section id="correlation" class="page"></section>
     <section id="theory" class="page"></section>
     <section id="pricer" class="page"></section>
+    <section id="desk" class="page"></section>
     <div class="controls" id="controls">
       <div class="seg" id="gran"></div>
       <button class="btn" id="exp-series"></button>
@@ -1293,7 +1328,9 @@ const CORR_EN = __CORR_EN__;
 const THEORY_FR = __THEORY_FR__;
 const THEORY_EN = __THEORY_EN__;
 const CURVE = __CURVE__;
+const DESK = __DESK__;
 /*__PRICER__*/
+/*__DESK_JS__*/
 function C(){ return LANG==="en" ? CORR_EN : CORR_FR; }
 let LANG = (function(){ try{ return localStorage.getItem("dl_lang")==="en" ? "en" : "fr"; }catch(e){ return "fr"; } })();
 function D(){ return LANG==="en" ? DATA_EN : DATA_FR; }
@@ -1315,6 +1352,7 @@ const UI = {
   navTheory: {fr:"Théorie du modèle", en:"Model theory"},
   navIndex: {fr:"Indicateurs", en:"Indicators"},
   navPricer: {fr:"Pricer obligataire", en:"Bond pricer"},
+  navDesk: {fr:"Desk taux", en:"Rates desk"},
   topTag: {fr:"Projet de recherche de stage", en:"Internship research project"},
   searchPh: {fr:"Chercher un indicateur", en:"Search an indicator"},
   closeTitle: {fr:"Fermer", en:"Close"},
@@ -1637,6 +1675,7 @@ function buildNav(){
   add("nav-home","mark","BMCE Capital IP",()=>selectMission(),t("navHome"));
   add("nav-index","",t("navIndex"),()=>openIndex());
   add("nav-pricer","",t("navPricer"),()=>selectPricer());
+  add("nav-desk","",t("navDesk"),()=>selectDesk());
   document.getElementById("nav-home").innerHTML='<span class="mk-l">BMCE Capital </span>IP';
   add("nav-correlation","",t("navCorrelation"),()=>selectCorrelation());
   add("nav-theory","",t("navTheory"),()=>selectTheory());
@@ -1686,7 +1725,7 @@ function stepSeries(d){
 }
 function syncNav(){
   document.querySelectorAll("#ix-body .ix-item").forEach(b=>b.classList.toggle("active", b.dataset.id===state.id && state.view==="series"));
-  const map={mission:"nav-home", supervisor:"nav-supervisor", recruiters:"nav-recruiters", correlation:"nav-correlation", theory:"nav-theory", pricer:"nav-pricer", series:"nav-index"};
+  const map={mission:"nav-home", supervisor:"nav-supervisor", recruiters:"nav-recruiters", correlation:"nav-correlation", theory:"nav-theory", pricer:"nav-pricer", desk:"nav-desk", series:"nav-index"};
   for(const v in map){ const el=document.getElementById(map[v]); if(el) el.classList.toggle("active", state.view===v); }
 }
 function showView(view){   // "mission" | "supervisor" | "recruiters" | "correlation" | "theory" | "series"
@@ -1698,6 +1737,7 @@ function showView(view){   // "mission" | "supervisor" | "recruiters" | "correla
   document.getElementById("correlation").style.display = view==="correlation"?"block":"none";
   document.getElementById("theory").style.display = view==="theory"?"block":"none";
   document.getElementById("pricer").style.display = view==="pricer"?"block":"none";
+  document.getElementById("desk").style.display = view==="desk"?"block":"none";
   for(const el of ["head","definition","controls","cmpbar","card","stats-hd","stats","statstable","ana-hd","analysis","foot"])
     document.getElementById(el).style.display = view==="series"?"":"none";
   window.scrollTo(0,0);
@@ -1713,6 +1753,7 @@ function selectSupervisor(){ state.view="supervisor"; syncNav(); clearHead(); re
 function selectRecruiters(){ state.view="recruiters"; syncNav(); clearHead(); renderRecruiters(); showView("recruiters"); }
 function selectCorrelation(){ state.view="correlation"; syncNav(); clearHead(); renderCorrelation(); showView("correlation"); }
 function selectPricer(){ state.view="pricer"; syncNav(); clearHead(); renderPricer(); showView("pricer"); }
+function selectDesk(){ state.view="desk"; syncNav(); clearHead(); renderDesk(); showView("desk"); }
 function selectTheory(){ state.view="theory"; syncNav(); clearHead(); renderTheory(); showView("theory"); const m=document.querySelector("main"); if(m) m.scrollTop=0; }
 // Granularites autorisees selon la frequence NATIVE de la serie
 const FREQ_GRANS = { M:["M","Q","Y"], Q:["Q","Y"], A:["Y"] };
@@ -2170,6 +2211,7 @@ function setLang(lang){
   else if(state.view==="correlation") renderCorrelation();
   else if(state.view==="theory") renderTheory();
   else if(state.view==="pricer") renderPricer();
+  else if(state.view==="desk") renderDesk();
   else if(state.view==="series" && state.id){ refresh(); }
 }
 document.getElementById("langtoggle").addEventListener("click",e=>{
@@ -2424,6 +2466,18 @@ def decision_counts():
             "PAIRS": pairs, "SAME": same, "SAMEPCT": round(100 * same / pairs)}
 
 
+def build_desk_data():
+    """Desk taux (desk.py). Taux directeur = derniere decision de data/Decisions_BAM.csv. Ne casse jamais le build."""
+    import csv as _c
+    from desk import build_desk
+    try:
+        last = list(_c.DictReader(open(DECISIONS_FILE, encoding="utf-8")))[-1]
+        return build_desk({"date": last["date"], "rate": float(last["taux"])}, fred_key=API_KEY)
+    except Exception as e:
+        print(f"Desk : ECHEC ({e!r}), section desactivee")
+        return None
+
+
 def main():
     DEST.mkdir(parents=True, exist_ok=True)
     data = build_data()
@@ -2433,6 +2487,7 @@ def main():
     corr_en = translate_corr(corr, data_en)
     counts = decision_counts()
     curve = load_courbe_bam()
+    desk_data = build_desk_data()
     theory = build_theory(counts)
     html = (HTML
             .replace("__DATA__", json.dumps(data, ensure_ascii=False))
@@ -2444,9 +2499,13 @@ def main():
             .replace("__THEORY_FR__", json.dumps(theory["fr"], ensure_ascii=False))
             .replace("__THEORY_EN__", json.dumps(theory["en"], ensure_ascii=False))
             .replace("__CURVE__", json.dumps(curve, ensure_ascii=False))
+            .replace("__DESK__", json.dumps(desk_data, ensure_ascii=False))
             .replace("/*__PRICER__*/", (ROOT / "pricer.js").read_text(encoding="utf-8"))
+            .replace("/*__DESK_JS__*/", (ROOT / "desk.js").read_text(encoding="utf-8"))
             .replace("__LOGO_W__", _b64(ASSETS / "bmce-capital-logo-white.png"))
             .replace("__LOGO_D__", _b64(ASSETS / "bmce-capital-logo-dark.png")))
+    if "\u2014" in html:
+        raise SystemExit("Em dash detecte dans la page generee : interdit.")
     FICHIER.write_text(html, encoding="utf-8")
     write_features(data)
     # Documents servis en telechargement depuis la page "La demarche".

@@ -1,0 +1,7822 @@
+{
+"auction": {
+"2026-06-02": null,
+"2026-06-03": null,
+"2026-06-04": null,
+"2026-06-05": null,
+"2026-06-08": {
+"rows": [
+{
+"allotted": null,
+"bids": 680.0,
+"coupon": null,
+"limit": null,
+"maturity": "07/09/2026",
+"max": 2.27,
+"min": 2.1,
+"tenor": "13 semaines",
+"wavg": null
+},
+{
+"allotted": 1000.0,
+"bids": 1750.0,
+"coupon": 2.35,
+"limit": 100.02,
+"maturity": "11/10/2027",
+"max": 100.05,
+"min": 100.01,
+"tenor": "52 semaines",
+"wavg": 100.03
+},
+{
+"allotted": 500.0,
+"bids": 1000.0,
+"coupon": 2.45,
+"limit": 100.0,
+"maturity": "13/11/2028",
+"max": 100.0,
+"min": 99.46,
+"tenor": "2 ans",
+"wavg": 100.0
+}
+],
+"total": {
+"allotted": 1500.0,
+"bids": 3430.0
+}
+},
+"2026-06-09": null,
+"2026-06-10": null,
+"2026-06-11": null,
+"2026-06-12": null,
+"2026-06-15": {
+"rows": [
+{
+"allotted": null,
+"bids": 200.0,
+"coupon": null,
+"limit": null,
+"maturity": "14/12/2026",
+"max": 2.19,
+"min": 2.18,
+"tenor": "26 semaines",
+"wavg": null
+},
+{
+"allotted": 200.0,
+"bids": 1050.0,
+"coupon": 2.35,
+"limit": 100.06,
+"maturity": "11/10/2027",
+"max": 100.06,
+"min": 100.02,
+"tenor": "52 semaines",
+"wavg": 100.06
+},
+{
+"allotted": 1330.0,
+"bids": 1720.0,
+"coupon": 2.8,
+"limit": 98.98,
+"maturity": "19/04/2032",
+"max": 99.1,
+"min": 98.61,
+"tenor": "5 ans",
+"wavg": 99.06
+},
+{
+"allotted": null,
+"bids": null,
+"coupon": 3.05,
+"limit": null,
+"maturity": "16/07/2040",
+"max": null,
+"min": null,
+"tenor": "15 ans",
+"wavg": null
+}
+],
+"total": {
+"allotted": 1530.0,
+"bids": 2970.0
+}
+},
+"2026-06-16": null,
+"2026-06-17": null,
+"2026-06-18": null,
+"2026-06-19": null,
+"2026-06-22": {
+"rows": [
+{
+"allotted": null,
+"bids": 450.0,
+"coupon": null,
+"limit": null,
+"maturity": "21/09/2026",
+"max": 2.23,
+"min": 2.1,
+"tenor": "13 semaines",
+"wavg": null
+},
+{
+"allotted": 300.0,
+"bids": 810.0,
+"coupon": 2.35,
+"limit": 100.08,
+"maturity": "11/10/2027",
+"max": 100.08,
+"min": 99.97,
+"tenor": "52 semaines",
+"wavg": 100.08
+},
+{
+"allotted": 560.0,
+"bids": 942.0,
+"coupon": 2.45,
+"limit": 100.02,
+"maturity": "13/11/2028",
+"max": 100.04,
+"min": 99.39,
+"tenor": "2 ans",
+"wavg": 100.03
+}
+],
+"total": {
+"allotted": 860.0,
+"bids": 2202.0
+}
+},
+"2026-06-23": null,
+"2026-06-24": null,
+"2026-06-25": null,
+"2026-06-26": null,
+"2026-06-29": {
+"rows": [
+{
+"allotted": null,
+"bids": 350.0,
+"coupon": null,
+"limit": null,
+"maturity": "28/09/2026",
+"max": 2.25,
+"min": 2.13,
+"tenor": "13 semaines",
+"wavg": null
+},
+{
+"allotted": 330.0,
+"bids": 880.0,
+"coupon": 2.35,
+"limit": 100.09,
+"maturity": "11/10/2027",
+"max": 100.09,
+"min": 99.89,
+"tenor": "52 semaines",
+"wavg": 100.09
+},
+{
+"allotted": 330.0,
+"bids": 660.0,
+"coupon": 2.45,
+"limit": 100.03,
+"maturity": "13/11/2028",
+"max": 100.06,
+"min": 99.56,
+"tenor": "2 ans",
+"wavg": 100.04
+}
+],
+"total": {
+"allotted": 660.0,
+"bids": 1890.0
+}
+},
+"2026-06-30": null,
+"2026-07-01": null,
+"2026-07-02": null,
+"2026-07-03": null,
+"2026-07-06": {
+"rows": [
+{
+"allotted": 300.0,
+"bids": 800.0,
+"coupon": null,
+"limit": 2.17,
+"maturity": "04/01/2027",
+"max": 2.3,
+"min": 2.17,
+"tenor": "26 semaines",
+"wavg": 2.17
+},
+{
+"allotted": null,
+"bids": 2000.0,
+"coupon": 2.45,
+"limit": null,
+"maturity": "13/11/2028",
+"max": 100.0,
+"min": 99.51,
+"tenor": "2 ans",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 1150.0,
+"coupon": 2.9,
+"limit": null,
+"maturity": "14/05/2035",
+"max": 98.54,
+"min": 97.27,
+"tenor": "10 ans",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": null,
+"coupon": 3.4,
+"limit": null,
+"maturity": "21/08/2045",
+"max": null,
+"min": null,
+"tenor": "20 ans",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": null,
+"coupon": 3.8,
+"limit": null,
+"maturity": "14/02/2056",
+"max": null,
+"min": null,
+"tenor": "30 ans",
+"wavg": null
+}
+],
+"total": {
+"allotted": 300.0,
+"bids": 3950.0
+}
+},
+"2026-07-07": null,
+"2026-07-08": null,
+"2026-07-09": null,
+"2026-07-10": null,
+"2026-07-13": {
+"rows": [
+{
+"allotted": null,
+"bids": 700.0,
+"coupon": null,
+"limit": null,
+"maturity": "12/10/2026",
+"max": 2.25,
+"min": 2.08,
+"tenor": "13 semaines",
+"wavg": null
+},
+{
+"allotted": 1200.0,
+"bids": 2540.0,
+"coupon": 2.35,
+"limit": 100.1,
+"maturity": "11/10/2027",
+"max": 100.1,
+"min": 99.96,
+"tenor": "52 semaines",
+"wavg": 100.1
+},
+{
+"allotted": null,
+"bids": 1350.0,
+"coupon": 2.45,
+"limit": null,
+"maturity": "13/11/2028",
+"max": 99.77,
+"min": 99.55,
+"tenor": "2 ans",
+"wavg": null
+}
+],
+"total": {
+"allotted": 1200.0,
+"bids": 4590.0
+}
+},
+"2026-07-14": null,
+"2026-07-15": null,
+"2026-07-16": null,
+"2026-07-17": null,
+"2026-07-20": {
+"rows": [
+{
+"allotted": 250.0,
+"bids": 900.0,
+"coupon": null,
+"limit": 2.16,
+"maturity": "18/01/2027",
+"max": 2.26,
+"min": 2.15,
+"tenor": "26 semaines",
+"wavg": 2.16
+},
+{
+"allotted": 500.0,
+"bids": 1450.0,
+"coupon": 2.35,
+"limit": 100.1,
+"maturity": "11/10/2027",
+"max": 100.11,
+"min": 99.98,
+"tenor": "52 semaines",
+"wavg": 100.1
+},
+{
+"allotted": 2070.0,
+"bids": 3200.0,
+"coupon": 2.8,
+"limit": 99.04,
+"maturity": "19/04/2032",
+"max": 99.17,
+"min": 98.62,
+"tenor": "5 ans",
+"wavg": 99.1
+},
+{
+"allotted": null,
+"bids": 200.0,
+"coupon": 3.05,
+"limit": null,
+"maturity": "16/07/2040",
+"max": 93.53,
+"min": 93.53,
+"tenor": "15 ans",
+"wavg": null
+}
+],
+"total": {
+"allotted": 2820.0,
+"bids": 5750.0
+}
+},
+"2026-07-21": null,
+"2026-07-22": null,
+"2026-07-23": null,
+"2026-07-24": null,
+"2026-07-27": {
+"rows": [
+{
+"allotted": null,
+"bids": 1400.0,
+"coupon": null,
+"limit": null,
+"maturity": "26/10/2026",
+"max": 2.25,
+"min": 2.1,
+"tenor": "13 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 1710.0,
+"coupon": 2.3,
+"limit": null,
+"maturity": "14/02/2028",
+"max": 99.98,
+"min": 99.77,
+"tenor": "52 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 1920.0,
+"coupon": 2.45,
+"limit": null,
+"maturity": "13/11/2028",
+"max": 99.87,
+"min": 99.62,
+"tenor": "2 ans",
+"wavg": null
+}
+],
+"total": {
+"allotted": 0.0,
+"bids": 5030.0
+}
+},
+"2026-07-28": null,
+"2026-07-29": null,
+"2026-07-30": null,
+"2026-07-31": null,
+"2026-08-03": {
+"rows": [
+{
+"allotted": 550.0,
+"bids": 1650.0,
+"coupon": null,
+"limit": 2.16,
+"maturity": "01/02/2027",
+"max": 2.25,
+"min": 2.15,
+"tenor": "26 semaines",
+"wavg": 2.16
+},
+{
+"allotted": null,
+"bids": 2850.0,
+"coupon": 2.45,
+"limit": null,
+"maturity": "13/11/2028",
+"max": 99.83,
+"min": 99.68,
+"tenor": "2 ans",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 920.0,
+"coupon": 2.9,
+"limit": null,
+"maturity": "14/05/2035",
+"max": 97.62,
+"min": 96.84,
+"tenor": "10 ans",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": null,
+"coupon": 3.4,
+"limit": null,
+"maturity": "21/08/2045",
+"max": null,
+"min": null,
+"tenor": "20 ans",
+"wavg": null
+}
+],
+"total": {
+"allotted": 550.0,
+"bids": 5420.0
+}
+},
+"2026-08-04": null,
+"2026-08-05": null,
+"2026-08-06": null,
+"2026-08-07": null,
+"2026-08-10": {
+"rows": [
+{
+"allotted": null,
+"bids": 350.0,
+"coupon": null,
+"limit": null,
+"maturity": "09/11/2026",
+"max": 2.25,
+"min": 2.11,
+"tenor": "13 semaines",
+"wavg": null
+},
+{
+"allotted": 800.0,
+"bids": 1900.0,
+"coupon": 2.3,
+"limit": 99.98,
+"maturity": "14/02/2028",
+"max": 100.02,
+"min": 99.86,
+"tenor": "52 semaines",
+"wavg": 99.99
+},
+{
+"allotted": null,
+"bids": 2350.0,
+"coupon": 2.45,
+"limit": null,
+"maturity": "13/11/2028",
+"max": 99.89,
+"min": 99.67,
+"tenor": "2 ans",
+"wavg": null
+}
+],
+"total": {
+"allotted": 800.0,
+"bids": 4600.0
+}
+},
+"2026-08-11": null,
+"2026-08-12": null,
+"2026-08-13": null,
+"2026-08-14": null,
+"2026-08-17": {
+"rows": [
+{
+"allotted": 380.0,
+"bids": 580.0,
+"coupon": null,
+"limit": 2.16,
+"maturity": "15/02/2027",
+"max": 2.25,
+"min": 2.15,
+"tenor": "26 semaines",
+"wavg": 2.15
+},
+{
+"allotted": null,
+"bids": 1350.0,
+"coupon": 2.3,
+"limit": null,
+"maturity": "14/02/2028",
+"max": 100.0,
+"min": 99.98,
+"tenor": "52 semaines",
+"wavg": null
+},
+{
+"allotted": 2150.0,
+"bids": 3640.0,
+"coupon": 2.8,
+"limit": 99.03,
+"maturity": "19/04/2032",
+"max": 99.17,
+"min": 98.7,
+"tenor": "5 ans",
+"wavg": 99.12
+},
+{
+"allotted": null,
+"bids": null,
+"coupon": 3.05,
+"limit": null,
+"maturity": "16/07/2040",
+"max": null,
+"min": null,
+"tenor": "15 ans",
+"wavg": null
+}
+],
+"total": {
+"allotted": 2530.0,
+"bids": 5570.0
+}
+},
+"2026-08-18": null,
+"2026-08-19": null,
+"2026-08-20": null,
+"2026-08-21": null,
+"2026-08-24": {
+"rows": [
+{
+"allotted": null,
+"bids": 350.0,
+"coupon": null,
+"limit": null,
+"maturity": "23/11/2026",
+"max": 2.25,
+"min": 2.13,
+"tenor": "13 semaines",
+"wavg": null
+},
+{
+"allotted": 1500.0,
+"bids": 1550.0,
+"coupon": 2.3,
+"limit": 99.97,
+"maturity": "14/02/2028",
+"max": 100.05,
+"min": 99.96,
+"tenor": "52 semaines",
+"wavg": 100.01
+},
+{
+"allotted": null,
+"bids": 2240.0,
+"coupon": 2.45,
+"limit": null,
+"maturity": "13/11/2028",
+"max": 100.06,
+"min": 99.69,
+"tenor": "2 ans",
+"wavg": null
+}
+],
+"total": {
+"allotted": 1500.0,
+"bids": 4140.0
+}
+},
+"2026-08-25": null,
+"2026-08-26": null,
+"2026-08-27": null,
+"2026-08-28": null,
+"2026-08-31": {
+"rows": [
+{
+"allotted": 400.0,
+"bids": 400.0,
+"coupon": null,
+"limit": 2.16,
+"maturity": "01/03/2027",
+"max": 2.16,
+"min": 2.14,
+"tenor": "26 semaines",
+"wavg": 2.15
+},
+{
+"allotted": 1820.0,
+"bids": 2850.0,
+"coupon": 2.45,
+"limit": 99.91,
+"maturity": "13/11/2028",
+"max": 100.1,
+"min": 99.78,
+"tenor": "2 ans",
+"wavg": 100.03
+},
+{
+"allotted": null,
+"bids": 1690.0,
+"coupon": 2.9,
+"limit": null,
+"maturity": "14/05/2035",
+"max": 98.4,
+"min": 97.38,
+"tenor": "10 ans",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": null,
+"coupon": 3.4,
+"limit": null,
+"maturity": "21/08/2045",
+"max": null,
+"min": null,
+"tenor": "20 ans",
+"wavg": null
+}
+],
+"total": {
+"allotted": 2220.0,
+"bids": 4940.0
+}
+},
+"2026-09-01": null,
+"2026-09-02": null,
+"2026-09-03": null,
+"2026-09-04": null,
+"2026-09-07": {
+"rows": [
+{
+"allotted": null,
+"bids": 300.0,
+"coupon": null,
+"limit": null,
+"maturity": "07/12/2026",
+"max": 2.2,
+"min": 2.13,
+"tenor": "13 semaines",
+"wavg": null
+},
+{
+"allotted": 1475.0,
+"bids": 1475.0,
+"coupon": 2.3,
+"limit": 99.9,
+"maturity": "14/02/2028",
+"max": 100.02,
+"min": 99.9,
+"tenor": "52 semaines",
+"wavg": 99.97
+},
+{
+"allotted": 850.0,
+"bids": 2330.0,
+"coupon": 2.45,
+"limit": 99.92,
+"maturity": "13/11/2028",
+"max": 100.03,
+"min": 99.71,
+"tenor": "2 ans",
+"wavg": 99.98
+}
+],
+"total": {
+"allotted": 2325.0,
+"bids": 4105.0
+}
+},
+"2026-09-08": null,
+"2026-09-09": null,
+"2026-09-10": null,
+"2026-09-11": null,
+"2026-09-14": {
+"rows": [
+{
+"allotted": null,
+"bids": 330.0,
+"coupon": null,
+"limit": null,
+"maturity": "15/03/2027",
+"max": 2.19,
+"min": 2.15,
+"tenor": "26 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 1590.0,
+"coupon": 2.3,
+"limit": null,
+"maturity": "14/02/2028",
+"max": 99.97,
+"min": 99.86,
+"tenor": "52 semaines",
+"wavg": null
+},
+{
+"allotted": 3740.0,
+"bids": 4580.0,
+"coupon": 2.8,
+"limit": 98.73,
+"maturity": "19/04/2032",
+"max": 99.11,
+"min": 98.45,
+"tenor": "5 ans",
+"wavg": 98.93
+},
+{
+"allotted": null,
+"bids": null,
+"coupon": 3.05,
+"limit": null,
+"maturity": "16/07/2040",
+"max": null,
+"min": null,
+"tenor": "15 ans",
+"wavg": null
+}
+],
+"total": {
+"allotted": 3740.0,
+"bids": 6500.0
+}
+},
+"2026-09-15": null,
+"2026-09-16": null,
+"2026-09-17": null,
+"2026-09-18": null,
+"2026-09-21": {
+"rows": [
+{
+"allotted": null,
+"bids": 700.0,
+"coupon": null,
+"limit": null,
+"maturity": "21/12/2026",
+"max": 2.25,
+"min": 2.14,
+"tenor": "13 semaines",
+"wavg": null
+},
+{
+"allotted": 1550.0,
+"bids": 2305.0,
+"coupon": 2.3,
+"limit": 99.94,
+"maturity": "14/02/2028",
+"max": 99.98,
+"min": 99.7,
+"tenor": "52 semaines",
+"wavg": 99.95
+},
+{
+"allotted": null,
+"bids": 2520.0,
+"coupon": 2.45,
+"limit": null,
+"maturity": "13/11/2028",
+"max": 99.86,
+"min": 99.3,
+"tenor": "2 ans",
+"wavg": null
+}
+],
+"total": {
+"allotted": 1550.0,
+"bids": 5525.0
+}
+},
+"2026-09-22": null,
+"2026-09-23": null,
+"2026-09-24": null,
+"2026-09-25": null,
+"2026-09-28": {
+"rows": [
+{
+"allotted": null,
+"bids": 1180.0,
+"coupon": null,
+"limit": null,
+"maturity": "28/12/2026",
+"max": 2.25,
+"min": 2.14,
+"tenor": "13 semaines",
+"wavg": null
+},
+{
+"allotted": 850.0,
+"bids": 1560.0,
+"coupon": 2.3,
+"limit": 99.91,
+"maturity": "14/02/2028",
+"max": 99.95,
+"min": 99.68,
+"tenor": "52 semaines",
+"wavg": 99.93
+},
+{
+"allotted": null,
+"bids": 2540.0,
+"coupon": 2.45,
+"limit": null,
+"maturity": "13/11/2028",
+"max": 99.71,
+"min": 99.33,
+"tenor": "2 ans",
+"wavg": null
+}
+],
+"total": {
+"allotted": 850.0,
+"bids": 5280.0
+}
+},
+"2026-09-29": null,
+"2026-09-30": null,
+"2026-10-01": null,
+"2026-10-02": null,
+"2026-10-05": {
+"rows": [
+{
+"allotted": 100.0,
+"bids": 730.0,
+"coupon": null,
+"limit": 2.15,
+"maturity": "05/04/2027",
+"max": 2.3,
+"min": 2.15,
+"tenor": "26 semaines",
+"wavg": 2.15
+},
+{
+"allotted": null,
+"bids": 2060.0,
+"coupon": 2.45,
+"limit": null,
+"maturity": "13/11/2028",
+"max": 99.68,
+"min": 99.43,
+"tenor": "2 ans",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 785.0,
+"coupon": 2.9,
+"limit": null,
+"maturity": "14/05/2035",
+"max": 96.82,
+"min": 95.78,
+"tenor": "10 ans",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": null,
+"coupon": 3.4,
+"limit": null,
+"maturity": "21/08/2045",
+"max": null,
+"min": null,
+"tenor": "20 ans",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": null,
+"coupon": 3.8,
+"limit": null,
+"maturity": "14/02/2056",
+"max": null,
+"min": null,
+"tenor": "30 ans",
+"wavg": null
+}
+],
+"total": {
+"allotted": 100.0,
+"bids": 3575.0
+}
+},
+"2026-10-06": null,
+"2026-10-07": null,
+"2026-10-08": null,
+"2026-10-09": null,
+"2026-10-12": {
+"rows": [
+{
+"allotted": null,
+"bids": 1450.0,
+"coupon": null,
+"limit": null,
+"maturity": "11/01/2027",
+"max": 2.25,
+"min": 2.12,
+"tenor": "13 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 1010.0,
+"coupon": 2.3,
+"limit": null,
+"maturity": "14/02/2028",
+"max": 99.92,
+"min": 99.66,
+"tenor": "52 semaines",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": 2420.0,
+"coupon": 2.45,
+"limit": null,
+"maturity": "13/11/2028",
+"max": 99.69,
+"min": 99.44,
+"tenor": "2 ans",
+"wavg": null
+}
+],
+"total": {
+"allotted": 0.0,
+"bids": 4880.0
+}
+},
+"2026-10-13": null,
+"2026-10-14": null,
+"2026-10-15": null,
+"2026-10-16": null,
+"2026-10-19": {
+"rows": [
+{
+"allotted": 550.0,
+"bids": 4150.0,
+"coupon": null,
+"limit": 2.28,
+"maturity": "19/04/2027",
+"max": 2.4,
+"min": 2.17,
+"tenor": "26 semaines",
+"wavg": 2.23
+},
+{
+"allotted": 1300.0,
+"bids": 1515.0,
+"coupon": 2.3,
+"limit": 99.34,
+"maturity": "18/09/2028",
+"max": 99.6,
+"min": 99.24,
+"tenor": "52 semaines",
+"wavg": 99.42
+},
+{
+"allotted": 5050.0,
+"bids": 6640.0,
+"coupon": 2.9,
+"limit": 98.15,
+"maturity": "11/10/2032",
+"max": 98.59,
+"min": 97.72,
+"tenor": "5 ans",
+"wavg": 98.4
+},
+{
+"allotted": null,
+"bids": 200.0,
+"coupon": 3.4,
+"limit": null,
+"maturity": "14/07/2042",
+"max": 93.79,
+"min": 93.79,
+"tenor": "15 ans",
+"wavg": null
+}
+],
+"total": {
+"allotted": 6900.0,
+"bids": 12505.0
+}
+},
+"2026-10-20": null,
+"2026-10-21": null,
+"2026-10-22": null,
+"2026-10-23": null,
+"2026-10-26": {
+"rows": [
+{
+"allotted": 800.0,
+"bids": 1500.0,
+"coupon": null,
+"limit": 2.17,
+"maturity": "25/01/2027",
+"max": 2.35,
+"min": 2.17,
+"tenor": "13 semaines",
+"wavg": 2.17
+},
+{
+"allotted": 1200.0,
+"bids": 1340.0,
+"coupon": 2.3,
+"limit": 99.28,
+"maturity": "18/09/2028",
+"max": 99.4,
+"min": 99.2,
+"tenor": "52 semaines",
+"wavg": 99.33
+},
+{
+"allotted": 700.0,
+"bids": 3870.0,
+"coupon": 2.55,
+"limit": 99.67,
+"maturity": "19/03/2029",
+"max": 100.12,
+"min": 99.3,
+"tenor": "2 ans",
+"wavg": 99.99
+}
+],
+"total": {
+"allotted": 2700.0,
+"bids": 6710.0
+}
+},
+"2026-10-27": null,
+"2026-10-28": null,
+"2026-10-29": null,
+"2026-10-30": null,
+"2026-11-02": {
+"rows": [
+{
+"allotted": 1700.0,
+"bids": 1830.0,
+"coupon": null,
+"limit": 2.28,
+"maturity": "03/05/2027",
+"max": 2.3,
+"min": 2.23,
+"tenor": "26 semaines",
+"wavg": 2.26
+},
+{
+"allotted": 800.0,
+"bids": 2720.0,
+"coupon": 2.55,
+"limit": 99.7,
+"maturity": "19/03/2029",
+"max": 99.73,
+"min": 99.28,
+"tenor": "2 ans",
+"wavg": 99.71
+},
+{
+"allotted": null,
+"bids": 730.0,
+"coupon": 3.3,
+"limit": null,
+"maturity": "15/06/2037",
+"max": 96.82,
+"min": 94.85,
+"tenor": "10 ans",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": null,
+"coupon": 3.4,
+"limit": null,
+"maturity": "21/08/2045",
+"max": null,
+"min": null,
+"tenor": "20 ans",
+"wavg": null
+}
+],
+"total": {
+"allotted": 2500.0,
+"bids": 5280.0
+}
+},
+"2026-11-03": null,
+"2026-11-04": null,
+"2026-11-05": null,
+"2026-11-06": null,
+"2026-11-09": {
+"rows": [
+{
+"allotted": 1400.0,
+"bids": 1400.0,
+"coupon": null,
+"limit": 2.24,
+"maturity": "08/02/2027",
+"max": 2.24,
+"min": 2.16,
+"tenor": "13 semaines",
+"wavg": 2.19
+},
+{
+"allotted": 1550.0,
+"bids": 1600.0,
+"coupon": 2.3,
+"limit": 99.21,
+"maturity": "18/09/2028",
+"max": 99.27,
+"min": 99.18,
+"tenor": "52 semaines",
+"wavg": 99.23
+},
+{
+"allotted": null,
+"bids": 1960.0,
+"coupon": 2.55,
+"limit": null,
+"maturity": "19/03/2029",
+"max": 99.43,
+"min": 99.3,
+"tenor": "2 ans",
+"wavg": null
+}
+],
+"total": {
+"allotted": 2950.0,
+"bids": 4960.0
+}
+},
+"2026-11-10": null,
+"2026-11-11": null,
+"2026-11-12": null,
+"2026-11-13": null,
+"2026-11-16": {
+"rows": [
+{
+"allotted": null,
+"bids": 1210.0,
+"coupon": null,
+"limit": null,
+"maturity": "17/05/2027",
+"max": 2.35,
+"min": 2.26,
+"tenor": "26 semaines",
+"wavg": null
+},
+{
+"allotted": 2240.0,
+"bids": 2470.0,
+"coupon": 2.3,
+"limit": 99.15,
+"maturity": "18/09/2028",
+"max": 99.23,
+"min": 99.06,
+"tenor": "52 semaines",
+"wavg": 99.21
+},
+{
+"allotted": 4830.0,
+"bids": 9485.0,
+"coupon": 2.9,
+"limit": 97.87,
+"maturity": "11/10/2032",
+"max": 98.14,
+"min": 97.16,
+"tenor": "5 ans",
+"wavg": 97.93
+},
+{
+"allotted": null,
+"bids": 500.0,
+"coupon": 3.05,
+"limit": null,
+"maturity": "16/07/2040",
+"max": 87.83,
+"min": 87.83,
+"tenor": "15 ans",
+"wavg": null
+}
+],
+"total": {
+"allotted": 7070.0,
+"bids": 13665.0
+}
+},
+"2026-11-17": null,
+"2026-11-18": null,
+"2026-11-19": null,
+"2026-11-20": null,
+"2026-11-23": {
+"rows": [
+{
+"allotted": 200.0,
+"bids": 1650.0,
+"coupon": null,
+"limit": 2.18,
+"maturity": "22/02/2027",
+"max": 2.28,
+"min": 2.18,
+"tenor": "13 semaines",
+"wavg": 2.18
+},
+{
+"allotted": 3500.0,
+"bids": 5995.0,
+"coupon": 2.3,
+"limit": 99.87,
+"maturity": "22/11/2027",
+"max": 99.92,
+"min": 99.81,
+"tenor": "52 semaines",
+"wavg": 99.89
+},
+{
+"allotted": 300.0,
+"bids": 1925.0,
+"coupon": 2.55,
+"limit": 99.72,
+"maturity": "19/03/2029",
+"max": 99.72,
+"min": 99.43,
+"tenor": "2 ans",
+"wavg": 99.72
+}
+],
+"total": {
+"allotted": 4000.0,
+"bids": 9570.0
+}
+},
+"2026-11-24": null,
+"2026-11-25": null,
+"2026-11-26": null,
+"2026-11-27": null,
+"2026-11-30": {
+"rows": [
+{
+"allotted": null,
+"bids": 1690.0,
+"coupon": null,
+"limit": null,
+"maturity": "31/05/2027",
+"max": 2.33,
+"min": 2.25,
+"tenor": "26 semaines",
+"wavg": null
+},
+{
+"allotted": 1300.0,
+"bids": 2337.0,
+"coupon": 2.55,
+"limit": 99.61,
+"maturity": "19/03/2029",
+"max": 99.72,
+"min": 99.34,
+"tenor": "2 ans",
+"wavg": 99.64
+},
+{
+"allotted": null,
+"bids": 1240.0,
+"coupon": 3.5,
+"limit": null,
+"maturity": "15/06/2037",
+"max": 98.4,
+"min": 96.47,
+"tenor": "10 ans",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": null,
+"coupon": 3.4,
+"limit": null,
+"maturity": "21/08/2045",
+"max": null,
+"min": null,
+"tenor": "20 ans",
+"wavg": null
+}
+],
+"total": {
+"allotted": 1300.0,
+"bids": 5267.0
+}
+},
+"2026-12-01": null
+},
+"curve": {
+"2026-05-25": [
+{
+"date_valeur": "25/05/2026",
+"echeance": "20/07/2026",
+"taux": 2.21
+},
+{
+"date_valeur": "25/05/2026",
+"echeance": "16/11/2026",
+"taux": 2.24
+},
+{
+"date_valeur": "25/05/2026",
+"echeance": "15/02/2027",
+"taux": 2.27
+},
+{
+"date_valeur": "25/05/2026",
+"echeance": "20/09/2027",
+"taux": 2.33
+},
+{
+"date_valeur": "25/05/2026",
+"echeance": "15/04/2030",
+"taux": 2.71
+},
+{
+"date_valeur": "25/05/2026",
+"echeance": "20/10/2031",
+"taux": 2.89
+},
+{
+"date_valeur": "25/05/2026",
+"echeance": "18/06/2035",
+"taux": 3.1
+},
+{
+"date_valeur": "25/05/2026",
+"echeance": "18/07/2039",
+"taux": 3.49
+},
+{
+"date_valeur": "25/05/2026",
+"echeance": "14/08/2045",
+"taux": 3.66
+},
+{
+"date_valeur": "25/05/2026",
+"echeance": "19/04/2055",
+"taux": 4.0
+}
+],
+"2026-05-26": [
+{
+"date_valeur": "26/05/2026",
+"echeance": "20/07/2026",
+"taux": 2.21
+},
+{
+"date_valeur": "26/05/2026",
+"echeance": "16/11/2026",
+"taux": 2.24
+},
+{
+"date_valeur": "26/05/2026",
+"echeance": "15/02/2027",
+"taux": 2.27
+},
+{
+"date_valeur": "26/05/2026",
+"echeance": "20/09/2027",
+"taux": 2.35
+},
+{
+"date_valeur": "26/05/2026",
+"echeance": "15/04/2030",
+"taux": 2.71
+},
+{
+"date_valeur": "26/05/2026",
+"echeance": "20/10/2031",
+"taux": 2.89
+},
+{
+"date_valeur": "26/05/2026",
+"echeance": "18/06/2035",
+"taux": 3.09
+},
+{
+"date_valeur": "26/05/2026",
+"echeance": "18/07/2039",
+"taux": 3.49
+},
+{
+"date_valeur": "26/05/2026",
+"echeance": "14/08/2045",
+"taux": 3.66
+},
+{
+"date_valeur": "26/05/2026",
+"echeance": "19/04/2055",
+"taux": 4.0
+}
+],
+"2026-05-27": null,
+"2026-05-28": null,
+"2026-05-29": null,
+"2026-06-01": [
+{
+"date_valeur": "01/06/2026",
+"echeance": "20/07/2026",
+"taux": 2.21
+},
+{
+"date_valeur": "01/06/2026",
+"echeance": "16/11/2026",
+"taux": 2.24
+},
+{
+"date_valeur": "01/06/2026",
+"echeance": "30/11/2026",
+"taux": 2.18
+},
+{
+"date_valeur": "01/06/2026",
+"echeance": "20/09/2027",
+"taux": 2.35
+},
+{
+"date_valeur": "01/06/2026",
+"echeance": "13/11/2028",
+"taux": 2.45
+},
+{
+"date_valeur": "01/06/2026",
+"echeance": "20/10/2031",
+"taux": 2.91
+},
+{
+"date_valeur": "01/06/2026",
+"echeance": "18/06/2035",
+"taux": 3.1
+},
+{
+"date_valeur": "01/06/2026",
+"echeance": "18/07/2039",
+"taux": 3.49
+},
+{
+"date_valeur": "01/06/2026",
+"echeance": "14/08/2045",
+"taux": 3.69
+},
+{
+"date_valeur": "01/06/2026",
+"echeance": "19/04/2055",
+"taux": 4.0
+}
+],
+"2026-06-02": [
+{
+"date_valeur": "02/06/2026",
+"echeance": "20/07/2026",
+"taux": 2.21
+},
+{
+"date_valeur": "02/06/2026",
+"echeance": "16/11/2026",
+"taux": 2.24
+},
+{
+"date_valeur": "02/06/2026",
+"echeance": "15/02/2027",
+"taux": 2.27
+},
+{
+"date_valeur": "02/06/2026",
+"echeance": "20/09/2027",
+"taux": 2.35
+},
+{
+"date_valeur": "02/06/2026",
+"echeance": "15/04/2030",
+"taux": 2.72
+},
+{
+"date_valeur": "02/06/2026",
+"echeance": "20/10/2031",
+"taux": 2.91
+},
+{
+"date_valeur": "02/06/2026",
+"echeance": "18/06/2035",
+"taux": 3.1
+},
+{
+"date_valeur": "02/06/2026",
+"echeance": "18/07/2039",
+"taux": 3.49
+},
+{
+"date_valeur": "02/06/2026",
+"echeance": "14/08/2045",
+"taux": 3.69
+},
+{
+"date_valeur": "02/06/2026",
+"echeance": "19/04/2055",
+"taux": 4.08
+}
+],
+"2026-06-03": [
+{
+"date_valeur": "03/06/2026",
+"echeance": "20/07/2026",
+"taux": 2.21
+},
+{
+"date_valeur": "03/06/2026",
+"echeance": "16/11/2026",
+"taux": 2.24
+},
+{
+"date_valeur": "03/06/2026",
+"echeance": "15/02/2027",
+"taux": 2.27
+},
+{
+"date_valeur": "08/06/2026",
+"echeance": "11/10/2027",
+"taux": 2.32
+},
+{
+"date_valeur": "08/06/2026",
+"echeance": "13/11/2028",
+"taux": 2.44
+},
+{
+"date_valeur": "03/06/2026",
+"echeance": "20/10/2031",
+"taux": 2.91
+},
+{
+"date_valeur": "03/06/2026",
+"echeance": "18/06/2035",
+"taux": 3.12
+},
+{
+"date_valeur": "03/06/2026",
+"echeance": "18/07/2039",
+"taux": 3.56
+},
+{
+"date_valeur": "03/06/2026",
+"echeance": "14/08/2045",
+"taux": 3.67
+},
+{
+"date_valeur": "03/06/2026",
+"echeance": "19/04/2055",
+"taux": 4.01
+}
+],
+"2026-06-04": [
+{
+"date_valeur": "04/06/2026",
+"echeance": "20/07/2026",
+"taux": 2.21
+},
+{
+"date_valeur": "04/06/2026",
+"echeance": "16/11/2026",
+"taux": 2.24
+},
+{
+"date_valeur": "04/06/2026",
+"echeance": "15/02/2027",
+"taux": 2.27
+},
+{
+"date_valeur": "04/06/2026",
+"echeance": "20/09/2027",
+"taux": 2.35
+},
+{
+"date_valeur": "04/06/2026",
+"echeance": "15/04/2030",
+"taux": 2.72
+},
+{
+"date_valeur": "04/06/2026",
+"echeance": "20/10/2031",
+"taux": 2.93
+},
+{
+"date_valeur": "04/06/2026",
+"echeance": "18/06/2035",
+"taux": 3.15
+},
+{
+"date_valeur": "04/06/2026",
+"echeance": "18/07/2039",
+"taux": 3.58
+},
+{
+"date_valeur": "04/06/2026",
+"echeance": "14/08/2045",
+"taux": 3.66
+},
+{
+"date_valeur": "04/06/2026",
+"echeance": "19/04/2055",
+"taux": 4.02
+}
+],
+"2026-06-05": [
+{
+"date_valeur": "09/06/2026",
+"echeance": "15/06/2026",
+"taux": 2.18
+},
+{
+"date_valeur": "09/06/2026",
+"echeance": "19/10/2026",
+"taux": 2.22
+},
+{
+"date_valeur": "09/06/2026",
+"echeance": "17/05/2027",
+"taux": 2.29
+},
+{
+"date_valeur": "05/06/2026",
+"echeance": "20/09/2027",
+"taux": 2.35
+},
+{
+"date_valeur": "05/06/2026",
+"echeance": "15/04/2030",
+"taux": 2.72
+},
+{
+"date_valeur": "09/06/2026",
+"echeance": "19/04/2032",
+"taux": 2.97
+},
+{
+"date_valeur": "05/06/2026",
+"echeance": "18/06/2035",
+"taux": 3.15
+},
+{
+"date_valeur": "05/06/2026",
+"echeance": "18/07/2039",
+"taux": 3.58
+},
+{
+"date_valeur": "05/06/2026",
+"echeance": "14/08/2045",
+"taux": 3.68
+},
+{
+"date_valeur": "05/06/2026",
+"echeance": "19/04/2055",
+"taux": 4.03
+}
+],
+"2026-06-08": [
+{
+"date_valeur": "08/06/2026",
+"echeance": "20/07/2026",
+"taux": 2.21
+},
+{
+"date_valeur": "08/06/2026",
+"echeance": "16/11/2026",
+"taux": 2.26
+},
+{
+"date_valeur": "08/06/2026",
+"echeance": "15/02/2027",
+"taux": 2.29
+},
+{
+"date_valeur": "08/06/2026",
+"echeance": "20/09/2027",
+"taux": 2.36
+},
+{
+"date_valeur": "08/06/2026",
+"echeance": "15/04/2030",
+"taux": 2.72
+},
+{
+"date_valeur": "08/06/2026",
+"echeance": "20/10/2031",
+"taux": 2.9
+},
+{
+"date_valeur": "08/06/2026",
+"echeance": "18/06/2035",
+"taux": 3.14
+},
+{
+"date_valeur": "08/06/2026",
+"echeance": "18/07/2039",
+"taux": 3.57
+},
+{
+"date_valeur": "08/06/2026",
+"echeance": "14/08/2045",
+"taux": 3.67
+},
+{
+"date_valeur": "08/06/2026",
+"echeance": "19/04/2055",
+"taux": 4.02
+}
+],
+"2026-06-09": [
+{
+"date_valeur": "09/06/2026",
+"echeance": "20/07/2026",
+"taux": 2.21
+},
+{
+"date_valeur": "09/06/2026",
+"echeance": "16/11/2026",
+"taux": 2.26
+},
+{
+"date_valeur": "09/06/2026",
+"echeance": "15/02/2027",
+"taux": 2.29
+},
+{
+"date_valeur": "09/06/2026",
+"echeance": "20/09/2027",
+"taux": 2.36
+},
+{
+"date_valeur": "09/06/2026",
+"echeance": "15/04/2030",
+"taux": 2.72
+},
+{
+"date_valeur": "09/06/2026",
+"echeance": "20/10/2031",
+"taux": 2.91
+},
+{
+"date_valeur": "09/06/2026",
+"echeance": "18/06/2035",
+"taux": 3.18
+},
+{
+"date_valeur": "09/06/2026",
+"echeance": "18/07/2039",
+"taux": 3.58
+},
+{
+"date_valeur": "09/06/2026",
+"echeance": "14/08/2045",
+"taux": 3.68
+},
+{
+"date_valeur": "09/06/2026",
+"echeance": "19/04/2055",
+"taux": 4.03
+}
+],
+"2026-06-10": [
+{
+"date_valeur": "10/06/2026",
+"echeance": "20/07/2026",
+"taux": 2.21
+},
+{
+"date_valeur": "10/06/2026",
+"echeance": "16/11/2026",
+"taux": 2.26
+},
+{
+"date_valeur": "10/06/2026",
+"echeance": "15/02/2027",
+"taux": 2.29
+},
+{
+"date_valeur": "15/06/2026",
+"echeance": "11/10/2027",
+"taux": 2.29
+},
+{
+"date_valeur": "10/06/2026",
+"echeance": "15/04/2030",
+"taux": 2.77
+},
+{
+"date_valeur": "15/06/2026",
+"echeance": "19/04/2032",
+"taux": 2.97
+},
+{
+"date_valeur": "10/06/2026",
+"echeance": "18/06/2035",
+"taux": 3.18
+},
+{
+"date_valeur": "10/06/2026",
+"echeance": "18/07/2039",
+"taux": 3.58
+},
+{
+"date_valeur": "10/06/2026",
+"echeance": "14/08/2045",
+"taux": 3.68
+},
+{
+"date_valeur": "10/06/2026",
+"echeance": "19/04/2055",
+"taux": 4.04
+}
+],
+"2026-06-11": [
+{
+"date_valeur": "11/06/2026",
+"echeance": "20/07/2026",
+"taux": 2.21
+},
+{
+"date_valeur": "11/06/2026",
+"echeance": "16/11/2026",
+"taux": 2.26
+},
+{
+"date_valeur": "11/06/2026",
+"echeance": "15/02/2027",
+"taux": 2.3
+},
+{
+"date_valeur": "11/06/2026",
+"echeance": "20/09/2027",
+"taux": 2.39
+},
+{
+"date_valeur": "11/06/2026",
+"echeance": "15/04/2030",
+"taux": 2.82
+},
+{
+"date_valeur": "11/06/2026",
+"echeance": "20/10/2031",
+"taux": 2.99
+},
+{
+"date_valeur": "11/06/2026",
+"echeance": "18/06/2035",
+"taux": 3.21
+},
+{
+"date_valeur": "11/06/2026",
+"echeance": "18/07/2039",
+"taux": 3.6
+},
+{
+"date_valeur": "11/06/2026",
+"echeance": "14/08/2045",
+"taux": 3.71
+},
+{
+"date_valeur": "11/06/2026",
+"echeance": "19/04/2055",
+"taux": 4.04
+}
+],
+"2026-06-12": [
+{
+"date_valeur": "12/06/2026",
+"echeance": "20/07/2026",
+"taux": 2.21
+},
+{
+"date_valeur": "12/06/2026",
+"echeance": "16/11/2026",
+"taux": 2.27
+},
+{
+"date_valeur": "12/06/2026",
+"echeance": "15/02/2027",
+"taux": 2.31
+},
+{
+"date_valeur": "12/06/2026",
+"echeance": "20/09/2027",
+"taux": 2.43
+},
+{
+"date_valeur": "12/06/2026",
+"echeance": "17/07/2028",
+"taux": 2.66
+},
+{
+"date_valeur": "12/06/2026",
+"echeance": "15/04/2030",
+"taux": 2.89
+},
+{
+"date_valeur": "12/06/2026",
+"echeance": "20/10/2031",
+"taux": 3.03
+},
+{
+"date_valeur": "12/06/2026",
+"echeance": "18/06/2035",
+"taux": 3.23
+},
+{
+"date_valeur": "12/06/2026",
+"echeance": "18/07/2039",
+"taux": 3.63
+},
+{
+"date_valeur": "12/06/2026",
+"echeance": "14/08/2045",
+"taux": 3.73
+},
+{
+"date_valeur": "12/06/2026",
+"echeance": "19/04/2055",
+"taux": 4.07
+}
+],
+"2026-06-15": [
+{
+"date_valeur": "15/06/2026",
+"echeance": "20/07/2026",
+"taux": 2.21
+},
+{
+"date_valeur": "15/06/2026",
+"echeance": "16/11/2026",
+"taux": 2.26
+},
+{
+"date_valeur": "15/06/2026",
+"echeance": "15/02/2027",
+"taux": 2.31
+},
+{
+"date_valeur": "15/06/2026",
+"echeance": "20/09/2027",
+"taux": 2.4
+},
+{
+"date_valeur": "15/06/2026",
+"echeance": "15/04/2030",
+"taux": 2.82
+},
+{
+"date_valeur": "15/06/2026",
+"echeance": "20/10/2031",
+"taux": 2.98
+},
+{
+"date_valeur": "15/06/2026",
+"echeance": "18/06/2035",
+"taux": 3.25
+},
+{
+"date_valeur": "15/06/2026",
+"echeance": "18/07/2039",
+"taux": 3.63
+},
+{
+"date_valeur": "15/06/2026",
+"echeance": "14/08/2045",
+"taux": 3.7
+},
+{
+"date_valeur": "15/06/2026",
+"echeance": "19/04/2055",
+"taux": 4.08
+}
+],
+"2026-06-16": [
+{
+"date_valeur": "16/06/2026",
+"echeance": "20/07/2026",
+"taux": 2.21
+},
+{
+"date_valeur": "16/06/2026",
+"echeance": "16/11/2026",
+"taux": 2.26
+},
+{
+"date_valeur": "16/06/2026",
+"echeance": "15/02/2027",
+"taux": 2.31
+},
+{
+"date_valeur": "16/06/2026",
+"echeance": "20/09/2027",
+"taux": 2.39
+},
+{
+"date_valeur": "16/06/2026",
+"echeance": "15/04/2030",
+"taux": 2.79
+},
+{
+"date_valeur": "16/06/2026",
+"echeance": "20/10/2031",
+"taux": 2.96
+},
+{
+"date_valeur": "16/06/2026",
+"echeance": "18/06/2035",
+"taux": 3.24
+},
+{
+"date_valeur": "16/06/2026",
+"echeance": "18/07/2039",
+"taux": 3.65
+},
+{
+"date_valeur": "16/06/2026",
+"echeance": "14/08/2045",
+"taux": 3.7
+},
+{
+"date_valeur": "16/06/2026",
+"echeance": "19/04/2055",
+"taux": 4.07
+}
+],
+"2026-06-17": null,
+"2026-06-18": [
+{
+"date_valeur": "18/06/2026",
+"echeance": "20/07/2026",
+"taux": 2.21
+},
+{
+"date_valeur": "18/06/2026",
+"echeance": "16/11/2026",
+"taux": 2.26
+},
+{
+"date_valeur": "18/06/2026",
+"echeance": "15/02/2027",
+"taux": 2.31
+},
+{
+"date_valeur": "22/06/2026",
+"echeance": "11/10/2027",
+"taux": 2.27
+},
+{
+"date_valeur": "22/06/2026",
+"echeance": "13/11/2028",
+"taux": 2.42
+},
+{
+"date_valeur": "18/06/2026",
+"echeance": "20/10/2031",
+"taux": 2.95
+},
+{
+"date_valeur": "18/06/2026",
+"echeance": "18/06/2035",
+"taux": 3.24
+},
+{
+"date_valeur": "18/06/2026",
+"echeance": "18/07/2039",
+"taux": 3.65
+},
+{
+"date_valeur": "18/06/2026",
+"echeance": "14/08/2045",
+"taux": 3.72
+},
+{
+"date_valeur": "18/06/2026",
+"echeance": "19/04/2055",
+"taux": 4.1
+}
+],
+"2026-06-19": [
+{
+"date_valeur": "19/06/2026",
+"echeance": "20/07/2026",
+"taux": 2.21
+},
+{
+"date_valeur": "19/06/2026",
+"echeance": "16/11/2026",
+"taux": 2.24
+},
+{
+"date_valeur": "19/06/2026",
+"echeance": "15/02/2027",
+"taux": 2.27
+},
+{
+"date_valeur": "19/06/2026",
+"echeance": "20/09/2027",
+"taux": 2.36
+},
+{
+"date_valeur": "19/06/2026",
+"echeance": "15/04/2030",
+"taux": 2.75
+},
+{
+"date_valeur": "19/06/2026",
+"echeance": "20/10/2031",
+"taux": 2.91
+},
+{
+"date_valeur": "19/06/2026",
+"echeance": "18/06/2035",
+"taux": 3.19
+},
+{
+"date_valeur": "19/06/2026",
+"echeance": "18/07/2039",
+"taux": 3.62
+},
+{
+"date_valeur": "19/06/2026",
+"echeance": "14/08/2045",
+"taux": 3.74
+},
+{
+"date_valeur": "19/06/2026",
+"echeance": "19/04/2055",
+"taux": 4.1
+}
+],
+"2026-06-22": [
+{
+"date_valeur": "22/06/2026",
+"echeance": "20/07/2026",
+"taux": 2.21
+},
+{
+"date_valeur": "22/06/2026",
+"echeance": "16/11/2026",
+"taux": 2.23
+},
+{
+"date_valeur": "22/06/2026",
+"echeance": "15/02/2027",
+"taux": 2.28
+},
+{
+"date_valeur": "22/06/2026",
+"echeance": "20/09/2027",
+"taux": 2.35
+},
+{
+"date_valeur": "22/06/2026",
+"echeance": "15/04/2030",
+"taux": 2.74
+},
+{
+"date_valeur": "22/06/2026",
+"echeance": "20/10/2031",
+"taux": 2.89
+},
+{
+"date_valeur": "22/06/2026",
+"echeance": "18/06/2035",
+"taux": 3.19
+},
+{
+"date_valeur": "22/06/2026",
+"echeance": "18/07/2039",
+"taux": 3.63
+},
+{
+"date_valeur": "22/06/2026",
+"echeance": "14/08/2045",
+"taux": 3.74
+},
+{
+"date_valeur": "22/06/2026",
+"echeance": "19/04/2055",
+"taux": 4.1
+}
+],
+"2026-06-23": [
+{
+"date_valeur": "23/06/2026",
+"echeance": "17/08/2026",
+"taux": 2.21
+},
+{
+"date_valeur": "23/06/2026",
+"echeance": "16/11/2026",
+"taux": 2.23
+},
+{
+"date_valeur": "23/06/2026",
+"echeance": "15/02/2027",
+"taux": 2.28
+},
+{
+"date_valeur": "23/06/2026",
+"echeance": "20/09/2027",
+"taux": 2.35
+},
+{
+"date_valeur": "23/06/2026",
+"echeance": "15/04/2030",
+"taux": 2.74
+},
+{
+"date_valeur": "23/06/2026",
+"echeance": "20/10/2031",
+"taux": 2.89
+},
+{
+"date_valeur": "23/06/2026",
+"echeance": "18/06/2035",
+"taux": 3.19
+},
+{
+"date_valeur": "23/06/2026",
+"echeance": "18/07/2039",
+"taux": 3.63
+},
+{
+"date_valeur": "23/06/2026",
+"echeance": "14/08/2045",
+"taux": 3.74
+},
+{
+"date_valeur": "23/06/2026",
+"echeance": "19/04/2055",
+"taux": 4.1
+}
+],
+"2026-06-24": [
+{
+"date_valeur": "24/06/2026",
+"echeance": "17/08/2026",
+"taux": 2.21
+},
+{
+"date_valeur": "24/06/2026",
+"echeance": "16/11/2026",
+"taux": 2.23
+},
+{
+"date_valeur": "24/06/2026",
+"echeance": "15/02/2027",
+"taux": 2.28
+},
+{
+"date_valeur": "24/06/2026",
+"echeance": "20/09/2027",
+"taux": 2.35
+},
+{
+"date_valeur": "24/06/2026",
+"echeance": "15/04/2030",
+"taux": 2.74
+},
+{
+"date_valeur": "24/06/2026",
+"echeance": "20/10/2031",
+"taux": 2.88
+},
+{
+"date_valeur": "24/06/2026",
+"echeance": "18/06/2035",
+"taux": 3.17
+},
+{
+"date_valeur": "24/06/2026",
+"echeance": "18/07/2039",
+"taux": 3.6
+},
+{
+"date_valeur": "24/06/2026",
+"echeance": "14/08/2045",
+"taux": 3.74
+},
+{
+"date_valeur": "24/06/2026",
+"echeance": "19/04/2055",
+"taux": 4.1
+}
+],
+"2026-06-25": [
+{
+"date_valeur": "25/06/2026",
+"echeance": "17/08/2026",
+"taux": 2.21
+},
+{
+"date_valeur": "25/06/2026",
+"echeance": "16/11/2026",
+"taux": 2.23
+},
+{
+"date_valeur": "25/06/2026",
+"echeance": "15/02/2027",
+"taux": 2.28
+},
+{
+"date_valeur": "29/06/2026",
+"echeance": "11/10/2027",
+"taux": 2.26
+},
+{
+"date_valeur": "29/06/2026",
+"echeance": "13/11/2028",
+"taux": 2.42
+},
+{
+"date_valeur": "25/06/2026",
+"echeance": "20/10/2031",
+"taux": 2.88
+},
+{
+"date_valeur": "25/06/2026",
+"echeance": "18/06/2035",
+"taux": 3.16
+},
+{
+"date_valeur": "25/06/2026",
+"echeance": "18/07/2039",
+"taux": 3.61
+},
+{
+"date_valeur": "25/06/2026",
+"echeance": "14/08/2045",
+"taux": 3.75
+},
+{
+"date_valeur": "25/06/2026",
+"echeance": "19/04/2055",
+"taux": 4.1
+}
+],
+"2026-06-26": [
+{
+"date_valeur": "26/06/2026",
+"echeance": "17/08/2026",
+"taux": 2.21
+},
+{
+"date_valeur": "26/06/2026",
+"echeance": "16/11/2026",
+"taux": 2.23
+},
+{
+"date_valeur": "26/06/2026",
+"echeance": "15/02/2027",
+"taux": 2.28
+},
+{
+"date_valeur": "26/06/2026",
+"echeance": "20/09/2027",
+"taux": 2.35
+},
+{
+"date_valeur": "26/06/2026",
+"echeance": "15/04/2030",
+"taux": 2.74
+},
+{
+"date_valeur": "26/06/2026",
+"echeance": "20/10/2031",
+"taux": 2.88
+},
+{
+"date_valeur": "26/06/2026",
+"echeance": "18/06/2035",
+"taux": 3.15
+},
+{
+"date_valeur": "26/06/2026",
+"echeance": "18/07/2039",
+"taux": 3.58
+},
+{
+"date_valeur": "26/06/2026",
+"echeance": "14/08/2045",
+"taux": 3.75
+},
+{
+"date_valeur": "26/06/2026",
+"echeance": "19/04/2055",
+"taux": 4.09
+}
+],
+"2026-06-29": [
+{
+"date_valeur": "29/06/2026",
+"echeance": "17/08/2026",
+"taux": 2.2
+},
+{
+"date_valeur": "29/06/2026",
+"echeance": "16/11/2026",
+"taux": 2.23
+},
+{
+"date_valeur": "29/06/2026",
+"echeance": "15/02/2027",
+"taux": 2.28
+},
+{
+"date_valeur": "29/06/2026",
+"echeance": "20/09/2027",
+"taux": 2.35
+},
+{
+"date_valeur": "29/06/2026",
+"echeance": "15/04/2030",
+"taux": 2.73
+},
+{
+"date_valeur": "29/06/2026",
+"echeance": "20/10/2031",
+"taux": 2.86
+},
+{
+"date_valeur": "29/06/2026",
+"echeance": "18/06/2035",
+"taux": 3.1
+},
+{
+"date_valeur": "29/06/2026",
+"echeance": "18/07/2039",
+"taux": 3.56
+},
+{
+"date_valeur": "29/06/2026",
+"echeance": "14/08/2045",
+"taux": 3.74
+},
+{
+"date_valeur": "29/06/2026",
+"echeance": "19/04/2055",
+"taux": 4.08
+}
+],
+"2026-06-30": [
+{
+"date_valeur": "30/06/2026",
+"echeance": "17/08/2026",
+"taux": 2.2
+},
+{
+"date_valeur": "30/06/2026",
+"echeance": "16/11/2026",
+"taux": 2.23
+},
+{
+"date_valeur": "30/06/2026",
+"echeance": "15/02/2027",
+"taux": 2.28
+},
+{
+"date_valeur": "30/06/2026",
+"echeance": "20/09/2027",
+"taux": 2.34
+},
+{
+"date_valeur": "30/06/2026",
+"echeance": "15/04/2030",
+"taux": 2.71
+},
+{
+"date_valeur": "30/06/2026",
+"echeance": "20/10/2031",
+"taux": 2.84
+},
+{
+"date_valeur": "30/06/2026",
+"echeance": "18/06/2035",
+"taux": 3.04
+},
+{
+"date_valeur": "30/06/2026",
+"echeance": "18/07/2039",
+"taux": 3.61
+},
+{
+"date_valeur": "30/06/2026",
+"echeance": "14/08/2045",
+"taux": 3.74
+},
+{
+"date_valeur": "30/06/2026",
+"echeance": "19/04/2055",
+"taux": 4.1
+}
+],
+"2026-07-01": [
+{
+"date_valeur": "01/07/2026",
+"echeance": "17/08/2026",
+"taux": 2.2
+},
+{
+"date_valeur": "01/07/2026",
+"echeance": "16/11/2026",
+"taux": 2.22
+},
+{
+"date_valeur": "06/07/2026",
+"echeance": "04/01/2027",
+"taux": 2.17
+},
+{
+"date_valeur": "01/07/2026",
+"echeance": "15/02/2027",
+"taux": 2.27
+},
+{
+"date_valeur": "01/07/2026",
+"echeance": "20/09/2027",
+"taux": 2.33
+},
+{
+"date_valeur": "01/07/2026",
+"echeance": "15/04/2030",
+"taux": 2.71
+},
+{
+"date_valeur": "01/07/2026",
+"echeance": "20/10/2031",
+"taux": 2.84
+},
+{
+"date_valeur": "01/07/2026",
+"echeance": "18/06/2035",
+"taux": 3.04
+},
+{
+"date_valeur": "01/07/2026",
+"echeance": "18/07/2039",
+"taux": 3.58
+},
+{
+"date_valeur": "01/07/2026",
+"echeance": "14/08/2045",
+"taux": 3.74
+},
+{
+"date_valeur": "01/07/2026",
+"echeance": "19/04/2055",
+"taux": 4.1
+}
+],
+"2026-07-02": [
+{
+"date_valeur": "02/07/2026",
+"echeance": "17/08/2026",
+"taux": 2.2
+},
+{
+"date_valeur": "02/07/2026",
+"echeance": "16/11/2026",
+"taux": 2.22
+},
+{
+"date_valeur": "02/07/2026",
+"echeance": "15/02/2027",
+"taux": 2.26
+},
+{
+"date_valeur": "02/07/2026",
+"echeance": "20/09/2027",
+"taux": 2.31
+},
+{
+"date_valeur": "02/07/2026",
+"echeance": "15/04/2030",
+"taux": 2.73
+},
+{
+"date_valeur": "02/07/2026",
+"echeance": "20/10/2031",
+"taux": 2.88
+},
+{
+"date_valeur": "02/07/2026",
+"echeance": "18/06/2035",
+"taux": 3.09
+},
+{
+"date_valeur": "02/07/2026",
+"echeance": "18/07/2039",
+"taux": 3.58
+},
+{
+"date_valeur": "02/07/2026",
+"echeance": "14/08/2045",
+"taux": 3.74
+},
+{
+"date_valeur": "02/07/2026",
+"echeance": "19/04/2055",
+"taux": 4.1
+}
+],
+"2026-07-03": [
+{
+"date_valeur": "03/07/2026",
+"echeance": "17/08/2026",
+"taux": 2.2
+},
+{
+"date_valeur": "03/07/2026",
+"echeance": "16/11/2026",
+"taux": 2.22
+},
+{
+"date_valeur": "03/07/2026",
+"echeance": "15/02/2027",
+"taux": 2.25
+},
+{
+"date_valeur": "03/07/2026",
+"echeance": "20/09/2027",
+"taux": 2.29
+},
+{
+"date_valeur": "03/07/2026",
+"echeance": "15/04/2030",
+"taux": 2.73
+},
+{
+"date_valeur": "03/07/2026",
+"echeance": "20/10/2031",
+"taux": 2.89
+},
+{
+"date_valeur": "03/07/2026",
+"echeance": "18/06/2035",
+"taux": 3.13
+},
+{
+"date_valeur": "03/07/2026",
+"echeance": "18/07/2039",
+"taux": 3.58
+},
+{
+"date_valeur": "03/07/2026",
+"echeance": "14/08/2045",
+"taux": 3.74
+},
+{
+"date_valeur": "03/07/2026",
+"echeance": "19/04/2055",
+"taux": 4.1
+}
+],
+"2026-07-06": [
+{
+"date_valeur": "06/07/2026",
+"echeance": "17/08/2026",
+"taux": 2.19
+},
+{
+"date_valeur": "06/07/2026",
+"echeance": "16/11/2026",
+"taux": 2.21
+},
+{
+"date_valeur": "06/07/2026",
+"echeance": "15/02/2027",
+"taux": 2.23
+},
+{
+"date_valeur": "06/07/2026",
+"echeance": "20/09/2027",
+"taux": 2.28
+},
+{
+"date_valeur": "06/07/2026",
+"echeance": "15/04/2030",
+"taux": 2.73
+},
+{
+"date_valeur": "06/07/2026",
+"echeance": "20/10/2031",
+"taux": 2.88
+},
+{
+"date_valeur": "06/07/2026",
+"echeance": "18/06/2035",
+"taux": 3.11
+},
+{
+"date_valeur": "06/07/2026",
+"echeance": "18/07/2039",
+"taux": 3.57
+},
+{
+"date_valeur": "06/07/2026",
+"echeance": "14/08/2045",
+"taux": 3.72
+},
+{
+"date_valeur": "06/07/2026",
+"echeance": "19/04/2055",
+"taux": 4.1
+}
+],
+"2026-07-07": [
+{
+"date_valeur": "07/07/2026",
+"echeance": "17/08/2026",
+"taux": 2.17
+},
+{
+"date_valeur": "07/07/2026",
+"echeance": "16/11/2026",
+"taux": 2.18
+},
+{
+"date_valeur": "07/07/2026",
+"echeance": "15/02/2027",
+"taux": 2.19
+},
+{
+"date_valeur": "07/07/2026",
+"echeance": "20/09/2027",
+"taux": 2.24
+},
+{
+"date_valeur": "07/07/2026",
+"echeance": "15/04/2030",
+"taux": 2.72
+},
+{
+"date_valeur": "07/07/2026",
+"echeance": "20/10/2031",
+"taux": 2.87
+},
+{
+"date_valeur": "07/07/2026",
+"echeance": "18/06/2035",
+"taux": 3.1
+},
+{
+"date_valeur": "07/07/2026",
+"echeance": "18/07/2039",
+"taux": 3.57
+},
+{
+"date_valeur": "07/07/2026",
+"echeance": "14/08/2045",
+"taux": 3.72
+},
+{
+"date_valeur": "07/07/2026",
+"echeance": "19/04/2055",
+"taux": 4.1
+}
+],
+"2026-07-08": [
+{
+"date_valeur": "08/07/2026",
+"echeance": "17/08/2026",
+"taux": 2.17
+},
+{
+"date_valeur": "08/07/2026",
+"echeance": "16/11/2026",
+"taux": 2.18
+},
+{
+"date_valeur": "08/07/2026",
+"echeance": "15/02/2027",
+"taux": 2.19
+},
+{
+"date_valeur": "13/07/2026",
+"echeance": "11/10/2027",
+"taux": 2.25
+},
+{
+"date_valeur": "08/07/2026",
+"echeance": "15/04/2030",
+"taux": 2.72
+},
+{
+"date_valeur": "08/07/2026",
+"echeance": "20/10/2031",
+"taux": 2.87
+},
+{
+"date_valeur": "08/07/2026",
+"echeance": "18/06/2035",
+"taux": 3.1
+},
+{
+"date_valeur": "08/07/2026",
+"echeance": "18/07/2039",
+"taux": 3.57
+},
+{
+"date_valeur": "08/07/2026",
+"echeance": "14/08/2045",
+"taux": 3.73
+},
+{
+"date_valeur": "08/07/2026",
+"echeance": "19/04/2055",
+"taux": 4.1
+}
+],
+"2026-07-09": [
+{
+"date_valeur": "09/07/2026",
+"echeance": "17/08/2026",
+"taux": 2.16
+},
+{
+"date_valeur": "09/07/2026",
+"echeance": "16/11/2026",
+"taux": 2.17
+},
+{
+"date_valeur": "09/07/2026",
+"echeance": "15/02/2027",
+"taux": 2.19
+},
+{
+"date_valeur": "09/07/2026",
+"echeance": "20/09/2027",
+"taux": 2.22
+},
+{
+"date_valeur": "09/07/2026",
+"echeance": "15/04/2030",
+"taux": 2.72
+},
+{
+"date_valeur": "09/07/2026",
+"echeance": "20/10/2031",
+"taux": 2.87
+},
+{
+"date_valeur": "09/07/2026",
+"echeance": "18/06/2035",
+"taux": 3.11
+},
+{
+"date_valeur": "09/07/2026",
+"echeance": "18/07/2039",
+"taux": 3.62
+},
+{
+"date_valeur": "09/07/2026",
+"echeance": "14/08/2045",
+"taux": 3.72
+},
+{
+"date_valeur": "09/07/2026",
+"echeance": "19/04/2055",
+"taux": 4.1
+}
+],
+"2026-07-10": [
+{
+"date_valeur": "10/07/2026",
+"echeance": "17/08/2026",
+"taux": 2.16
+},
+{
+"date_valeur": "10/07/2026",
+"echeance": "16/11/2026",
+"taux": 2.17
+},
+{
+"date_valeur": "10/07/2026",
+"echeance": "15/02/2027",
+"taux": 2.19
+},
+{
+"date_valeur": "10/07/2026",
+"echeance": "20/09/2027",
+"taux": 2.22
+},
+{
+"date_valeur": "10/07/2026",
+"echeance": "15/04/2030",
+"taux": 2.72
+},
+{
+"date_valeur": "10/07/2026",
+"echeance": "20/10/2031",
+"taux": 2.87
+},
+{
+"date_valeur": "10/07/2026",
+"echeance": "18/06/2035",
+"taux": 3.11
+},
+{
+"date_valeur": "10/07/2026",
+"echeance": "18/07/2039",
+"taux": 3.63
+},
+{
+"date_valeur": "10/07/2026",
+"echeance": "14/08/2045",
+"taux": 3.72
+},
+{
+"date_valeur": "10/07/2026",
+"echeance": "19/04/2055",
+"taux": 4.1
+}
+],
+"2026-07-13": [
+{
+"date_valeur": "13/07/2026",
+"echeance": "17/08/2026",
+"taux": 2.16
+},
+{
+"date_valeur": "13/07/2026",
+"echeance": "16/11/2026",
+"taux": 2.17
+},
+{
+"date_valeur": "13/07/2026",
+"echeance": "15/02/2027",
+"taux": 2.2
+},
+{
+"date_valeur": "13/07/2026",
+"echeance": "20/09/2027",
+"taux": 2.22
+},
+{
+"date_valeur": "13/07/2026",
+"echeance": "15/04/2030",
+"taux": 2.72
+},
+{
+"date_valeur": "13/07/2026",
+"echeance": "20/10/2031",
+"taux": 2.87
+},
+{
+"date_valeur": "13/07/2026",
+"echeance": "18/06/2035",
+"taux": 3.11
+},
+{
+"date_valeur": "13/07/2026",
+"echeance": "18/07/2039",
+"taux": 3.64
+},
+{
+"date_valeur": "13/07/2026",
+"echeance": "14/08/2045",
+"taux": 3.73
+},
+{
+"date_valeur": "13/07/2026",
+"echeance": "19/04/2055",
+"taux": 4.1
+}
+],
+"2026-07-14": [
+{
+"date_valeur": "14/07/2026",
+"echeance": "17/08/2026",
+"taux": 2.16
+},
+{
+"date_valeur": "14/07/2026",
+"echeance": "16/11/2026",
+"taux": 2.17
+},
+{
+"date_valeur": "14/07/2026",
+"echeance": "15/02/2027",
+"taux": 2.21
+},
+{
+"date_valeur": "14/07/2026",
+"echeance": "20/09/2027",
+"taux": 2.22
+},
+{
+"date_valeur": "14/07/2026",
+"echeance": "15/04/2030",
+"taux": 2.72
+},
+{
+"date_valeur": "14/07/2026",
+"echeance": "20/10/2031",
+"taux": 2.87
+},
+{
+"date_valeur": "14/07/2026",
+"echeance": "18/06/2035",
+"taux": 3.11
+},
+{
+"date_valeur": "14/07/2026",
+"echeance": "18/07/2039",
+"taux": 3.64
+},
+{
+"date_valeur": "14/07/2026",
+"echeance": "14/08/2045",
+"taux": 3.72
+},
+{
+"date_valeur": "14/07/2026",
+"echeance": "19/04/2055",
+"taux": 4.1
+}
+],
+"2026-07-15": [
+{
+"date_valeur": "15/07/2026",
+"echeance": "17/08/2026",
+"taux": 2.16
+},
+{
+"date_valeur": "15/07/2026",
+"echeance": "16/11/2026",
+"taux": 2.17
+},
+{
+"date_valeur": "20/07/2026",
+"echeance": "18/01/2027",
+"taux": 2.16
+},
+{
+"date_valeur": "20/07/2026",
+"echeance": "11/10/2027",
+"taux": 2.25
+},
+{
+"date_valeur": "15/07/2026",
+"echeance": "15/04/2030",
+"taux": 2.72
+},
+{
+"date_valeur": "20/07/2026",
+"echeance": "19/04/2032",
+"taux": 2.96
+},
+{
+"date_valeur": "15/07/2026",
+"echeance": "18/06/2035",
+"taux": 3.11
+},
+{
+"date_valeur": "15/07/2026",
+"echeance": "18/07/2039",
+"taux": 3.64
+},
+{
+"date_valeur": "15/07/2026",
+"echeance": "14/08/2045",
+"taux": 3.72
+},
+{
+"date_valeur": "15/07/2026",
+"echeance": "19/04/2055",
+"taux": 4.1
+}
+],
+"2026-07-16": [
+{
+"date_valeur": "16/07/2026",
+"echeance": "17/08/2026",
+"taux": 2.16
+},
+{
+"date_valeur": "16/07/2026",
+"echeance": "16/11/2026",
+"taux": 2.17
+},
+{
+"date_valeur": "16/07/2026",
+"echeance": "15/02/2027",
+"taux": 2.21
+},
+{
+"date_valeur": "16/07/2026",
+"echeance": "20/09/2027",
+"taux": 2.22
+},
+{
+"date_valeur": "16/07/2026",
+"echeance": "15/04/2030",
+"taux": 2.72
+},
+{
+"date_valeur": "16/07/2026",
+"echeance": "20/10/2031",
+"taux": 2.87
+},
+{
+"date_valeur": "16/07/2026",
+"echeance": "18/06/2035",
+"taux": 3.11
+},
+{
+"date_valeur": "16/07/2026",
+"echeance": "18/07/2039",
+"taux": 3.64
+},
+{
+"date_valeur": "16/07/2026",
+"echeance": "14/08/2045",
+"taux": 3.72
+},
+{
+"date_valeur": "16/07/2026",
+"echeance": "19/04/2055",
+"taux": 4.1
+}
+],
+"2026-07-17": [
+{
+"date_valeur": "17/07/2026",
+"echeance": "17/08/2026",
+"taux": 2.16
+},
+{
+"date_valeur": "17/07/2026",
+"echeance": "16/11/2026",
+"taux": 2.17
+},
+{
+"date_valeur": "17/07/2026",
+"echeance": "15/02/2027",
+"taux": 2.21
+},
+{
+"date_valeur": "17/07/2026",
+"echeance": "20/09/2027",
+"taux": 2.22
+},
+{
+"date_valeur": "17/07/2026",
+"echeance": "15/04/2030",
+"taux": 2.72
+},
+{
+"date_valeur": "17/07/2026",
+"echeance": "20/10/2031",
+"taux": 2.88
+},
+{
+"date_valeur": "17/07/2026",
+"echeance": "18/06/2035",
+"taux": 3.17
+},
+{
+"date_valeur": "17/07/2026",
+"echeance": "18/07/2039",
+"taux": 3.64
+},
+{
+"date_valeur": "17/07/2026",
+"echeance": "14/08/2045",
+"taux": 3.72
+},
+{
+"date_valeur": "17/07/2026",
+"echeance": "19/04/2055",
+"taux": 4.1
+}
+],
+"2026-07-20": [
+{
+"date_valeur": "20/07/2026",
+"echeance": "17/08/2026",
+"taux": 2.16
+},
+{
+"date_valeur": "20/07/2026",
+"echeance": "16/11/2026",
+"taux": 2.17
+},
+{
+"date_valeur": "20/07/2026",
+"echeance": "15/02/2027",
+"taux": 2.21
+},
+{
+"date_valeur": "20/07/2026",
+"echeance": "20/09/2027",
+"taux": 2.22
+},
+{
+"date_valeur": "20/07/2026",
+"echeance": "15/04/2030",
+"taux": 2.74
+},
+{
+"date_valeur": "20/07/2026",
+"echeance": "20/10/2031",
+"taux": 2.88
+},
+{
+"date_valeur": "20/07/2026",
+"echeance": "18/06/2035",
+"taux": 3.17
+},
+{
+"date_valeur": "20/07/2026",
+"echeance": "18/07/2039",
+"taux": 3.64
+},
+{
+"date_valeur": "20/07/2026",
+"echeance": "14/08/2045",
+"taux": 3.72
+},
+{
+"date_valeur": "20/07/2026",
+"echeance": "19/04/2055",
+"taux": 4.1
+}
+],
+"2026-07-21": [
+{
+"date_valeur": "21/07/2026",
+"echeance": "14/09/2026",
+"taux": 2.13
+},
+{
+"date_valeur": "21/07/2026",
+"echeance": "16/11/2026",
+"taux": 2.15
+},
+{
+"date_valeur": "21/07/2026",
+"echeance": "15/02/2027",
+"taux": 2.19
+},
+{
+"date_valeur": "21/07/2026",
+"echeance": "20/09/2027",
+"taux": 2.21
+},
+{
+"date_valeur": "21/07/2026",
+"echeance": "15/04/2030",
+"taux": 2.74
+},
+{
+"date_valeur": "21/07/2026",
+"echeance": "20/10/2031",
+"taux": 2.88
+},
+{
+"date_valeur": "21/07/2026",
+"echeance": "18/06/2035",
+"taux": 3.17
+},
+{
+"date_valeur": "21/07/2026",
+"echeance": "18/07/2039",
+"taux": 3.64
+},
+{
+"date_valeur": "21/07/2026",
+"echeance": "14/08/2045",
+"taux": 3.72
+},
+{
+"date_valeur": "21/07/2026",
+"echeance": "19/04/2055",
+"taux": 4.1
+}
+],
+"2026-07-22": [
+{
+"date_valeur": "22/07/2026",
+"echeance": "14/09/2026",
+"taux": 2.12
+},
+{
+"date_valeur": "22/07/2026",
+"echeance": "16/11/2026",
+"taux": 2.14
+},
+{
+"date_valeur": "22/07/2026",
+"echeance": "15/02/2027",
+"taux": 2.18
+},
+{
+"date_valeur": "22/07/2026",
+"echeance": "20/09/2027",
+"taux": 2.21
+},
+{
+"date_valeur": "22/07/2026",
+"echeance": "15/04/2030",
+"taux": 2.74
+},
+{
+"date_valeur": "22/07/2026",
+"echeance": "20/10/2031",
+"taux": 2.88
+},
+{
+"date_valeur": "22/07/2026",
+"echeance": "18/06/2035",
+"taux": 3.17
+},
+{
+"date_valeur": "22/07/2026",
+"echeance": "18/07/2039",
+"taux": 3.64
+},
+{
+"date_valeur": "22/07/2026",
+"echeance": "14/08/2045",
+"taux": 3.72
+},
+{
+"date_valeur": "22/07/2026",
+"echeance": "19/04/2055",
+"taux": 4.1
+}
+],
+"2026-07-23": [
+{
+"date_valeur": "23/07/2026",
+"echeance": "14/09/2026",
+"taux": 2.12
+},
+{
+"date_valeur": "23/07/2026",
+"echeance": "16/11/2026",
+"taux": 2.14
+},
+{
+"date_valeur": "23/07/2026",
+"echeance": "15/02/2027",
+"taux": 2.18
+},
+{
+"date_valeur": "23/07/2026",
+"echeance": "20/09/2027",
+"taux": 2.21
+},
+{
+"date_valeur": "23/07/2026",
+"echeance": "15/04/2030",
+"taux": 2.74
+},
+{
+"date_valeur": "23/07/2026",
+"echeance": "20/10/2031",
+"taux": 2.88
+},
+{
+"date_valeur": "23/07/2026",
+"echeance": "18/06/2035",
+"taux": 3.17
+},
+{
+"date_valeur": "23/07/2026",
+"echeance": "18/07/2039",
+"taux": 3.64
+},
+{
+"date_valeur": "23/07/2026",
+"echeance": "14/08/2045",
+"taux": 3.72
+},
+{
+"date_valeur": "23/07/2026",
+"echeance": "19/04/2055",
+"taux": 4.1
+}
+],
+"2026-07-24": [
+{
+"date_valeur": "24/07/2026",
+"echeance": "14/09/2026",
+"taux": 2.12
+},
+{
+"date_valeur": "24/07/2026",
+"echeance": "16/11/2026",
+"taux": 2.14
+},
+{
+"date_valeur": "24/07/2026",
+"echeance": "15/02/2027",
+"taux": 2.18
+},
+{
+"date_valeur": "24/07/2026",
+"echeance": "20/09/2027",
+"taux": 2.21
+},
+{
+"date_valeur": "24/07/2026",
+"echeance": "15/04/2030",
+"taux": 2.74
+},
+{
+"date_valeur": "24/07/2026",
+"echeance": "20/10/2031",
+"taux": 2.89
+},
+{
+"date_valeur": "24/07/2026",
+"echeance": "18/06/2035",
+"taux": 3.17
+},
+{
+"date_valeur": "24/07/2026",
+"echeance": "18/07/2039",
+"taux": 3.64
+},
+{
+"date_valeur": "24/07/2026",
+"echeance": "14/08/2045",
+"taux": 3.72
+},
+{
+"date_valeur": "24/07/2026",
+"echeance": "19/04/2055",
+"taux": 4.1
+}
+],
+"2026-07-27": [
+{
+"date_valeur": "27/07/2026",
+"echeance": "14/09/2026",
+"taux": 2.11
+},
+{
+"date_valeur": "27/07/2026",
+"echeance": "16/11/2026",
+"taux": 2.14
+},
+{
+"date_valeur": "27/07/2026",
+"echeance": "15/02/2027",
+"taux": 2.17
+},
+{
+"date_valeur": "27/07/2026",
+"echeance": "20/09/2027",
+"taux": 2.21
+},
+{
+"date_valeur": "27/07/2026",
+"echeance": "15/04/2030",
+"taux": 2.74
+},
+{
+"date_valeur": "27/07/2026",
+"echeance": "20/10/2031",
+"taux": 2.88
+},
+{
+"date_valeur": "27/07/2026",
+"echeance": "18/06/2035",
+"taux": 3.17
+},
+{
+"date_valeur": "27/07/2026",
+"echeance": "18/07/2039",
+"taux": 3.64
+},
+{
+"date_valeur": "27/07/2026",
+"echeance": "14/08/2045",
+"taux": 3.72
+},
+{
+"date_valeur": "27/07/2026",
+"echeance": "19/04/2055",
+"taux": 4.1
+}
+],
+"2026-07-28": [
+{
+"date_valeur": "28/07/2026",
+"echeance": "14/09/2026",
+"taux": 2.11
+},
+{
+"date_valeur": "28/07/2026",
+"echeance": "16/11/2026",
+"taux": 2.17
+},
+{
+"date_valeur": "28/07/2026",
+"echeance": "15/02/2027",
+"taux": 2.2
+},
+{
+"date_valeur": "28/07/2026",
+"echeance": "20/09/2027",
+"taux": 2.24
+},
+{
+"date_valeur": "28/07/2026",
+"echeance": "15/04/2030",
+"taux": 2.75
+},
+{
+"date_valeur": "28/07/2026",
+"echeance": "20/10/2031",
+"taux": 2.89
+},
+{
+"date_valeur": "28/07/2026",
+"echeance": "18/06/2035",
+"taux": 3.17
+},
+{
+"date_valeur": "28/07/2026",
+"echeance": "18/07/2039",
+"taux": 3.64
+},
+{
+"date_valeur": "28/07/2026",
+"echeance": "14/08/2045",
+"taux": 3.72
+},
+{
+"date_valeur": "28/07/2026",
+"echeance": "19/04/2055",
+"taux": 4.1
+}
+],
+"2026-07-29": [
+{
+"date_valeur": "29/07/2026",
+"echeance": "14/09/2026",
+"taux": 2.11
+},
+{
+"date_valeur": "29/07/2026",
+"echeance": "16/11/2026",
+"taux": 2.17
+},
+{
+"date_valeur": "03/08/2026",
+"echeance": "01/02/2027",
+"taux": 2.16
+},
+{
+"date_valeur": "29/07/2026",
+"echeance": "20/09/2027",
+"taux": 2.24
+},
+{
+"date_valeur": "29/07/2026",
+"echeance": "15/04/2030",
+"taux": 2.75
+},
+{
+"date_valeur": "29/07/2026",
+"echeance": "20/10/2031",
+"taux": 2.89
+},
+{
+"date_valeur": "29/07/2026",
+"echeance": "18/06/2035",
+"taux": 3.18
+},
+{
+"date_valeur": "29/07/2026",
+"echeance": "18/07/2039",
+"taux": 3.64
+},
+{
+"date_valeur": "29/07/2026",
+"echeance": "14/08/2045",
+"taux": 3.72
+},
+{
+"date_valeur": "29/07/2026",
+"echeance": "19/04/2055",
+"taux": 4.1
+}
+],
+"2026-07-30": null,
+"2026-07-31": [
+{
+"date_valeur": "31/07/2026",
+"echeance": "14/09/2026",
+"taux": 2.11
+},
+{
+"date_valeur": "31/07/2026",
+"echeance": "16/11/2026",
+"taux": 2.18
+},
+{
+"date_valeur": "31/07/2026",
+"echeance": "15/02/2027",
+"taux": 2.21
+},
+{
+"date_valeur": "31/07/2026",
+"echeance": "20/09/2027",
+"taux": 2.24
+},
+{
+"date_valeur": "31/07/2026",
+"echeance": "15/04/2030",
+"taux": 2.75
+},
+{
+"date_valeur": "31/07/2026",
+"echeance": "20/10/2031",
+"taux": 2.89
+},
+{
+"date_valeur": "31/07/2026",
+"echeance": "18/06/2035",
+"taux": 3.18
+},
+{
+"date_valeur": "31/07/2026",
+"echeance": "18/07/2039",
+"taux": 3.64
+},
+{
+"date_valeur": "31/07/2026",
+"echeance": "14/08/2045",
+"taux": 3.72
+},
+{
+"date_valeur": "31/07/2026",
+"echeance": "19/04/2055",
+"taux": 4.1
+}
+],
+"2026-08-03": [
+{
+"date_valeur": "03/08/2026",
+"echeance": "14/09/2026",
+"taux": 2.12
+},
+{
+"date_valeur": "03/08/2026",
+"echeance": "16/11/2026",
+"taux": 2.18
+},
+{
+"date_valeur": "03/08/2026",
+"echeance": "15/02/2027",
+"taux": 2.21
+},
+{
+"date_valeur": "03/08/2026",
+"echeance": "20/09/2027",
+"taux": 2.24
+},
+{
+"date_valeur": "03/08/2026",
+"echeance": "15/04/2030",
+"taux": 2.75
+},
+{
+"date_valeur": "03/08/2026",
+"echeance": "20/10/2031",
+"taux": 2.89
+},
+{
+"date_valeur": "03/08/2026",
+"echeance": "18/06/2035",
+"taux": 3.18
+},
+{
+"date_valeur": "03/08/2026",
+"echeance": "18/07/2039",
+"taux": 3.64
+},
+{
+"date_valeur": "03/08/2026",
+"echeance": "14/08/2045",
+"taux": 3.72
+},
+{
+"date_valeur": "03/08/2026",
+"echeance": "19/04/2055",
+"taux": 4.1
+}
+],
+"2026-08-04": [
+{
+"date_valeur": "04/08/2026",
+"echeance": "14/09/2026",
+"taux": 2.12
+},
+{
+"date_valeur": "04/08/2026",
+"echeance": "16/11/2026",
+"taux": 2.18
+},
+{
+"date_valeur": "04/08/2026",
+"echeance": "15/02/2027",
+"taux": 2.21
+},
+{
+"date_valeur": "04/08/2026",
+"echeance": "20/09/2027",
+"taux": 2.24
+},
+{
+"date_valeur": "04/08/2026",
+"echeance": "15/04/2030",
+"taux": 2.75
+},
+{
+"date_valeur": "04/08/2026",
+"echeance": "20/10/2031",
+"taux": 2.89
+},
+{
+"date_valeur": "04/08/2026",
+"echeance": "18/06/2035",
+"taux": 3.18
+},
+{
+"date_valeur": "04/08/2026",
+"echeance": "18/07/2039",
+"taux": 3.64
+},
+{
+"date_valeur": "04/08/2026",
+"echeance": "14/08/2045",
+"taux": 3.72
+},
+{
+"date_valeur": "04/08/2026",
+"echeance": "19/04/2055",
+"taux": 4.1
+}
+],
+"2026-08-05": [
+{
+"date_valeur": "05/08/2026",
+"echeance": "14/09/2026",
+"taux": 2.12
+},
+{
+"date_valeur": "05/08/2026",
+"echeance": "16/11/2026",
+"taux": 2.18
+},
+{
+"date_valeur": "05/08/2026",
+"echeance": "15/02/2027",
+"taux": 2.21
+},
+{
+"date_valeur": "10/08/2026",
+"echeance": "14/02/2028",
+"taux": 2.3
+},
+{
+"date_valeur": "05/08/2026",
+"echeance": "15/04/2030",
+"taux": 2.75
+},
+{
+"date_valeur": "05/08/2026",
+"echeance": "20/10/2031",
+"taux": 2.89
+},
+{
+"date_valeur": "05/08/2026",
+"echeance": "18/06/2035",
+"taux": 3.18
+},
+{
+"date_valeur": "05/08/2026",
+"echeance": "18/07/2039",
+"taux": 3.64
+},
+{
+"date_valeur": "05/08/2026",
+"echeance": "14/08/2045",
+"taux": 3.72
+},
+{
+"date_valeur": "05/08/2026",
+"echeance": "19/04/2055",
+"taux": 4.1
+}
+],
+"2026-08-06": [
+{
+"date_valeur": "06/08/2026",
+"echeance": "14/09/2026",
+"taux": 2.12
+},
+{
+"date_valeur": "06/08/2026",
+"echeance": "16/11/2026",
+"taux": 2.18
+},
+{
+"date_valeur": "06/08/2026",
+"echeance": "15/02/2027",
+"taux": 2.21
+},
+{
+"date_valeur": "06/08/2026",
+"echeance": "20/09/2027",
+"taux": 2.24
+},
+{
+"date_valeur": "06/08/2026",
+"echeance": "15/04/2030",
+"taux": 2.75
+},
+{
+"date_valeur": "06/08/2026",
+"echeance": "20/10/2031",
+"taux": 2.89
+},
+{
+"date_valeur": "06/08/2026",
+"echeance": "18/06/2035",
+"taux": 3.19
+},
+{
+"date_valeur": "06/08/2026",
+"echeance": "18/07/2039",
+"taux": 3.65
+},
+{
+"date_valeur": "06/08/2026",
+"echeance": "14/08/2045",
+"taux": 3.72
+},
+{
+"date_valeur": "06/08/2026",
+"echeance": "19/04/2055",
+"taux": 4.1
+}
+],
+"2026-08-07": [
+{
+"date_valeur": "07/08/2026",
+"echeance": "14/09/2026",
+"taux": 2.12
+},
+{
+"date_valeur": "07/08/2026",
+"echeance": "16/11/2026",
+"taux": 2.18
+},
+{
+"date_valeur": "07/08/2026",
+"echeance": "15/02/2027",
+"taux": 2.21
+},
+{
+"date_valeur": "07/08/2026",
+"echeance": "20/09/2027",
+"taux": 2.24
+},
+{
+"date_valeur": "07/08/2026",
+"echeance": "15/04/2030",
+"taux": 2.75
+},
+{
+"date_valeur": "07/08/2026",
+"echeance": "20/10/2031",
+"taux": 2.89
+},
+{
+"date_valeur": "07/08/2026",
+"echeance": "18/06/2035",
+"taux": 3.19
+},
+{
+"date_valeur": "07/08/2026",
+"echeance": "18/07/2039",
+"taux": 3.65
+},
+{
+"date_valeur": "07/08/2026",
+"echeance": "14/08/2045",
+"taux": 3.72
+},
+{
+"date_valeur": "07/08/2026",
+"echeance": "19/04/2055",
+"taux": 4.1
+}
+],
+"2026-08-10": [
+{
+"date_valeur": "10/08/2026",
+"echeance": "14/09/2026",
+"taux": 2.12
+},
+{
+"date_valeur": "10/08/2026",
+"echeance": "16/11/2026",
+"taux": 2.18
+},
+{
+"date_valeur": "10/08/2026",
+"echeance": "15/02/2027",
+"taux": 2.21
+},
+{
+"date_valeur": "10/08/2026",
+"echeance": "20/09/2027",
+"taux": 2.24
+},
+{
+"date_valeur": "10/08/2026",
+"echeance": "15/04/2030",
+"taux": 2.75
+},
+{
+"date_valeur": "10/08/2026",
+"echeance": "20/10/2031",
+"taux": 2.89
+},
+{
+"date_valeur": "10/08/2026",
+"echeance": "18/06/2035",
+"taux": 3.19
+},
+{
+"date_valeur": "10/08/2026",
+"echeance": "18/07/2039",
+"taux": 3.65
+},
+{
+"date_valeur": "10/08/2026",
+"echeance": "14/08/2045",
+"taux": 3.72
+},
+{
+"date_valeur": "10/08/2026",
+"echeance": "19/04/2055",
+"taux": 4.1
+}
+],
+"2026-08-11": [
+{
+"date_valeur": "11/08/2026",
+"echeance": "14/09/2026",
+"taux": 2.12
+},
+{
+"date_valeur": "11/08/2026",
+"echeance": "16/11/2026",
+"taux": 2.18
+},
+{
+"date_valeur": "11/08/2026",
+"echeance": "15/02/2027",
+"taux": 2.21
+},
+{
+"date_valeur": "11/08/2026",
+"echeance": "20/09/2027",
+"taux": 2.24
+},
+{
+"date_valeur": "11/08/2026",
+"echeance": "15/04/2030",
+"taux": 2.75
+},
+{
+"date_valeur": "11/08/2026",
+"echeance": "20/10/2031",
+"taux": 2.89
+},
+{
+"date_valeur": "11/08/2026",
+"echeance": "18/06/2035",
+"taux": 3.19
+},
+{
+"date_valeur": "11/08/2026",
+"echeance": "18/07/2039",
+"taux": 3.65
+},
+{
+"date_valeur": "11/08/2026",
+"echeance": "14/08/2045",
+"taux": 3.72
+},
+{
+"date_valeur": "11/08/2026",
+"echeance": "19/04/2055",
+"taux": 4.1
+}
+],
+"2026-08-12": [
+{
+"date_valeur": "12/08/2026",
+"echeance": "14/09/2026",
+"taux": 2.12
+},
+{
+"date_valeur": "12/08/2026",
+"echeance": "16/11/2026",
+"taux": 2.18
+},
+{
+"date_valeur": "17/08/2026",
+"echeance": "15/02/2027",
+"taux": 2.15
+},
+{
+"date_valeur": "12/08/2026",
+"echeance": "20/09/2027",
+"taux": 2.24
+},
+{
+"date_valeur": "12/08/2026",
+"echeance": "15/04/2030",
+"taux": 2.74
+},
+{
+"date_valeur": "17/08/2026",
+"echeance": "19/04/2032",
+"taux": 2.96
+},
+{
+"date_valeur": "12/08/2026",
+"echeance": "18/06/2035",
+"taux": 3.19
+},
+{
+"date_valeur": "12/08/2026",
+"echeance": "18/07/2039",
+"taux": 3.65
+},
+{
+"date_valeur": "12/08/2026",
+"echeance": "14/08/2045",
+"taux": 3.72
+},
+{
+"date_valeur": "12/08/2026",
+"echeance": "19/04/2055",
+"taux": 4.1
+}
+],
+"2026-08-13": [
+{
+"date_valeur": "13/08/2026",
+"echeance": "14/09/2026",
+"taux": 2.13
+},
+{
+"date_valeur": "13/08/2026",
+"echeance": "16/11/2026",
+"taux": 2.18
+},
+{
+"date_valeur": "13/08/2026",
+"echeance": "15/02/2027",
+"taux": 2.21
+},
+{
+"date_valeur": "13/08/2026",
+"echeance": "20/09/2027",
+"taux": 2.24
+},
+{
+"date_valeur": "13/08/2026",
+"echeance": "15/04/2030",
+"taux": 2.73
+},
+{
+"date_valeur": "13/08/2026",
+"echeance": "20/10/2031",
+"taux": 2.88
+},
+{
+"date_valeur": "13/08/2026",
+"echeance": "18/06/2035",
+"taux": 3.18
+},
+{
+"date_valeur": "13/08/2026",
+"echeance": "18/07/2039",
+"taux": 3.64
+},
+{
+"date_valeur": "13/08/2026",
+"echeance": "14/08/2045",
+"taux": 3.72
+},
+{
+"date_valeur": "13/08/2026",
+"echeance": "19/04/2055",
+"taux": 4.1
+}
+],
+"2026-08-14": null,
+"2026-08-17": [
+{
+"date_valeur": "17/08/2026",
+"echeance": "14/09/2026",
+"taux": 2.1
+},
+{
+"date_valeur": "17/08/2026",
+"echeance": "16/11/2026",
+"taux": 2.13
+},
+{
+"date_valeur": "17/08/2026",
+"echeance": "15/02/2027",
+"taux": 2.19
+},
+{
+"date_valeur": "17/08/2026",
+"echeance": "20/09/2027",
+"taux": 2.23
+},
+{
+"date_valeur": "17/08/2026",
+"echeance": "15/04/2030",
+"taux": 2.73
+},
+{
+"date_valeur": "17/08/2026",
+"echeance": "20/10/2031",
+"taux": 2.88
+},
+{
+"date_valeur": "17/08/2026",
+"echeance": "18/06/2035",
+"taux": 3.17
+},
+{
+"date_valeur": "17/08/2026",
+"echeance": "18/07/2039",
+"taux": 3.64
+},
+{
+"date_valeur": "17/08/2026",
+"echeance": "14/08/2045",
+"taux": 3.72
+},
+{
+"date_valeur": "17/08/2026",
+"echeance": "19/04/2055",
+"taux": 4.1
+}
+],
+"2026-08-18": [
+{
+"date_valeur": "18/08/2026",
+"echeance": "16/11/2026",
+"taux": 2.07
+},
+{
+"date_valeur": "18/08/2026",
+"echeance": "15/02/2027",
+"taux": 2.18
+},
+{
+"date_valeur": "18/08/2026",
+"echeance": "16/08/2027",
+"taux": 2.2
+},
+{
+"date_valeur": "18/08/2026",
+"echeance": "20/09/2027",
+"taux": 2.22
+},
+{
+"date_valeur": "18/08/2026",
+"echeance": "15/04/2030",
+"taux": 2.72
+},
+{
+"date_valeur": "18/08/2026",
+"echeance": "20/10/2031",
+"taux": 2.87
+},
+{
+"date_valeur": "18/08/2026",
+"echeance": "18/06/2035",
+"taux": 3.17
+},
+{
+"date_valeur": "18/08/2026",
+"echeance": "18/07/2039",
+"taux": 3.64
+},
+{
+"date_valeur": "18/08/2026",
+"echeance": "14/08/2045",
+"taux": 3.72
+},
+{
+"date_valeur": "18/08/2026",
+"echeance": "19/04/2055",
+"taux": 4.1
+}
+],
+"2026-08-19": [
+{
+"date_valeur": "19/08/2026",
+"echeance": "16/11/2026",
+"taux": 2.07
+},
+{
+"date_valeur": "19/08/2026",
+"echeance": "15/02/2027",
+"taux": 2.18
+},
+{
+"date_valeur": "19/08/2026",
+"echeance": "16/08/2027",
+"taux": 2.2
+},
+{
+"date_valeur": "24/08/2026",
+"echeance": "14/02/2028",
+"taux": 2.28
+},
+{
+"date_valeur": "19/08/2026",
+"echeance": "15/04/2030",
+"taux": 2.72
+},
+{
+"date_valeur": "19/08/2026",
+"echeance": "20/10/2031",
+"taux": 2.88
+},
+{
+"date_valeur": "19/08/2026",
+"echeance": "18/06/2035",
+"taux": 3.17
+},
+{
+"date_valeur": "19/08/2026",
+"echeance": "18/07/2039",
+"taux": 3.64
+},
+{
+"date_valeur": "19/08/2026",
+"echeance": "14/08/2045",
+"taux": 3.72
+},
+{
+"date_valeur": "19/08/2026",
+"echeance": "19/04/2055",
+"taux": 4.1
+}
+],
+"2026-08-20": null,
+"2026-08-21": null,
+"2026-08-24": [
+{
+"date_valeur": "24/08/2026",
+"echeance": "16/11/2026",
+"taux": 2.07
+},
+{
+"date_valeur": "24/08/2026",
+"echeance": "15/02/2027",
+"taux": 2.16
+},
+{
+"date_valeur": "24/08/2026",
+"echeance": "16/08/2027",
+"taux": 2.18
+},
+{
+"date_valeur": "24/08/2026",
+"echeance": "20/09/2027",
+"taux": 2.2
+},
+{
+"date_valeur": "24/08/2026",
+"echeance": "15/04/2030",
+"taux": 2.71
+},
+{
+"date_valeur": "24/08/2026",
+"echeance": "20/10/2031",
+"taux": 2.87
+},
+{
+"date_valeur": "24/08/2026",
+"echeance": "18/06/2035",
+"taux": 3.16
+},
+{
+"date_valeur": "24/08/2026",
+"echeance": "18/07/2039",
+"taux": 3.63
+},
+{
+"date_valeur": "24/08/2026",
+"echeance": "14/08/2045",
+"taux": 3.72
+},
+{
+"date_valeur": "24/08/2026",
+"echeance": "19/04/2055",
+"taux": 4.1
+}
+],
+"2026-08-25": null,
+"2026-08-26": null,
+"2026-08-27": [
+{
+"date_valeur": "27/08/2026",
+"echeance": "16/11/2026",
+"taux": 2.07
+},
+{
+"date_valeur": "27/08/2026",
+"echeance": "15/02/2027",
+"taux": 2.16
+},
+{
+"date_valeur": "27/08/2026",
+"echeance": "16/08/2027",
+"taux": 2.18
+},
+{
+"date_valeur": "27/08/2026",
+"echeance": "20/09/2027",
+"taux": 2.19
+},
+{
+"date_valeur": "27/08/2026",
+"echeance": "15/04/2030",
+"taux": 2.7
+},
+{
+"date_valeur": "27/08/2026",
+"echeance": "20/10/2031",
+"taux": 2.86
+},
+{
+"date_valeur": "27/08/2026",
+"echeance": "18/06/2035",
+"taux": 3.16
+},
+{
+"date_valeur": "27/08/2026",
+"echeance": "18/07/2039",
+"taux": 3.62
+},
+{
+"date_valeur": "27/08/2026",
+"echeance": "14/08/2045",
+"taux": 3.72
+},
+{
+"date_valeur": "27/08/2026",
+"echeance": "19/04/2055",
+"taux": 4.1
+}
+],
+"2026-08-28": [
+{
+"date_valeur": "28/08/2026",
+"echeance": "16/11/2026",
+"taux": 2.07
+},
+{
+"date_valeur": "28/08/2026",
+"echeance": "15/02/2027",
+"taux": 2.16
+},
+{
+"date_valeur": "31/08/2026",
+"echeance": "01/03/2027",
+"taux": 2.16
+},
+{
+"date_valeur": "28/08/2026",
+"echeance": "20/09/2027",
+"taux": 2.19
+},
+{
+"date_valeur": "31/08/2026",
+"echeance": "13/11/2028",
+"taux": 2.42
+},
+{
+"date_valeur": "28/08/2026",
+"echeance": "20/10/2031",
+"taux": 2.86
+},
+{
+"date_valeur": "28/08/2026",
+"echeance": "18/06/2035",
+"taux": 3.15
+},
+{
+"date_valeur": "28/08/2026",
+"echeance": "18/07/2039",
+"taux": 3.61
+},
+{
+"date_valeur": "28/08/2026",
+"echeance": "14/08/2045",
+"taux": 3.72
+},
+{
+"date_valeur": "28/08/2026",
+"echeance": "19/04/2055",
+"taux": 4.1
+}
+],
+"2026-08-31": [
+{
+"date_valeur": "31/08/2026",
+"echeance": "16/11/2026",
+"taux": 2.08
+},
+{
+"date_valeur": "31/08/2026",
+"echeance": "15/02/2027",
+"taux": 2.19
+},
+{
+"date_valeur": "31/08/2026",
+"echeance": "16/08/2027",
+"taux": 2.2
+},
+{
+"date_valeur": "31/08/2026",
+"echeance": "20/09/2027",
+"taux": 2.21
+},
+{
+"date_valeur": "31/08/2026",
+"echeance": "15/04/2030",
+"taux": 2.7
+},
+{
+"date_valeur": "31/08/2026",
+"echeance": "20/10/2031",
+"taux": 2.86
+},
+{
+"date_valeur": "31/08/2026",
+"echeance": "18/06/2035",
+"taux": 3.16
+},
+{
+"date_valeur": "31/08/2026",
+"echeance": "18/07/2039",
+"taux": 3.62
+},
+{
+"date_valeur": "31/08/2026",
+"echeance": "14/08/2045",
+"taux": 3.74
+},
+{
+"date_valeur": "31/08/2026",
+"echeance": "19/04/2055",
+"taux": 4.1
+}
+],
+"2026-09-01": [
+{
+"date_valeur": "01/09/2026",
+"echeance": "16/11/2026",
+"taux": 2.09
+},
+{
+"date_valeur": "01/09/2026",
+"echeance": "15/02/2027",
+"taux": 2.2
+},
+{
+"date_valeur": "01/09/2026",
+"echeance": "16/08/2027",
+"taux": 2.22
+},
+{
+"date_valeur": "01/09/2026",
+"echeance": "20/09/2027",
+"taux": 2.23
+},
+{
+"date_valeur": "01/09/2026",
+"echeance": "15/04/2030",
+"taux": 2.7
+},
+{
+"date_valeur": "01/09/2026",
+"echeance": "20/10/2031",
+"taux": 2.86
+},
+{
+"date_valeur": "01/09/2026",
+"echeance": "18/06/2035",
+"taux": 3.16
+},
+{
+"date_valeur": "01/09/2026",
+"echeance": "18/07/2039",
+"taux": 3.62
+},
+{
+"date_valeur": "01/09/2026",
+"echeance": "14/08/2045",
+"taux": 3.74
+},
+{
+"date_valeur": "01/09/2026",
+"echeance": "19/04/2055",
+"taux": 4.1
+}
+],
+"2026-09-02": [
+{
+"date_valeur": "02/09/2026",
+"echeance": "16/11/2026",
+"taux": 2.12
+},
+{
+"date_valeur": "02/09/2026",
+"echeance": "15/02/2027",
+"taux": 2.21
+},
+{
+"date_valeur": "02/09/2026",
+"echeance": "16/08/2027",
+"taux": 2.24
+},
+{
+"date_valeur": "02/09/2026",
+"echeance": "20/09/2027",
+"taux": 2.25
+},
+{
+"date_valeur": "07/09/2026",
+"echeance": "14/02/2028",
+"taux": 2.3
+},
+{
+"date_valeur": "07/09/2026",
+"echeance": "13/11/2028",
+"taux": 2.45
+},
+{
+"date_valeur": "02/09/2026",
+"echeance": "20/10/2031",
+"taux": 2.87
+},
+{
+"date_valeur": "02/09/2026",
+"echeance": "18/06/2035",
+"taux": 3.16
+},
+{
+"date_valeur": "02/09/2026",
+"echeance": "18/07/2039",
+"taux": 3.62
+},
+{
+"date_valeur": "02/09/2026",
+"echeance": "14/08/2045",
+"taux": 3.73
+},
+{
+"date_valeur": "02/09/2026",
+"echeance": "19/04/2055",
+"taux": 4.1
+}
+],
+"2026-09-03": [
+{
+"date_valeur": "03/09/2026",
+"echeance": "16/11/2026",
+"taux": 2.13
+},
+{
+"date_valeur": "03/09/2026",
+"echeance": "15/02/2027",
+"taux": 2.21
+},
+{
+"date_valeur": "03/09/2026",
+"echeance": "16/08/2027",
+"taux": 2.24
+},
+{
+"date_valeur": "03/09/2026",
+"echeance": "20/09/2027",
+"taux": 2.25
+},
+{
+"date_valeur": "03/09/2026",
+"echeance": "15/04/2030",
+"taux": 2.72
+},
+{
+"date_valeur": "03/09/2026",
+"echeance": "20/10/2031",
+"taux": 2.91
+},
+{
+"date_valeur": "03/09/2026",
+"echeance": "18/06/2035",
+"taux": 3.17
+},
+{
+"date_valeur": "03/09/2026",
+"echeance": "18/07/2039",
+"taux": 3.63
+},
+{
+"date_valeur": "03/09/2026",
+"echeance": "14/08/2045",
+"taux": 3.73
+},
+{
+"date_valeur": "03/09/2026",
+"echeance": "19/04/2055",
+"taux": 4.1
+}
+],
+"2026-09-04": [
+{
+"date_valeur": "04/09/2026",
+"echeance": "16/11/2026",
+"taux": 2.13
+},
+{
+"date_valeur": "04/09/2026",
+"echeance": "15/02/2027",
+"taux": 2.21
+},
+{
+"date_valeur": "04/09/2026",
+"echeance": "16/08/2027",
+"taux": 2.24
+},
+{
+"date_valeur": "04/09/2026",
+"echeance": "20/09/2027",
+"taux": 2.25
+},
+{
+"date_valeur": "04/09/2026",
+"echeance": "15/04/2030",
+"taux": 2.72
+},
+{
+"date_valeur": "04/09/2026",
+"echeance": "20/10/2031",
+"taux": 2.92
+},
+{
+"date_valeur": "04/09/2026",
+"echeance": "18/06/2035",
+"taux": 3.18
+},
+{
+"date_valeur": "04/09/2026",
+"echeance": "18/07/2039",
+"taux": 3.63
+},
+{
+"date_valeur": "04/09/2026",
+"echeance": "14/08/2045",
+"taux": 3.74
+},
+{
+"date_valeur": "04/09/2026",
+"echeance": "19/04/2055",
+"taux": 4.1
+}
+],
+"2026-09-07": [
+{
+"date_valeur": "07/09/2026",
+"echeance": "16/11/2026",
+"taux": 2.13
+},
+{
+"date_valeur": "07/09/2026",
+"echeance": "15/02/2027",
+"taux": 2.21
+},
+{
+"date_valeur": "07/09/2026",
+"echeance": "16/08/2027",
+"taux": 2.24
+},
+{
+"date_valeur": "07/09/2026",
+"echeance": "20/09/2027",
+"taux": 2.25
+},
+{
+"date_valeur": "07/09/2026",
+"echeance": "15/04/2030",
+"taux": 2.72
+},
+{
+"date_valeur": "07/09/2026",
+"echeance": "20/10/2031",
+"taux": 2.92
+},
+{
+"date_valeur": "07/09/2026",
+"echeance": "18/06/2035",
+"taux": 3.18
+},
+{
+"date_valeur": "07/09/2026",
+"echeance": "18/07/2039",
+"taux": 3.62
+},
+{
+"date_valeur": "07/09/2026",
+"echeance": "14/08/2045",
+"taux": 3.75
+},
+{
+"date_valeur": "07/09/2026",
+"echeance": "19/04/2055",
+"taux": 4.12
+}
+],
+"2026-09-08": [
+{
+"date_valeur": "08/09/2026",
+"echeance": "16/11/2026",
+"taux": 2.13
+},
+{
+"date_valeur": "08/09/2026",
+"echeance": "15/02/2027",
+"taux": 2.21
+},
+{
+"date_valeur": "08/09/2026",
+"echeance": "16/08/2027",
+"taux": 2.24
+},
+{
+"date_valeur": "08/09/2026",
+"echeance": "20/09/2027",
+"taux": 2.25
+},
+{
+"date_valeur": "08/09/2026",
+"echeance": "15/04/2030",
+"taux": 2.73
+},
+{
+"date_valeur": "08/09/2026",
+"echeance": "20/10/2031",
+"taux": 2.93
+},
+{
+"date_valeur": "08/09/2026",
+"echeance": "18/06/2035",
+"taux": 3.18
+},
+{
+"date_valeur": "08/09/2026",
+"echeance": "18/07/2039",
+"taux": 3.62
+},
+{
+"date_valeur": "08/09/2026",
+"echeance": "14/08/2045",
+"taux": 3.75
+},
+{
+"date_valeur": "08/09/2026",
+"echeance": "19/04/2055",
+"taux": 4.11
+}
+],
+"2026-09-09": [
+{
+"date_valeur": "09/09/2026",
+"echeance": "16/11/2026",
+"taux": 2.13
+},
+{
+"date_valeur": "09/09/2026",
+"echeance": "15/02/2027",
+"taux": 2.21
+},
+{
+"date_valeur": "09/09/2026",
+"echeance": "16/08/2027",
+"taux": 2.24
+},
+{
+"date_valeur": "09/09/2026",
+"echeance": "20/09/2027",
+"taux": 2.25
+},
+{
+"date_valeur": "09/09/2026",
+"echeance": "15/04/2030",
+"taux": 2.76
+},
+{
+"date_valeur": "14/09/2026",
+"echeance": "19/04/2032",
+"taux": 3.0
+},
+{
+"date_valeur": "09/09/2026",
+"echeance": "18/06/2035",
+"taux": 3.23
+},
+{
+"date_valeur": "09/09/2026",
+"echeance": "18/07/2039",
+"taux": 3.62
+},
+{
+"date_valeur": "09/09/2026",
+"echeance": "14/08/2045",
+"taux": 3.8
+},
+{
+"date_valeur": "09/09/2026",
+"echeance": "19/04/2055",
+"taux": 4.15
+}
+],
+"2026-09-10": [
+{
+"date_valeur": "10/09/2026",
+"echeance": "16/11/2026",
+"taux": 2.13
+},
+{
+"date_valeur": "10/09/2026",
+"echeance": "15/02/2027",
+"taux": 2.21
+},
+{
+"date_valeur": "10/09/2026",
+"echeance": "16/08/2027",
+"taux": 2.24
+},
+{
+"date_valeur": "10/09/2026",
+"echeance": "20/09/2027",
+"taux": 2.25
+},
+{
+"date_valeur": "10/09/2026",
+"echeance": "15/04/2030",
+"taux": 2.76
+},
+{
+"date_valeur": "10/09/2026",
+"echeance": "20/10/2031",
+"taux": 2.97
+},
+{
+"date_valeur": "10/09/2026",
+"echeance": "18/06/2035",
+"taux": 3.23
+},
+{
+"date_valeur": "10/09/2026",
+"echeance": "18/07/2039",
+"taux": 3.63
+},
+{
+"date_valeur": "10/09/2026",
+"echeance": "14/08/2045",
+"taux": 3.8
+},
+{
+"date_valeur": "10/09/2026",
+"echeance": "19/04/2055",
+"taux": 4.15
+}
+],
+"2026-09-11": [
+{
+"date_valeur": "11/09/2026",
+"echeance": "16/11/2026",
+"taux": 2.13
+},
+{
+"date_valeur": "11/09/2026",
+"echeance": "15/02/2027",
+"taux": 2.21
+},
+{
+"date_valeur": "11/09/2026",
+"echeance": "16/08/2027",
+"taux": 2.24
+},
+{
+"date_valeur": "11/09/2026",
+"echeance": "20/09/2027",
+"taux": 2.25
+},
+{
+"date_valeur": "11/09/2026",
+"echeance": "15/04/2030",
+"taux": 2.76
+},
+{
+"date_valeur": "11/09/2026",
+"echeance": "20/10/2031",
+"taux": 2.96
+},
+{
+"date_valeur": "11/09/2026",
+"echeance": "18/06/2035",
+"taux": 3.23
+},
+{
+"date_valeur": "11/09/2026",
+"echeance": "18/07/2039",
+"taux": 3.63
+},
+{
+"date_valeur": "11/09/2026",
+"echeance": "14/08/2045",
+"taux": 3.8
+},
+{
+"date_valeur": "11/09/2026",
+"echeance": "19/04/2055",
+"taux": 4.15
+}
+],
+"2026-09-14": [
+{
+"date_valeur": "14/09/2026",
+"echeance": "16/11/2026",
+"taux": 2.13
+},
+{
+"date_valeur": "14/09/2026",
+"echeance": "15/02/2027",
+"taux": 2.19
+},
+{
+"date_valeur": "14/09/2026",
+"echeance": "16/08/2027",
+"taux": 2.24
+},
+{
+"date_valeur": "14/09/2026",
+"echeance": "20/09/2027",
+"taux": 2.25
+},
+{
+"date_valeur": "14/09/2026",
+"echeance": "15/04/2030",
+"taux": 2.76
+},
+{
+"date_valeur": "14/09/2026",
+"echeance": "20/10/2031",
+"taux": 2.97
+},
+{
+"date_valeur": "14/09/2026",
+"echeance": "18/06/2035",
+"taux": 3.23
+},
+{
+"date_valeur": "14/09/2026",
+"echeance": "18/07/2039",
+"taux": 3.64
+},
+{
+"date_valeur": "14/09/2026",
+"echeance": "14/08/2045",
+"taux": 3.83
+},
+{
+"date_valeur": "14/09/2026",
+"echeance": "19/04/2055",
+"taux": 4.15
+}
+],
+"2026-09-15": [
+{
+"date_valeur": "15/09/2026",
+"echeance": "16/11/2026",
+"taux": 2.13
+},
+{
+"date_valeur": "15/09/2026",
+"echeance": "15/02/2027",
+"taux": 2.19
+},
+{
+"date_valeur": "15/09/2026",
+"echeance": "16/08/2027",
+"taux": 2.24
+},
+{
+"date_valeur": "15/09/2026",
+"echeance": "20/09/2027",
+"taux": 2.25
+},
+{
+"date_valeur": "15/09/2026",
+"echeance": "15/04/2030",
+"taux": 2.77
+},
+{
+"date_valeur": "15/09/2026",
+"echeance": "20/10/2031",
+"taux": 3.01
+},
+{
+"date_valeur": "15/09/2026",
+"echeance": "18/06/2035",
+"taux": 3.27
+},
+{
+"date_valeur": "15/09/2026",
+"echeance": "18/07/2039",
+"taux": 3.72
+},
+{
+"date_valeur": "15/09/2026",
+"echeance": "14/08/2045",
+"taux": 3.84
+},
+{
+"date_valeur": "15/09/2026",
+"echeance": "19/04/2055",
+"taux": 4.16
+}
+],
+"2026-09-16": [
+{
+"date_valeur": "16/09/2026",
+"echeance": "16/11/2026",
+"taux": 2.13
+},
+{
+"date_valeur": "16/09/2026",
+"echeance": "15/02/2027",
+"taux": 2.19
+},
+{
+"date_valeur": "16/09/2026",
+"echeance": "16/08/2027",
+"taux": 2.24
+},
+{
+"date_valeur": "21/09/2026",
+"echeance": "14/02/2028",
+"taux": 2.32
+},
+{
+"date_valeur": "16/09/2026",
+"echeance": "15/04/2030",
+"taux": 2.81
+},
+{
+"date_valeur": "16/09/2026",
+"echeance": "20/10/2031",
+"taux": 3.1
+},
+{
+"date_valeur": "16/09/2026",
+"echeance": "18/06/2035",
+"taux": 3.32
+},
+{
+"date_valeur": "16/09/2026",
+"echeance": "18/07/2039",
+"taux": 3.81
+},
+{
+"date_valeur": "16/09/2026",
+"echeance": "14/08/2045",
+"taux": 3.83
+},
+{
+"date_valeur": "16/09/2026",
+"echeance": "19/04/2055",
+"taux": 4.15
+}
+],
+"2026-09-17": [
+{
+"date_valeur": "17/09/2026",
+"echeance": "16/11/2026",
+"taux": 2.13
+},
+{
+"date_valeur": "17/09/2026",
+"echeance": "15/02/2027",
+"taux": 2.19
+},
+{
+"date_valeur": "17/09/2026",
+"echeance": "16/08/2027",
+"taux": 2.24
+},
+{
+"date_valeur": "17/09/2026",
+"echeance": "20/09/2027",
+"taux": 2.31
+},
+{
+"date_valeur": "17/09/2026",
+"echeance": "15/04/2030",
+"taux": 2.89
+},
+{
+"date_valeur": "17/09/2026",
+"echeance": "20/10/2031",
+"taux": 3.14
+},
+{
+"date_valeur": "17/09/2026",
+"echeance": "18/06/2035",
+"taux": 3.38
+},
+{
+"date_valeur": "17/09/2026",
+"echeance": "18/07/2039",
+"taux": 3.9
+},
+{
+"date_valeur": "17/09/2026",
+"echeance": "14/08/2045",
+"taux": 3.92
+},
+{
+"date_valeur": "17/09/2026",
+"echeance": "19/04/2055",
+"taux": 4.17
+}
+],
+"2026-09-18": [
+{
+"date_valeur": "18/09/2026",
+"echeance": "16/11/2026",
+"taux": 2.13
+},
+{
+"date_valeur": "18/09/2026",
+"echeance": "15/02/2027",
+"taux": 2.19
+},
+{
+"date_valeur": "18/09/2026",
+"echeance": "16/08/2027",
+"taux": 2.24
+},
+{
+"date_valeur": "18/09/2026",
+"echeance": "20/09/2027",
+"taux": 2.33
+},
+{
+"date_valeur": "18/09/2026",
+"echeance": "15/04/2030",
+"taux": 2.9
+},
+{
+"date_valeur": "18/09/2026",
+"echeance": "20/10/2031",
+"taux": 3.08
+},
+{
+"date_valeur": "18/09/2026",
+"echeance": "18/06/2035",
+"taux": 3.39
+},
+{
+"date_valeur": "18/09/2026",
+"echeance": "18/07/2039",
+"taux": 3.87
+},
+{
+"date_valeur": "18/09/2026",
+"echeance": "14/08/2045",
+"taux": 3.95
+},
+{
+"date_valeur": "18/09/2026",
+"echeance": "19/04/2055",
+"taux": 4.25
+}
+],
+"2026-09-21": [
+{
+"date_valeur": "21/09/2026",
+"echeance": "16/11/2026",
+"taux": 2.13
+},
+{
+"date_valeur": "21/09/2026",
+"echeance": "15/02/2027",
+"taux": 2.19
+},
+{
+"date_valeur": "21/09/2026",
+"echeance": "16/08/2027",
+"taux": 2.31
+},
+{
+"date_valeur": "21/09/2026",
+"echeance": "14/02/2028",
+"taux": 2.42
+},
+{
+"date_valeur": "21/09/2026",
+"echeance": "15/04/2030",
+"taux": 2.89
+},
+{
+"date_valeur": "21/09/2026",
+"echeance": "20/10/2031",
+"taux": 3.08
+},
+{
+"date_valeur": "21/09/2026",
+"echeance": "18/06/2035",
+"taux": 3.39
+},
+{
+"date_valeur": "21/09/2026",
+"echeance": "18/07/2039",
+"taux": 3.92
+},
+{
+"date_valeur": "21/09/2026",
+"echeance": "14/08/2045",
+"taux": 3.96
+},
+{
+"date_valeur": "21/09/2026",
+"echeance": "19/04/2055",
+"taux": 4.27
+}
+],
+"2026-09-22": [
+{
+"date_valeur": "22/09/2026",
+"echeance": "16/11/2026",
+"taux": 2.13
+},
+{
+"date_valeur": "22/09/2026",
+"echeance": "15/02/2027",
+"taux": 2.19
+},
+{
+"date_valeur": "22/09/2026",
+"echeance": "16/08/2027",
+"taux": 2.32
+},
+{
+"date_valeur": "22/09/2026",
+"echeance": "14/02/2028",
+"taux": 2.42
+},
+{
+"date_valeur": "22/09/2026",
+"echeance": "15/04/2030",
+"taux": 2.89
+},
+{
+"date_valeur": "22/09/2026",
+"echeance": "20/10/2031",
+"taux": 3.08
+},
+{
+"date_valeur": "22/09/2026",
+"echeance": "18/06/2035",
+"taux": 3.39
+},
+{
+"date_valeur": "22/09/2026",
+"echeance": "18/07/2039",
+"taux": 3.87
+},
+{
+"date_valeur": "22/09/2026",
+"echeance": "14/08/2045",
+"taux": 3.97
+},
+{
+"date_valeur": "22/09/2026",
+"echeance": "19/04/2055",
+"taux": 4.28
+}
+],
+"2026-09-23": [
+{
+"date_valeur": "23/09/2026",
+"echeance": "16/11/2026",
+"taux": 2.13
+},
+{
+"date_valeur": "23/09/2026",
+"echeance": "15/02/2027",
+"taux": 2.19
+},
+{
+"date_valeur": "23/09/2026",
+"echeance": "16/08/2027",
+"taux": 2.32
+},
+{
+"date_valeur": "23/09/2026",
+"echeance": "14/02/2028",
+"taux": 2.42
+},
+{
+"date_valeur": "23/09/2026",
+"echeance": "15/04/2030",
+"taux": 2.85
+},
+{
+"date_valeur": "23/09/2026",
+"echeance": "20/10/2031",
+"taux": 3.06
+},
+{
+"date_valeur": "23/09/2026",
+"echeance": "18/06/2035",
+"taux": 3.38
+},
+{
+"date_valeur": "23/09/2026",
+"echeance": "18/07/2039",
+"taux": 3.87
+},
+{
+"date_valeur": "23/09/2026",
+"echeance": "14/08/2045",
+"taux": 3.95
+},
+{
+"date_valeur": "23/09/2026",
+"echeance": "19/04/2055",
+"taux": 4.3
+}
+],
+"2026-09-24": [
+{
+"date_valeur": "24/09/2026",
+"echeance": "16/11/2026",
+"taux": 2.13
+},
+{
+"date_valeur": "24/09/2026",
+"echeance": "15/02/2027",
+"taux": 2.19
+},
+{
+"date_valeur": "24/09/2026",
+"echeance": "16/08/2027",
+"taux": 2.32
+},
+{
+"date_valeur": "28/09/2026",
+"echeance": "14/02/2028",
+"taux": 2.33
+},
+{
+"date_valeur": "24/09/2026",
+"echeance": "15/04/2030",
+"taux": 2.83
+},
+{
+"date_valeur": "24/09/2026",
+"echeance": "20/10/2031",
+"taux": 3.03
+},
+{
+"date_valeur": "24/09/2026",
+"echeance": "18/06/2035",
+"taux": 3.36
+},
+{
+"date_valeur": "24/09/2026",
+"echeance": "18/07/2039",
+"taux": 3.85
+},
+{
+"date_valeur": "24/09/2026",
+"echeance": "14/08/2045",
+"taux": 3.95
+},
+{
+"date_valeur": "24/09/2026",
+"echeance": "19/04/2055",
+"taux": 4.27
+}
+],
+"2026-09-25": [
+{
+"date_valeur": "25/09/2026",
+"echeance": "16/11/2026",
+"taux": 2.13
+},
+{
+"date_valeur": "25/09/2026",
+"echeance": "15/02/2027",
+"taux": 2.21
+},
+{
+"date_valeur": "25/09/2026",
+"echeance": "16/08/2027",
+"taux": 2.33
+},
+{
+"date_valeur": "25/09/2026",
+"echeance": "14/02/2028",
+"taux": 2.43
+},
+{
+"date_valeur": "25/09/2026",
+"echeance": "15/04/2030",
+"taux": 2.83
+},
+{
+"date_valeur": "25/09/2026",
+"echeance": "20/10/2031",
+"taux": 3.01
+},
+{
+"date_valeur": "25/09/2026",
+"echeance": "18/06/2035",
+"taux": 3.3
+},
+{
+"date_valeur": "25/09/2026",
+"echeance": "18/07/2039",
+"taux": 3.79
+},
+{
+"date_valeur": "25/09/2026",
+"echeance": "14/08/2045",
+"taux": 3.95
+},
+{
+"date_valeur": "25/09/2026",
+"echeance": "19/04/2055",
+"taux": 4.27
+}
+],
+"2026-09-28": [
+{
+"date_valeur": "28/09/2026",
+"echeance": "16/11/2026",
+"taux": 2.13
+},
+{
+"date_valeur": "28/09/2026",
+"echeance": "15/02/2027",
+"taux": 2.21
+},
+{
+"date_valeur": "28/09/2026",
+"echeance": "16/08/2027",
+"taux": 2.33
+},
+{
+"date_valeur": "28/09/2026",
+"echeance": "14/02/2028",
+"taux": 2.43
+},
+{
+"date_valeur": "28/09/2026",
+"echeance": "15/04/2030",
+"taux": 2.82
+},
+{
+"date_valeur": "28/09/2026",
+"echeance": "20/10/2031",
+"taux": 2.99
+},
+{
+"date_valeur": "28/09/2026",
+"echeance": "18/06/2035",
+"taux": 3.28
+},
+{
+"date_valeur": "28/09/2026",
+"echeance": "18/07/2039",
+"taux": 3.79
+},
+{
+"date_valeur": "28/09/2026",
+"echeance": "14/08/2045",
+"taux": 3.95
+},
+{
+"date_valeur": "28/09/2026",
+"echeance": "19/04/2055",
+"taux": 4.25
+}
+],
+"2026-09-29": [
+{
+"date_valeur": "29/09/2026",
+"echeance": "16/11/2026",
+"taux": 2.13
+},
+{
+"date_valeur": "29/09/2026",
+"echeance": "15/02/2027",
+"taux": 2.21
+},
+{
+"date_valeur": "29/09/2026",
+"echeance": "16/08/2027",
+"taux": 2.33
+},
+{
+"date_valeur": "29/09/2026",
+"echeance": "14/02/2028",
+"taux": 2.43
+},
+{
+"date_valeur": "29/09/2026",
+"echeance": "15/04/2030",
+"taux": 2.81
+},
+{
+"date_valeur": "29/09/2026",
+"echeance": "20/10/2031",
+"taux": 2.98
+},
+{
+"date_valeur": "29/09/2026",
+"echeance": "18/06/2035",
+"taux": 3.28
+},
+{
+"date_valeur": "29/09/2026",
+"echeance": "18/07/2039",
+"taux": 3.79
+},
+{
+"date_valeur": "29/09/2026",
+"echeance": "14/08/2045",
+"taux": 3.95
+},
+{
+"date_valeur": "29/09/2026",
+"echeance": "19/04/2055",
+"taux": 4.25
+}
+],
+"2026-09-30": [
+{
+"date_valeur": "30/09/2026",
+"echeance": "16/11/2026",
+"taux": 2.13
+},
+{
+"date_valeur": "30/09/2026",
+"echeance": "15/02/2027",
+"taux": 2.21
+},
+{
+"date_valeur": "05/10/2026",
+"echeance": "05/04/2027",
+"taux": 2.15
+},
+{
+"date_valeur": "30/09/2026",
+"echeance": "14/02/2028",
+"taux": 2.43
+},
+{
+"date_valeur": "30/09/2026",
+"echeance": "15/04/2030",
+"taux": 2.81
+},
+{
+"date_valeur": "30/09/2026",
+"echeance": "20/10/2031",
+"taux": 2.98
+},
+{
+"date_valeur": "30/09/2026",
+"echeance": "18/06/2035",
+"taux": 3.28
+},
+{
+"date_valeur": "30/09/2026",
+"echeance": "18/07/2039",
+"taux": 3.79
+},
+{
+"date_valeur": "30/09/2026",
+"echeance": "14/08/2045",
+"taux": 3.95
+},
+{
+"date_valeur": "30/09/2026",
+"echeance": "19/04/2055",
+"taux": 4.25
+}
+],
+"2026-10-01": [
+{
+"date_valeur": "01/10/2026",
+"echeance": "16/11/2026",
+"taux": 2.13
+},
+{
+"date_valeur": "01/10/2026",
+"echeance": "15/02/2027",
+"taux": 2.21
+},
+{
+"date_valeur": "01/10/2026",
+"echeance": "16/08/2027",
+"taux": 2.33
+},
+{
+"date_valeur": "01/10/2026",
+"echeance": "14/02/2028",
+"taux": 2.43
+},
+{
+"date_valeur": "01/10/2026",
+"echeance": "15/04/2030",
+"taux": 2.8
+},
+{
+"date_valeur": "01/10/2026",
+"echeance": "20/10/2031",
+"taux": 2.97
+},
+{
+"date_valeur": "01/10/2026",
+"echeance": "18/06/2035",
+"taux": 3.28
+},
+{
+"date_valeur": "01/10/2026",
+"echeance": "18/07/2039",
+"taux": 3.79
+},
+{
+"date_valeur": "01/10/2026",
+"echeance": "14/08/2045",
+"taux": 3.95
+},
+{
+"date_valeur": "01/10/2026",
+"echeance": "19/04/2055",
+"taux": 4.25
+}
+],
+"2026-10-02": [
+{
+"date_valeur": "02/10/2026",
+"echeance": "16/11/2026",
+"taux": 2.13
+},
+{
+"date_valeur": "02/10/2026",
+"echeance": "15/02/2027",
+"taux": 2.21
+},
+{
+"date_valeur": "02/10/2026",
+"echeance": "16/08/2027",
+"taux": 2.33
+},
+{
+"date_valeur": "02/10/2026",
+"echeance": "14/02/2028",
+"taux": 2.43
+},
+{
+"date_valeur": "02/10/2026",
+"echeance": "15/04/2030",
+"taux": 2.8
+},
+{
+"date_valeur": "02/10/2026",
+"echeance": "20/10/2031",
+"taux": 2.97
+},
+{
+"date_valeur": "02/10/2026",
+"echeance": "18/06/2035",
+"taux": 3.28
+},
+{
+"date_valeur": "02/10/2026",
+"echeance": "18/07/2039",
+"taux": 3.79
+},
+{
+"date_valeur": "02/10/2026",
+"echeance": "14/08/2045",
+"taux": 3.95
+},
+{
+"date_valeur": "02/10/2026",
+"echeance": "19/04/2055",
+"taux": 4.25
+}
+],
+"2026-10-05": [
+{
+"date_valeur": "05/10/2026",
+"echeance": "16/11/2026",
+"taux": 2.13
+},
+{
+"date_valeur": "05/10/2026",
+"echeance": "15/02/2027",
+"taux": 2.21
+},
+{
+"date_valeur": "05/10/2026",
+"echeance": "16/08/2027",
+"taux": 2.33
+},
+{
+"date_valeur": "05/10/2026",
+"echeance": "14/02/2028",
+"taux": 2.43
+},
+{
+"date_valeur": "05/10/2026",
+"echeance": "15/04/2030",
+"taux": 2.8
+},
+{
+"date_valeur": "05/10/2026",
+"echeance": "20/10/2031",
+"taux": 2.97
+},
+{
+"date_valeur": "05/10/2026",
+"echeance": "18/06/2035",
+"taux": 3.28
+},
+{
+"date_valeur": "05/10/2026",
+"echeance": "18/07/2039",
+"taux": 3.79
+},
+{
+"date_valeur": "05/10/2026",
+"echeance": "14/08/2045",
+"taux": 3.98
+},
+{
+"date_valeur": "05/10/2026",
+"echeance": "19/04/2055",
+"taux": 4.28
+}
+],
+"2026-10-06": [
+{
+"date_valeur": "06/10/2026",
+"echeance": "16/11/2026",
+"taux": 2.13
+},
+{
+"date_valeur": "06/10/2026",
+"echeance": "15/02/2027",
+"taux": 2.21
+},
+{
+"date_valeur": "06/10/2026",
+"echeance": "16/08/2027",
+"taux": 2.33
+},
+{
+"date_valeur": "06/10/2026",
+"echeance": "14/02/2028",
+"taux": 2.43
+},
+{
+"date_valeur": "06/10/2026",
+"echeance": "15/04/2030",
+"taux": 2.8
+},
+{
+"date_valeur": "06/10/2026",
+"echeance": "20/10/2031",
+"taux": 2.98
+},
+{
+"date_valeur": "06/10/2026",
+"echeance": "18/06/2035",
+"taux": 3.28
+},
+{
+"date_valeur": "06/10/2026",
+"echeance": "18/07/2039",
+"taux": 3.79
+},
+{
+"date_valeur": "06/10/2026",
+"echeance": "14/08/2045",
+"taux": 3.97
+},
+{
+"date_valeur": "06/10/2026",
+"echeance": "19/04/2055",
+"taux": 4.3
+}
+],
+"2026-10-07": [
+{
+"date_valeur": "07/10/2026",
+"echeance": "16/11/2026",
+"taux": 2.13
+},
+{
+"date_valeur": "07/10/2026",
+"echeance": "15/02/2027",
+"taux": 2.21
+},
+{
+"date_valeur": "07/10/2026",
+"echeance": "16/08/2027",
+"taux": 2.33
+},
+{
+"date_valeur": "07/10/2026",
+"echeance": "14/02/2028",
+"taux": 2.43
+},
+{
+"date_valeur": "07/10/2026",
+"echeance": "15/04/2030",
+"taux": 2.8
+},
+{
+"date_valeur": "07/10/2026",
+"echeance": "20/10/2031",
+"taux": 2.99
+},
+{
+"date_valeur": "07/10/2026",
+"echeance": "18/06/2035",
+"taux": 3.29
+},
+{
+"date_valeur": "07/10/2026",
+"echeance": "18/07/2039",
+"taux": 3.79
+},
+{
+"date_valeur": "07/10/2026",
+"echeance": "14/08/2045",
+"taux": 3.95
+},
+{
+"date_valeur": "07/10/2026",
+"echeance": "19/04/2055",
+"taux": 4.25
+}
+],
+"2026-10-08": [
+{
+"date_valeur": "08/10/2026",
+"echeance": "16/11/2026",
+"taux": 2.13
+},
+{
+"date_valeur": "08/10/2026",
+"echeance": "15/02/2027",
+"taux": 2.21
+},
+{
+"date_valeur": "08/10/2026",
+"echeance": "16/08/2027",
+"taux": 2.33
+},
+{
+"date_valeur": "08/10/2026",
+"echeance": "14/02/2028",
+"taux": 2.43
+},
+{
+"date_valeur": "08/10/2026",
+"echeance": "15/04/2030",
+"taux": 2.8
+},
+{
+"date_valeur": "08/10/2026",
+"echeance": "20/10/2031",
+"taux": 2.99
+},
+{
+"date_valeur": "08/10/2026",
+"echeance": "18/06/2035",
+"taux": 3.35
+},
+{
+"date_valeur": "08/10/2026",
+"echeance": "18/07/2039",
+"taux": 3.79
+},
+{
+"date_valeur": "08/10/2026",
+"echeance": "14/08/2045",
+"taux": 4.0
+},
+{
+"date_valeur": "08/10/2026",
+"echeance": "19/04/2055",
+"taux": 4.31
+}
+],
+"2026-10-09": [
+{
+"date_valeur": "09/10/2026",
+"echeance": "16/11/2026",
+"taux": 2.13
+},
+{
+"date_valeur": "09/10/2026",
+"echeance": "15/02/2027",
+"taux": 2.21
+},
+{
+"date_valeur": "09/10/2026",
+"echeance": "16/08/2027",
+"taux": 2.33
+},
+{
+"date_valeur": "09/10/2026",
+"echeance": "14/02/2028",
+"taux": 2.45
+},
+{
+"date_valeur": "09/10/2026",
+"echeance": "15/04/2030",
+"taux": 2.84
+},
+{
+"date_valeur": "09/10/2026",
+"echeance": "20/10/2031",
+"taux": 3.02
+},
+{
+"date_valeur": "09/10/2026",
+"echeance": "18/06/2035",
+"taux": 3.41
+},
+{
+"date_valeur": "09/10/2026",
+"echeance": "18/07/2039",
+"taux": 3.87
+},
+{
+"date_valeur": "09/10/2026",
+"echeance": "14/08/2045",
+"taux": 4.0
+},
+{
+"date_valeur": "09/10/2026",
+"echeance": "19/04/2055",
+"taux": 4.3
+}
+],
+"2026-10-12": [
+{
+"date_valeur": "12/10/2026",
+"echeance": "16/11/2026",
+"taux": 2.13
+},
+{
+"date_valeur": "12/10/2026",
+"echeance": "15/02/2027",
+"taux": 2.21
+},
+{
+"date_valeur": "12/10/2026",
+"echeance": "16/08/2027",
+"taux": 2.33
+},
+{
+"date_valeur": "12/10/2026",
+"echeance": "14/02/2028",
+"taux": 2.43
+},
+{
+"date_valeur": "12/10/2026",
+"echeance": "15/04/2030",
+"taux": 2.82
+},
+{
+"date_valeur": "12/10/2026",
+"echeance": "20/10/2031",
+"taux": 3.01
+},
+{
+"date_valeur": "12/10/2026",
+"echeance": "18/06/2035",
+"taux": 3.41
+},
+{
+"date_valeur": "12/10/2026",
+"echeance": "18/07/2039",
+"taux": 3.85
+},
+{
+"date_valeur": "12/10/2026",
+"echeance": "14/08/2045",
+"taux": 4.0
+},
+{
+"date_valeur": "12/10/2026",
+"echeance": "19/04/2055",
+"taux": 4.23
+}
+],
+"2026-10-13": [
+{
+"date_valeur": "13/10/2026",
+"echeance": "16/11/2026",
+"taux": 2.13
+},
+{
+"date_valeur": "13/10/2026",
+"echeance": "15/02/2027",
+"taux": 2.21
+},
+{
+"date_valeur": "13/10/2026",
+"echeance": "16/08/2027",
+"taux": 2.33
+},
+{
+"date_valeur": "13/10/2026",
+"echeance": "14/02/2028",
+"taux": 2.43
+},
+{
+"date_valeur": "13/10/2026",
+"echeance": "15/04/2030",
+"taux": 2.82
+},
+{
+"date_valeur": "13/10/2026",
+"echeance": "20/10/2031",
+"taux": 3.02
+},
+{
+"date_valeur": "13/10/2026",
+"echeance": "18/06/2035",
+"taux": 3.41
+},
+{
+"date_valeur": "13/10/2026",
+"echeance": "18/07/2039",
+"taux": 3.85
+},
+{
+"date_valeur": "13/10/2026",
+"echeance": "14/08/2045",
+"taux": 4.0
+},
+{
+"date_valeur": "13/10/2026",
+"echeance": "19/04/2055",
+"taux": 4.25
+}
+],
+"2026-10-14": [
+{
+"date_valeur": "14/10/2026",
+"echeance": "16/11/2026",
+"taux": 2.13
+},
+{
+"date_valeur": "14/10/2026",
+"echeance": "15/02/2027",
+"taux": 2.23
+},
+{
+"date_valeur": "19/10/2026",
+"echeance": "19/04/2027",
+"taux": 2.23
+},
+{
+"date_valeur": "19/10/2026",
+"echeance": "18/09/2028",
+"taux": 2.59
+},
+{
+"date_valeur": "14/10/2026",
+"echeance": "15/04/2030",
+"taux": 2.89
+},
+{
+"date_valeur": "19/10/2026",
+"echeance": "11/10/2032",
+"taux": 3.18
+},
+{
+"date_valeur": "14/10/2026",
+"echeance": "18/06/2035",
+"taux": 3.46
+},
+{
+"date_valeur": "14/10/2026",
+"echeance": "18/07/2039",
+"taux": 3.89
+},
+{
+"date_valeur": "14/10/2026",
+"echeance": "14/08/2045",
+"taux": 4.05
+},
+{
+"date_valeur": "14/10/2026",
+"echeance": "19/04/2055",
+"taux": 4.29
+}
+],
+"2026-10-15": [
+{
+"date_valeur": "15/10/2026",
+"echeance": "16/11/2026",
+"taux": 2.13
+},
+{
+"date_valeur": "15/10/2026",
+"echeance": "15/02/2027",
+"taux": 2.21
+},
+{
+"date_valeur": "15/10/2026",
+"echeance": "16/08/2027",
+"taux": 2.31
+},
+{
+"date_valeur": "15/10/2026",
+"echeance": "14/02/2028",
+"taux": 2.49
+},
+{
+"date_valeur": "15/10/2026",
+"echeance": "15/04/2030",
+"taux": 2.89
+},
+{
+"date_valeur": "15/10/2026",
+"echeance": "20/10/2031",
+"taux": 3.09
+},
+{
+"date_valeur": "15/10/2026",
+"echeance": "18/06/2035",
+"taux": 3.46
+},
+{
+"date_valeur": "15/10/2026",
+"echeance": "18/07/2039",
+"taux": 3.89
+},
+{
+"date_valeur": "15/10/2026",
+"echeance": "14/08/2045",
+"taux": 4.06
+},
+{
+"date_valeur": "15/10/2026",
+"echeance": "19/04/2055",
+"taux": 4.36
+}
+],
+"2026-10-16": [
+{
+"date_valeur": "16/10/2026",
+"echeance": "16/11/2026",
+"taux": 2.13
+},
+{
+"date_valeur": "16/10/2026",
+"echeance": "15/02/2027",
+"taux": 2.2
+},
+{
+"date_valeur": "16/10/2026",
+"echeance": "16/08/2027",
+"taux": 2.29
+},
+{
+"date_valeur": "16/10/2026",
+"echeance": "14/02/2028",
+"taux": 2.47
+},
+{
+"date_valeur": "16/10/2026",
+"echeance": "15/04/2030",
+"taux": 2.89
+},
+{
+"date_valeur": "16/10/2026",
+"echeance": "20/10/2031",
+"taux": 3.09
+},
+{
+"date_valeur": "16/10/2026",
+"echeance": "18/06/2035",
+"taux": 3.48
+},
+{
+"date_valeur": "16/10/2026",
+"echeance": "18/07/2039",
+"taux": 3.95
+},
+{
+"date_valeur": "16/10/2026",
+"echeance": "14/08/2045",
+"taux": 4.09
+},
+{
+"date_valeur": "16/10/2026",
+"echeance": "19/04/2055",
+"taux": 4.38
+}
+],
+"2026-10-19": [
+{
+"date_valeur": "19/10/2026",
+"echeance": "16/11/2026",
+"taux": 2.13
+},
+{
+"date_valeur": "19/10/2026",
+"echeance": "15/02/2027",
+"taux": 2.2
+},
+{
+"date_valeur": "19/10/2026",
+"echeance": "16/08/2027",
+"taux": 2.29
+},
+{
+"date_valeur": "19/10/2026",
+"echeance": "14/02/2028",
+"taux": 2.47
+},
+{
+"date_valeur": "19/10/2026",
+"echeance": "15/04/2030",
+"taux": 2.89
+},
+{
+"date_valeur": "19/10/2026",
+"echeance": "20/10/2031",
+"taux": 3.09
+},
+{
+"date_valeur": "19/10/2026",
+"echeance": "18/06/2035",
+"taux": 3.48
+},
+{
+"date_valeur": "19/10/2026",
+"echeance": "18/07/2039",
+"taux": 3.93
+},
+{
+"date_valeur": "19/10/2026",
+"echeance": "14/08/2045",
+"taux": 4.12
+},
+{
+"date_valeur": "19/10/2026",
+"echeance": "19/04/2055",
+"taux": 4.4
+}
+],
+"2026-10-20": [
+{
+"date_valeur": "20/10/2026",
+"echeance": "18/01/2027",
+"taux": 2.17
+},
+{
+"date_valeur": "20/10/2026",
+"echeance": "15/02/2027",
+"taux": 2.2
+},
+{
+"date_valeur": "20/10/2026",
+"echeance": "16/08/2027",
+"taux": 2.29
+},
+{
+"date_valeur": "20/10/2026",
+"echeance": "14/02/2028",
+"taux": 2.47
+},
+{
+"date_valeur": "20/10/2026",
+"echeance": "15/04/2030",
+"taux": 2.89
+},
+{
+"date_valeur": "20/10/2026",
+"echeance": "19/04/2032",
+"taux": 3.14
+},
+{
+"date_valeur": "20/10/2026",
+"echeance": "18/06/2035",
+"taux": 3.48
+},
+{
+"date_valeur": "20/10/2026",
+"echeance": "18/07/2039",
+"taux": 3.93
+},
+{
+"date_valeur": "20/10/2026",
+"echeance": "14/08/2045",
+"taux": 4.14
+},
+{
+"date_valeur": "20/10/2026",
+"echeance": "19/04/2055",
+"taux": 4.4
+}
+],
+"2026-10-21": [
+{
+"date_valeur": "21/10/2026",
+"echeance": "18/01/2027",
+"taux": 2.17
+},
+{
+"date_valeur": "26/10/2026",
+"echeance": "25/01/2027",
+"taux": 2.17
+},
+{
+"date_valeur": "21/10/2026",
+"echeance": "16/08/2027",
+"taux": 2.32
+},
+{
+"date_valeur": "26/10/2026",
+"echeance": "18/09/2028",
+"taux": 2.64
+},
+{
+"date_valeur": "26/10/2026",
+"echeance": "19/03/2029",
+"taux": 2.55
+},
+{
+"date_valeur": "21/10/2026",
+"echeance": "19/04/2032",
+"taux": 3.15
+},
+{
+"date_valeur": "21/10/2026",
+"echeance": "18/06/2035",
+"taux": 3.48
+},
+{
+"date_valeur": "21/10/2026",
+"echeance": "18/07/2039",
+"taux": 3.93
+},
+{
+"date_valeur": "21/10/2026",
+"echeance": "14/08/2045",
+"taux": 4.15
+},
+{
+"date_valeur": "21/10/2026",
+"echeance": "19/04/2055",
+"taux": 4.4
+}
+],
+"2026-10-22": [
+{
+"date_valeur": "22/10/2026",
+"echeance": "18/01/2027",
+"taux": 2.17
+},
+{
+"date_valeur": "22/10/2026",
+"echeance": "15/02/2027",
+"taux": 2.21
+},
+{
+"date_valeur": "22/10/2026",
+"echeance": "16/08/2027",
+"taux": 2.32
+},
+{
+"date_valeur": "22/10/2026",
+"echeance": "14/02/2028",
+"taux": 2.49
+},
+{
+"date_valeur": "22/10/2026",
+"echeance": "15/04/2030",
+"taux": 2.89
+},
+{
+"date_valeur": "22/10/2026",
+"echeance": "19/04/2032",
+"taux": 3.15
+},
+{
+"date_valeur": "22/10/2026",
+"echeance": "18/06/2035",
+"taux": 3.48
+},
+{
+"date_valeur": "22/10/2026",
+"echeance": "18/07/2039",
+"taux": 3.93
+},
+{
+"date_valeur": "22/10/2026",
+"echeance": "14/08/2045",
+"taux": 4.18
+},
+{
+"date_valeur": "22/10/2026",
+"echeance": "19/04/2055",
+"taux": 4.4
+}
+],
+"2026-10-23": [
+{
+"date_valeur": "23/10/2026",
+"echeance": "18/01/2027",
+"taux": 2.17
+},
+{
+"date_valeur": "23/10/2026",
+"echeance": "15/02/2027",
+"taux": 2.21
+},
+{
+"date_valeur": "23/10/2026",
+"echeance": "16/08/2027",
+"taux": 2.32
+},
+{
+"date_valeur": "23/10/2026",
+"echeance": "14/02/2028",
+"taux": 2.49
+},
+{
+"date_valeur": "23/10/2026",
+"echeance": "15/04/2030",
+"taux": 2.93
+},
+{
+"date_valeur": "23/10/2026",
+"echeance": "19/04/2032",
+"taux": 3.21
+},
+{
+"date_valeur": "23/10/2026",
+"echeance": "18/06/2035",
+"taux": 3.53
+},
+{
+"date_valeur": "23/10/2026",
+"echeance": "18/07/2039",
+"taux": 3.98
+},
+{
+"date_valeur": "23/10/2026",
+"echeance": "14/08/2045",
+"taux": 4.22
+},
+{
+"date_valeur": "23/10/2026",
+"echeance": "19/04/2055",
+"taux": 4.4
+}
+],
+"2026-10-26": [
+{
+"date_valeur": "26/10/2026",
+"echeance": "18/01/2027",
+"taux": 2.17
+},
+{
+"date_valeur": "26/10/2026",
+"echeance": "15/02/2027",
+"taux": 2.2
+},
+{
+"date_valeur": "26/10/2026",
+"echeance": "16/08/2027",
+"taux": 2.3
+},
+{
+"date_valeur": "26/10/2026",
+"echeance": "14/02/2028",
+"taux": 2.49
+},
+{
+"date_valeur": "26/10/2026",
+"echeance": "15/04/2030",
+"taux": 2.92
+},
+{
+"date_valeur": "26/10/2026",
+"echeance": "19/04/2032",
+"taux": 3.19
+},
+{
+"date_valeur": "26/10/2026",
+"echeance": "18/06/2035",
+"taux": 3.52
+},
+{
+"date_valeur": "26/10/2026",
+"echeance": "18/07/2039",
+"taux": 3.99
+},
+{
+"date_valeur": "26/10/2026",
+"echeance": "14/08/2045",
+"taux": 4.25
+},
+{
+"date_valeur": "26/10/2026",
+"echeance": "19/04/2055",
+"taux": 4.49
+}
+],
+"2026-10-27": [
+{
+"date_valeur": "27/10/2026",
+"echeance": "18/01/2027",
+"taux": 2.17
+},
+{
+"date_valeur": "27/10/2026",
+"echeance": "15/02/2027",
+"taux": 2.2
+},
+{
+"date_valeur": "27/10/2026",
+"echeance": "16/08/2027",
+"taux": 2.323
+},
+{
+"date_valeur": "27/10/2026",
+"echeance": "14/02/2028",
+"taux": 2.47
+},
+{
+"date_valeur": "27/10/2026",
+"echeance": "15/04/2030",
+"taux": 2.92
+},
+{
+"date_valeur": "27/10/2026",
+"echeance": "19/04/2032",
+"taux": 3.19
+},
+{
+"date_valeur": "27/10/2026",
+"echeance": "18/06/2035",
+"taux": 3.52
+},
+{
+"date_valeur": "27/10/2026",
+"echeance": "18/07/2039",
+"taux": 3.99
+},
+{
+"date_valeur": "27/10/2026",
+"echeance": "14/08/2045",
+"taux": 4.25
+},
+{
+"date_valeur": "27/10/2026",
+"echeance": "19/04/2055",
+"taux": 4.49
+}
+],
+"2026-10-28": [
+{
+"date_valeur": "28/10/2026",
+"echeance": "18/01/2027",
+"taux": 2.17
+},
+{
+"date_valeur": "28/10/2026",
+"echeance": "15/02/2027",
+"taux": 2.21
+},
+{
+"date_valeur": "02/11/2026",
+"echeance": "03/05/2027",
+"taux": 2.26
+},
+{
+"date_valeur": "28/10/2026",
+"echeance": "14/02/2028",
+"taux": 2.47
+},
+{
+"date_valeur": "02/11/2026",
+"echeance": "19/03/2029",
+"taux": 2.67
+},
+{
+"date_valeur": "28/10/2026",
+"echeance": "15/04/2030",
+"taux": 2.88
+},
+{
+"date_valeur": "28/10/2026",
+"echeance": "19/04/2032",
+"taux": 3.17
+},
+{
+"date_valeur": "28/10/2026",
+"echeance": "18/06/2035",
+"taux": 3.52
+},
+{
+"date_valeur": "28/10/2026",
+"echeance": "18/07/2039",
+"taux": 4.0
+},
+{
+"date_valeur": "28/10/2026",
+"echeance": "14/08/2045",
+"taux": 4.25
+},
+{
+"date_valeur": "28/10/2026",
+"echeance": "19/04/2055",
+"taux": 4.53
+}
+],
+"2026-10-29": [
+{
+"date_valeur": "29/10/2026",
+"echeance": "18/01/2027",
+"taux": 2.16
+},
+{
+"date_valeur": "29/10/2026",
+"echeance": "15/02/2027",
+"taux": 2.2
+},
+{
+"date_valeur": "29/10/2026",
+"echeance": "16/08/2027",
+"taux": 2.31
+},
+{
+"date_valeur": "29/10/2026",
+"echeance": "20/09/2027",
+"taux": 2.33
+},
+{
+"date_valeur": "29/10/2026",
+"echeance": "14/02/2028",
+"taux": 2.47
+},
+{
+"date_valeur": "29/10/2026",
+"echeance": "15/04/2030",
+"taux": 2.86
+},
+{
+"date_valeur": "29/10/2026",
+"echeance": "19/04/2032",
+"taux": 3.16
+},
+{
+"date_valeur": "29/10/2026",
+"echeance": "18/06/2035",
+"taux": 3.5
+},
+{
+"date_valeur": "29/10/2026",
+"echeance": "18/07/2039",
+"taux": 3.98
+},
+{
+"date_valeur": "29/10/2026",
+"echeance": "14/08/2045",
+"taux": 4.23
+},
+{
+"date_valeur": "29/10/2026",
+"echeance": "19/04/2055",
+"taux": 4.52
+}
+],
+"2026-10-30": [
+{
+"date_valeur": "30/10/2026",
+"echeance": "18/01/2027",
+"taux": 2.17
+},
+{
+"date_valeur": "30/10/2026",
+"echeance": "15/02/2027",
+"taux": 2.21
+},
+{
+"date_valeur": "30/10/2026",
+"echeance": "16/08/2027",
+"taux": 2.31
+},
+{
+"date_valeur": "30/10/2026",
+"echeance": "14/02/2028",
+"taux": 2.47
+},
+{
+"date_valeur": "30/10/2026",
+"echeance": "15/04/2030",
+"taux": 2.88
+},
+{
+"date_valeur": "30/10/2026",
+"echeance": "19/04/2032",
+"taux": 3.15
+},
+{
+"date_valeur": "30/10/2026",
+"echeance": "18/06/2035",
+"taux": 3.52
+},
+{
+"date_valeur": "30/10/2026",
+"echeance": "18/07/2039",
+"taux": 4.01
+},
+{
+"date_valeur": "30/10/2026",
+"echeance": "14/08/2045",
+"taux": 4.25
+},
+{
+"date_valeur": "30/10/2026",
+"echeance": "19/04/2055",
+"taux": 4.55
+}
+],
+"2026-11-02": [
+{
+"date_valeur": "02/11/2026",
+"echeance": "18/01/2027",
+"taux": 2.17
+},
+{
+"date_valeur": "02/11/2026",
+"echeance": "15/02/2027",
+"taux": 2.2
+},
+{
+"date_valeur": "02/11/2026",
+"echeance": "16/08/2027",
+"taux": 2.32
+},
+{
+"date_valeur": "02/11/2026",
+"echeance": "14/02/2028",
+"taux": 2.49
+},
+{
+"date_valeur": "02/11/2026",
+"echeance": "15/04/2030",
+"taux": 2.89
+},
+{
+"date_valeur": "02/11/2026",
+"echeance": "19/04/2032",
+"taux": 3.2
+},
+{
+"date_valeur": "02/11/2026",
+"echeance": "18/06/2035",
+"taux": 3.59
+},
+{
+"date_valeur": "02/11/2026",
+"echeance": "18/07/2039",
+"taux": 4.08
+},
+{
+"date_valeur": "02/11/2026",
+"echeance": "14/08/2045",
+"taux": 4.28
+},
+{
+"date_valeur": "02/11/2026",
+"echeance": "19/04/2055",
+"taux": 4.55
+}
+],
+"2026-11-03": [
+{
+"date_valeur": "03/11/2026",
+"echeance": "18/01/2027",
+"taux": 2.17
+},
+{
+"date_valeur": "03/11/2026",
+"echeance": "15/02/2027",
+"taux": 2.2
+},
+{
+"date_valeur": "03/11/2026",
+"echeance": "16/08/2027",
+"taux": 2.32
+},
+{
+"date_valeur": "03/11/2026",
+"echeance": "14/02/2028",
+"taux": 2.49
+},
+{
+"date_valeur": "03/11/2026",
+"echeance": "15/04/2030",
+"taux": 2.91
+},
+{
+"date_valeur": "03/11/2026",
+"echeance": "19/04/2032",
+"taux": 3.21
+},
+{
+"date_valeur": "03/11/2026",
+"echeance": "18/06/2035",
+"taux": 3.64
+},
+{
+"date_valeur": "03/11/2026",
+"echeance": "18/07/2039",
+"taux": 4.14
+},
+{
+"date_valeur": "03/11/2026",
+"echeance": "14/08/2045",
+"taux": 4.35
+},
+{
+"date_valeur": "03/11/2026",
+"echeance": "19/04/2055",
+"taux": 4.65
+}
+],
+"2026-11-04": [
+{
+"date_valeur": "04/11/2026",
+"echeance": "18/01/2027",
+"taux": 2.17
+},
+{
+"date_valeur": "09/11/2026",
+"echeance": "08/02/2027",
+"taux": 2.19
+},
+{
+"date_valeur": "04/11/2026",
+"echeance": "16/08/2027",
+"taux": 2.32
+},
+{
+"date_valeur": "09/11/2026",
+"echeance": "18/09/2028",
+"taux": 2.7
+},
+{
+"date_valeur": "04/11/2026",
+"echeance": "15/04/2030",
+"taux": 2.9
+},
+{
+"date_valeur": "04/11/2026",
+"echeance": "19/04/2032",
+"taux": 3.19
+},
+{
+"date_valeur": "04/11/2026",
+"echeance": "18/06/2035",
+"taux": 3.6
+},
+{
+"date_valeur": "04/11/2026",
+"echeance": "18/07/2039",
+"taux": 4.12
+},
+{
+"date_valeur": "04/11/2026",
+"echeance": "14/08/2045",
+"taux": 4.35
+},
+{
+"date_valeur": "04/11/2026",
+"echeance": "19/04/2055",
+"taux": 4.6
+}
+],
+"2026-11-05": [
+{
+"date_valeur": "05/11/2026",
+"echeance": "18/01/2027",
+"taux": 2.17
+},
+{
+"date_valeur": "05/11/2026",
+"echeance": "15/02/2027",
+"taux": 2.2
+},
+{
+"date_valeur": "05/11/2026",
+"echeance": "16/08/2027",
+"taux": 2.31
+},
+{
+"date_valeur": "05/11/2026",
+"echeance": "14/02/2028",
+"taux": 2.48
+},
+{
+"date_valeur": "05/11/2026",
+"echeance": "15/04/2030",
+"taux": 2.88
+},
+{
+"date_valeur": "05/11/2026",
+"echeance": "19/04/2032",
+"taux": 3.18
+},
+{
+"date_valeur": "05/11/2026",
+"echeance": "18/06/2035",
+"taux": 3.57
+},
+{
+"date_valeur": "05/11/2026",
+"echeance": "18/07/2039",
+"taux": 4.11
+},
+{
+"date_valeur": "05/11/2026",
+"echeance": "14/08/2045",
+"taux": 4.35
+},
+{
+"date_valeur": "05/11/2026",
+"echeance": "19/04/2055",
+"taux": 4.6
+}
+],
+"2026-11-06": null,
+"2026-11-09": [
+{
+"date_valeur": "09/11/2026",
+"echeance": "18/01/2027",
+"taux": 2.17
+},
+{
+"date_valeur": "09/11/2026",
+"echeance": "15/02/2027",
+"taux": 2.2
+},
+{
+"date_valeur": "09/11/2026",
+"echeance": "16/08/2027",
+"taux": 2.32
+},
+{
+"date_valeur": "09/11/2026",
+"echeance": "14/02/2028",
+"taux": 2.45
+},
+{
+"date_valeur": "09/11/2026",
+"echeance": "15/04/2030",
+"taux": 2.84
+},
+{
+"date_valeur": "09/11/2026",
+"echeance": "19/04/2032",
+"taux": 3.16
+},
+{
+"date_valeur": "09/11/2026",
+"echeance": "18/06/2035",
+"taux": 3.55
+},
+{
+"date_valeur": "09/11/2026",
+"echeance": "18/07/2039",
+"taux": 4.05
+},
+{
+"date_valeur": "09/11/2026",
+"echeance": "14/08/2045",
+"taux": 4.35
+},
+{
+"date_valeur": "09/11/2026",
+"echeance": "19/04/2055",
+"taux": 4.6
+}
+],
+"2026-11-10": [
+{
+"date_valeur": "10/11/2026",
+"echeance": "18/01/2027",
+"taux": 2.17
+},
+{
+"date_valeur": "10/11/2026",
+"echeance": "15/02/2027",
+"taux": 2.2
+},
+{
+"date_valeur": "10/11/2026",
+"echeance": "16/08/2027",
+"taux": 2.32
+},
+{
+"date_valeur": "10/11/2026",
+"echeance": "14/02/2028",
+"taux": 2.45
+},
+{
+"date_valeur": "10/11/2026",
+"echeance": "15/04/2030",
+"taux": 2.85
+},
+{
+"date_valeur": "10/11/2026",
+"echeance": "19/04/2032",
+"taux": 3.17
+},
+{
+"date_valeur": "10/11/2026",
+"echeance": "18/06/2035",
+"taux": 3.56
+},
+{
+"date_valeur": "10/11/2026",
+"echeance": "18/07/2039",
+"taux": 4.06
+},
+{
+"date_valeur": "10/11/2026",
+"echeance": "14/08/2045",
+"taux": 4.35
+},
+{
+"date_valeur": "10/11/2026",
+"echeance": "19/04/2055",
+"taux": 4.6
+}
+],
+"2026-11-11": [
+{
+"date_valeur": "11/11/2026",
+"echeance": "18/01/2027",
+"taux": 2.17
+},
+{
+"date_valeur": "11/11/2026",
+"echeance": "15/02/2027",
+"taux": 2.2
+},
+{
+"date_valeur": "11/11/2026",
+"echeance": "16/08/2027",
+"taux": 2.31
+},
+{
+"date_valeur": "16/11/2026",
+"echeance": "18/09/2028",
+"taux": 2.72
+},
+{
+"date_valeur": "11/11/2026",
+"echeance": "15/04/2030",
+"taux": 2.84
+},
+{
+"date_valeur": "16/11/2026",
+"echeance": "11/10/2032",
+"taux": 3.28
+},
+{
+"date_valeur": "11/11/2026",
+"echeance": "18/06/2035",
+"taux": 3.54
+},
+{
+"date_valeur": "11/11/2026",
+"echeance": "18/07/2039",
+"taux": 4.07
+},
+{
+"date_valeur": "11/11/2026",
+"echeance": "14/08/2045",
+"taux": 4.35
+},
+{
+"date_valeur": "11/11/2026",
+"echeance": "19/04/2055",
+"taux": 4.6
+}
+],
+"2026-11-12": [
+{
+"date_valeur": "12/11/2026",
+"echeance": "18/01/2027",
+"taux": 2.17
+},
+{
+"date_valeur": "12/11/2026",
+"echeance": "15/02/2027",
+"taux": 2.2
+},
+{
+"date_valeur": "12/11/2026",
+"echeance": "16/08/2027",
+"taux": 2.29
+},
+{
+"date_valeur": "12/11/2026",
+"echeance": "14/02/2028",
+"taux": 2.44
+},
+{
+"date_valeur": "12/11/2026",
+"echeance": "15/04/2030",
+"taux": 2.83
+},
+{
+"date_valeur": "12/11/2026",
+"echeance": "19/04/2032",
+"taux": 3.13
+},
+{
+"date_valeur": "12/11/2026",
+"echeance": "18/06/2035",
+"taux": 3.53
+},
+{
+"date_valeur": "12/11/2026",
+"echeance": "18/07/2039",
+"taux": 4.07
+},
+{
+"date_valeur": "12/11/2026",
+"echeance": "14/08/2045",
+"taux": 4.35
+},
+{
+"date_valeur": "12/11/2026",
+"echeance": "19/04/2055",
+"taux": 4.6
+}
+],
+"2026-11-13": [
+{
+"date_valeur": "13/11/2026",
+"echeance": "18/01/2027",
+"taux": 2.17
+},
+{
+"date_valeur": "13/11/2026",
+"echeance": "15/02/2027",
+"taux": 2.19
+},
+{
+"date_valeur": "13/11/2026",
+"echeance": "16/08/2027",
+"taux": 2.26
+},
+{
+"date_valeur": "13/11/2026",
+"echeance": "14/02/2028",
+"taux": 2.43
+},
+{
+"date_valeur": "13/11/2026",
+"echeance": "15/04/2030",
+"taux": 2.83
+},
+{
+"date_valeur": "13/11/2026",
+"echeance": "19/04/2032",
+"taux": 3.13
+},
+{
+"date_valeur": "13/11/2026",
+"echeance": "18/06/2035",
+"taux": 3.53
+},
+{
+"date_valeur": "13/11/2026",
+"echeance": "18/07/2039",
+"taux": 4.07
+},
+{
+"date_valeur": "13/11/2026",
+"echeance": "14/08/2045",
+"taux": 4.35
+},
+{
+"date_valeur": "13/11/2026",
+"echeance": "19/04/2055",
+"taux": 4.6
+}
+],
+"2026-11-16": [
+{
+"date_valeur": "16/11/2026",
+"echeance": "18/01/2027",
+"taux": 2.17
+},
+{
+"date_valeur": "16/11/2026",
+"echeance": "15/02/2027",
+"taux": 2.19
+},
+{
+"date_valeur": "16/11/2026",
+"echeance": "16/08/2027",
+"taux": 2.26
+},
+{
+"date_valeur": "16/11/2026",
+"echeance": "14/02/2028",
+"taux": 2.43
+},
+{
+"date_valeur": "16/11/2026",
+"echeance": "15/04/2030",
+"taux": 2.82
+},
+{
+"date_valeur": "16/11/2026",
+"echeance": "19/04/2032",
+"taux": 3.12
+},
+{
+"date_valeur": "16/11/2026",
+"echeance": "18/06/2035",
+"taux": 3.52
+},
+{
+"date_valeur": "16/11/2026",
+"echeance": "18/07/2039",
+"taux": 4.06
+},
+{
+"date_valeur": "16/11/2026",
+"echeance": "14/08/2045",
+"taux": 4.35
+},
+{
+"date_valeur": "16/11/2026",
+"echeance": "19/04/2055",
+"taux": 4.57
+}
+],
+"2026-11-17": [
+{
+"date_valeur": "17/11/2026",
+"echeance": "18/01/2027",
+"taux": 2.17
+},
+{
+"date_valeur": "17/11/2026",
+"echeance": "15/03/2027",
+"taux": 2.2
+},
+{
+"date_valeur": "17/11/2026",
+"echeance": "16/08/2027",
+"taux": 2.26
+},
+{
+"date_valeur": "17/11/2026",
+"echeance": "14/02/2028",
+"taux": 2.45
+},
+{
+"date_valeur": "17/11/2026",
+"echeance": "15/04/2030",
+"taux": 2.82
+},
+{
+"date_valeur": "17/11/2026",
+"echeance": "19/04/2032",
+"taux": 3.12
+},
+{
+"date_valeur": "17/11/2026",
+"echeance": "18/06/2035",
+"taux": 3.52
+},
+{
+"date_valeur": "17/11/2026",
+"echeance": "18/07/2039",
+"taux": 4.06
+},
+{
+"date_valeur": "17/11/2026",
+"echeance": "14/08/2045",
+"taux": 4.35
+},
+{
+"date_valeur": "17/11/2026",
+"echeance": "19/04/2055",
+"taux": 4.57
+}
+],
+"2026-11-18": null,
+"2026-11-19": [
+{
+"date_valeur": "19/11/2026",
+"echeance": "18/01/2027",
+"taux": 2.17
+},
+{
+"date_valeur": "23/11/2026",
+"echeance": "22/02/2027",
+"taux": 2.18
+},
+{
+"date_valeur": "23/11/2026",
+"echeance": "22/11/2027",
+"taux": 2.41
+},
+{
+"date_valeur": "19/11/2026",
+"echeance": "14/02/2028",
+"taux": 2.47
+},
+{
+"date_valeur": "23/11/2026",
+"echeance": "19/03/2029",
+"taux": 2.67
+},
+{
+"date_valeur": "19/11/2026",
+"echeance": "19/04/2032",
+"taux": 3.12
+},
+{
+"date_valeur": "19/11/2026",
+"echeance": "18/06/2035",
+"taux": 3.52
+},
+{
+"date_valeur": "19/11/2026",
+"echeance": "18/07/2039",
+"taux": 4.06
+},
+{
+"date_valeur": "19/11/2026",
+"echeance": "14/08/2045",
+"taux": 4.35
+},
+{
+"date_valeur": "19/11/2026",
+"echeance": "19/04/2055",
+"taux": 4.6
+}
+],
+"2026-11-20": [
+{
+"date_valeur": "20/11/2026",
+"echeance": "18/01/2027",
+"taux": 2.17
+},
+{
+"date_valeur": "20/11/2026",
+"echeance": "15/03/2027",
+"taux": 2.2
+},
+{
+"date_valeur": "20/11/2026",
+"echeance": "16/08/2027",
+"taux": 2.26
+},
+{
+"date_valeur": "20/11/2026",
+"echeance": "14/02/2028",
+"taux": 2.46
+},
+{
+"date_valeur": "20/11/2026",
+"echeance": "15/04/2030",
+"taux": 2.82
+},
+{
+"date_valeur": "20/11/2026",
+"echeance": "19/04/2032",
+"taux": 3.12
+},
+{
+"date_valeur": "20/11/2026",
+"echeance": "18/06/2035",
+"taux": 3.52
+},
+{
+"date_valeur": "20/11/2026",
+"echeance": "18/07/2039",
+"taux": 4.02
+},
+{
+"date_valeur": "20/11/2026",
+"echeance": "14/08/2045",
+"taux": 4.32
+},
+{
+"date_valeur": "20/11/2026",
+"echeance": "19/04/2055",
+"taux": 4.56
+}
+],
+"2026-11-23": [
+{
+"date_valeur": "23/11/2026",
+"echeance": "18/01/2027",
+"taux": 2.17
+},
+{
+"date_valeur": "23/11/2026",
+"echeance": "15/03/2027",
+"taux": 2.2
+},
+{
+"date_valeur": "23/11/2026",
+"echeance": "16/08/2027",
+"taux": 2.26
+},
+{
+"date_valeur": "23/11/2026",
+"echeance": "14/02/2028",
+"taux": 2.46
+},
+{
+"date_valeur": "23/11/2026",
+"echeance": "15/04/2030",
+"taux": 2.82
+},
+{
+"date_valeur": "23/11/2026",
+"echeance": "19/04/2032",
+"taux": 3.12
+},
+{
+"date_valeur": "23/11/2026",
+"echeance": "18/06/2035",
+"taux": 3.51
+},
+{
+"date_valeur": "23/11/2026",
+"echeance": "18/07/2039",
+"taux": 4.05
+},
+{
+"date_valeur": "23/11/2026",
+"echeance": "14/08/2045",
+"taux": 4.35
+},
+{
+"date_valeur": "23/11/2026",
+"echeance": "19/04/2055",
+"taux": 4.57
+}
+],
+"2026-11-24": [
+{
+"date_valeur": "24/11/2026",
+"echeance": "18/01/2027",
+"taux": 2.17
+},
+{
+"date_valeur": "24/11/2026",
+"echeance": "15/03/2027",
+"taux": 2.2
+},
+{
+"date_valeur": "24/11/2026",
+"echeance": "16/08/2027",
+"taux": 2.26
+},
+{
+"date_valeur": "24/11/2026",
+"echeance": "14/02/2028",
+"taux": 2.46
+},
+{
+"date_valeur": "24/11/2026",
+"echeance": "15/04/2030",
+"taux": 2.82
+},
+{
+"date_valeur": "24/11/2026",
+"echeance": "19/04/2032",
+"taux": 3.12
+},
+{
+"date_valeur": "24/11/2026",
+"echeance": "18/06/2035",
+"taux": 3.54
+},
+{
+"date_valeur": "24/11/2026",
+"echeance": "18/07/2039",
+"taux": 4.06
+},
+{
+"date_valeur": "24/11/2026",
+"echeance": "14/08/2045",
+"taux": 4.35
+},
+{
+"date_valeur": "24/11/2026",
+"echeance": "19/04/2055",
+"taux": 4.58
+}
+],
+"2026-11-25": [
+{
+"date_valeur": "25/11/2026",
+"echeance": "18/01/2027",
+"taux": 2.17
+},
+{
+"date_valeur": "25/11/2026",
+"echeance": "15/03/2027",
+"taux": 2.2
+},
+{
+"date_valeur": "25/11/2026",
+"echeance": "16/08/2027",
+"taux": 2.26
+},
+{
+"date_valeur": "25/11/2026",
+"echeance": "14/02/2028",
+"taux": 2.46
+},
+{
+"date_valeur": "30/11/2026",
+"echeance": "19/03/2029",
+"taux": 2.7
+},
+{
+"date_valeur": "25/11/2026",
+"echeance": "19/04/2032",
+"taux": 3.12
+},
+{
+"date_valeur": "25/11/2026",
+"echeance": "18/06/2035",
+"taux": 3.54
+},
+{
+"date_valeur": "25/11/2026",
+"echeance": "18/07/2039",
+"taux": 4.07
+},
+{
+"date_valeur": "25/11/2026",
+"echeance": "14/08/2045",
+"taux": 4.35
+},
+{
+"date_valeur": "25/11/2026",
+"echeance": "19/04/2055",
+"taux": 4.58
+}
+],
+"2026-11-26": [
+{
+"date_valeur": "26/11/2026",
+"echeance": "18/01/2027",
+"taux": 2.17
+},
+{
+"date_valeur": "26/11/2026",
+"echeance": "15/03/2027",
+"taux": 2.2
+},
+{
+"date_valeur": "26/11/2026",
+"echeance": "16/08/2027",
+"taux": 2.26
+},
+{
+"date_valeur": "26/11/2026",
+"echeance": "14/02/2028",
+"taux": 2.46
+},
+{
+"date_valeur": "26/11/2026",
+"echeance": "15/04/2030",
+"taux": 2.83
+},
+{
+"date_valeur": "26/11/2026",
+"echeance": "19/04/2032",
+"taux": 3.16
+},
+{
+"date_valeur": "26/11/2026",
+"echeance": "18/06/2035",
+"taux": 3.56
+},
+{
+"date_valeur": "26/11/2026",
+"echeance": "18/07/2039",
+"taux": 4.07
+},
+{
+"date_valeur": "26/11/2026",
+"echeance": "14/08/2045",
+"taux": 4.33
+},
+{
+"date_valeur": "26/11/2026",
+"echeance": "19/04/2055",
+"taux": 4.53
+}
+],
+"2026-11-27": [
+{
+"date_valeur": "01/12/2026",
+"echeance": "15/02/2027",
+"taux": 2.17
+},
+{
+"date_valeur": "01/12/2026",
+"echeance": "15/03/2027",
+"taux": 2.19
+},
+{
+"date_valeur": "27/11/2026",
+"echeance": "16/08/2027",
+"taux": 2.26
+},
+{
+"date_valeur": "27/11/2026",
+"echeance": "14/02/2028",
+"taux": 2.48
+},
+{
+"date_valeur": "27/11/2026",
+"echeance": "15/04/2030",
+"taux": 2.86
+},
+{
+"date_valeur": "27/11/2026",
+"echeance": "19/04/2032",
+"taux": 3.16
+},
+{
+"date_valeur": "01/12/2026",
+"echeance": "11/10/2032",
+"taux": 3.28
+},
+{
+"date_valeur": "27/11/2026",
+"echeance": "18/06/2035",
+"taux": 3.59
+},
+{
+"date_valeur": "27/11/2026",
+"echeance": "18/07/2039",
+"taux": 4.07
+},
+{
+"date_valeur": "27/11/2026",
+"echeance": "14/08/2045",
+"taux": 4.34
+},
+{
+"date_valeur": "27/11/2026",
+"echeance": "19/04/2055",
+"taux": 4.56
+}
+],
+"2026-11-30": [
+{
+"date_valeur": "30/11/2026",
+"echeance": "18/01/2027",
+"taux": 2.17
+},
+{
+"date_valeur": "30/11/2026",
+"echeance": "15/03/2027",
+"taux": 2.2
+},
+{
+"date_valeur": "30/11/2026",
+"echeance": "16/08/2027",
+"taux": 2.26
+},
+{
+"date_valeur": "30/11/2026",
+"echeance": "14/02/2028",
+"taux": 2.48
+},
+{
+"date_valeur": "30/11/2026",
+"echeance": "15/04/2030",
+"taux": 2.86
+},
+{
+"date_valeur": "30/11/2026",
+"echeance": "19/04/2032",
+"taux": 3.16
+},
+{
+"date_valeur": "30/11/2026",
+"echeance": "18/06/2035",
+"taux": 3.58
+},
+{
+"date_valeur": "30/11/2026",
+"echeance": "18/07/2039",
+"taux": 4.08
+},
+{
+"date_valeur": "30/11/2026",
+"echeance": "14/08/2045",
+"taux": 4.35
+},
+{
+"date_valeur": "30/11/2026",
+"echeance": "19/04/2055",
+"taux": 4.58
+}
+],
+"2026-12-01": null
+}
+}
