@@ -798,13 +798,13 @@ HTML = r"""<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BMCE Capital IP</title>
+<title>BMCE Capital Markets IP</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300294D'/%3E%3Ctext x='16' y='21' font-family='Arial,sans-serif' font-size='14' font-weight='bold' fill='white' text-anchor='middle'%3EIP%3C/text%3E%3C/svg%3E">
 <meta name="theme-color" content="#00294D">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
-<meta name="description" content="BMCE Capital IP, an internship research project tracking the inputs behind Bank Al-Maghrib's monetary policy decisions. Not an official BMCE Capital publication.">
+<meta name="description" content="BMCE Capital Markets IP, an internship project on the rates desk: morning note, curve and rich/cheap, Treasury auctions, bond pricer, and a model of Bank Al-Maghrib's rate decisions. Not an official BMCE Capital publication.">
 <style>
   :root{
     --bg:#F3F6FA; --panel:#FFFFFF; --ink:#00294D; --muted:#5E7189; --line:#DCE4EC;
@@ -1067,7 +1067,50 @@ HTML = r"""<!doctype html>
 
   /* Pages */
   .page{ max-width:1000px; }
-  #mission{ max-width:none; }
+  #mission, #model{ max-width:none; }
+  /* Sous-navigation (Outils, Modele de prevision) */
+  .subnav:empty{ display:none; }
+  .subnav{ max-width:1000px; margin:0 0 34px; }
+  .subnav-seg{ display:inline-flex; flex-wrap:wrap; }
+  #model .subnav-seg{ margin:0 0 40px; }
+  /* Accueil */
+  .land-kick{ font-size:14px; font-weight:650; color:rgba(255,255,255,.7); margin:0 0 18px; }
+  .land-h{ max-width:12ch; }
+  .land-lead{ font-size:clamp(18px,2vw,24px); line-height:1.45; letter-spacing:-.012em; max-width:44ch; margin:0 0 36px; color:rgba(255,255,255,.88); }
+  .land-live{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin:0 0 34px; }
+  .land-stat{ border-top:1px solid rgba(255,255,255,.22); padding-top:12px; display:flex; flex-direction:column; gap:4px; }
+  .land-stat span{ font-size:13px; color:rgba(255,255,255,.66); }
+  .land-stat b{ font-family:var(--display); font-size:clamp(24px,2.6vw,34px); font-weight:740; letter-spacing:-.03em; font-variant-numeric:tabular-nums; }
+  .land-stat small{ font-size:12.5px; color:rgba(255,255,255,.55); }
+  .hero .land-cta{ background:#FFFFFF; color:#00294D; margin:0; }
+  .land-cards{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin:0 0 48px; }
+  .land-card{ display:flex; flex-direction:column; gap:10px; background:var(--panel); border:1px solid var(--line); border-radius:26px; padding:26px 26px 22px; color:var(--ink); text-decoration:none; transition:border-color .2s, transform .25s; }
+  .land-card:hover{ border-color:var(--ink); transform:translateY(-2px); }
+  .land-num{ font-size:13px; font-weight:700; color:var(--muted); font-variant-numeric:tabular-nums; }
+  .land-card b{ font-family:var(--display); font-size:24px; font-weight:740; letter-spacing:-.03em; line-height:1.1; }
+  .land-card p{ margin:0; font-size:15px; line-height:1.55; color:var(--muted); }
+  .land-card ul{ margin:4px 0 6px; padding-left:18px; font-size:14.5px; line-height:1.7; }
+  .land-go{ margin-top:auto; font-weight:700; font-size:14.5px; color:var(--accent); }
+  .land-go::after{ content:" \2192"; }
+  @media (max-width:900px){ .land-cards{ grid-template-columns:1fr; } .land-live{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  /* Methodologie */
+  .mt-list{ display:flex; flex-direction:column; gap:18px; margin:0 0 18px; }
+  .mt-card{ background:var(--panel); border:1px solid var(--line); border-radius:26px; padding:26px 30px; }
+  .mt-card + .pr-sec{ margin-top:40px; }
+  .mt-hd{ display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin:0 0 8px; }
+  .mt-hd h3{ font-family:var(--display); font-size:clamp(22px,2.4vw,30px); font-weight:740; letter-spacing:-.03em; margin:0; flex:1 1 auto; }
+  .mt-what{ font-size:16px; line-height:1.6; margin:0 0 18px; max-width:72ch; }
+  .mt-grid{ display:grid; grid-template-columns:1.25fr 1fr; gap:30px; }
+  .mt-lab{ font-size:12.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin:0 0 8px; }
+  .mt-grid ul + .mt-lab{ margin-top:18px; }
+  .mt-card ul{ margin:0; padding-left:18px; } .mt-card li{ font-size:14.5px; line-height:1.65; margin:0 0 6px; }
+  .mt-up{ font-size:14.5px; line-height:1.6; margin:0; }
+  .mt-card a{ color:var(--accent); }
+  .mt-det summary{ cursor:pointer; font-weight:650; color:var(--accent); }
+  .mt-det ul{ margin-top:8px; }
+  .mt-docs{ display:flex; flex-direction:column; gap:12px; }
+  .mt-docs .m-doc{ margin:0; }
+  @media (max-width:820px){ .mt-grid{ grid-template-columns:1fr; gap:18px; } .mt-card{ padding:22px 20px; } }
   .m-rest{ max-width:1000px; }
   .page .m-kicker{ text-transform:none; letter-spacing:0; font-size:14px; font-weight:600; color:var(--muted);
           display:flex; align-items:center; gap:9px; margin:0 0 16px; }
@@ -1141,9 +1184,9 @@ HTML = r"""<!doctype html>
   .topbar{ position:absolute; top:0; left:0; right:0; z-index:20; pointer-events:none; }
   .topbar-in{ max-width:1240px; margin:0 auto; padding:26px clamp(18px,4vw,56px) 0; display:flex; align-items:center; justify-content:space-between; gap:16px; }
   .logo{ display:block; width:186px; height:33px; background:var(--logo-dark) left center/contain no-repeat; pointer-events:auto; }
-  body[data-view="mission"] .logo{ background-image:var(--logo-white); }
+  body[data-view="mission"] .logo, body[data-view="model"] .logo{ background-image:var(--logo-white); }
   .top-tag{ font-size:13px; font-weight:700; color:var(--muted); pointer-events:auto; }
-  body[data-view="mission"] .top-tag{ color:rgba(255,255,255,.72); }
+  body[data-view="mission"] .top-tag, body[data-view="model"] .top-tag{ color:rgba(255,255,255,.72); }
   @media (prefers-color-scheme: dark){ .logo{ background-image:var(--logo-white); } }
   #dock .langtoggle button.on{ background:var(--blue); color:#fff; }
   #dock{ box-shadow:0 0 0 1px rgba(255,255,255,.18), 0 20px 56px rgba(0,0,0,.30); }
@@ -1265,6 +1308,7 @@ HTML = r"""<!doctype html>
     <div id="ix-body"></div>
   </div>
   <main>
+    <div id="subnav" class="subnav"></div>
     <div class="head" id="head">
       <div>
         <h2 id="title"></h2>
@@ -1283,6 +1327,8 @@ HTML = r"""<!doctype html>
       <p id="def-text"></p>
     </div>
     <section id="mission" class="page"></section>
+    <section id="model" class="page"></section>
+    <section id="method" class="page"></section>
     <section id="supervisor" class="page"></section>
     <section id="recruiters" class="page"></section>
     <section id="correlation" class="page"></section>
@@ -1335,6 +1381,7 @@ const THEORY_FR = __THEORY_FR__;
 const THEORY_EN = __THEORY_EN__;
 const CURVE = __CURVE__;
 const DESK = __DESK__;
+const TRESOR = __TRESOR__;
 /*__PRICER__*/
 /*__DESK_JS__*/
 function C(){ return LANG==="en" ? CORR_EN : CORR_FR; }
@@ -1351,7 +1398,10 @@ const CMP_COLOR = "#8b5cf6";
 const UI = {
   sidebarSub: {fr:"Les inputs de la décision de Bank Al-Maghrib · définitions, statistiques et analyse des mouvements",
                en:"The inputs behind Bank Al-Maghrib's rate decision · definitions, statistics and analysis of the moves"},
-  navHome: {fr:"La démarche", en:"The approach"},
+  navHome: {fr:"Accueil", en:"Home"},
+  navTools: {fr:"Outils", en:"Tools"},
+  navModel: {fr:"Modèle de prévision", en:"Forecast model"},
+  navMethod: {fr:"Méthodologie", en:"Methodology"},
   navSupervisor: {fr:"Stage", en:"Internship"},
   navRecruiters: {fr:"Recrutement", en:"Recruiting"},
   navCorrelation: {fr:"Analyse de corrélation", en:"Correlation analysis"},
@@ -1359,7 +1409,7 @@ const UI = {
   navIndex: {fr:"Indicateurs", en:"Indicators"},
   navPricer: {fr:"Pricer obligataire", en:"Bond pricer"},
   navDesk: {fr:"Desk taux", en:"Rates desk"},
-  topTag: {fr:"Projet de recherche de stage", en:"Internship research project"},
+  topTag: {fr:"Projet de stage, desk taux", en:"Internship project, rates desk"},
   searchPh: {fr:"Chercher un indicateur", en:"Search an indicator"},
   closeTitle: {fr:"Fermer", en:"Close"},
   prevTitle: {fr:"Indicateur précédent", en:"Previous indicator"},
@@ -1678,13 +1728,11 @@ function buildNav(){
   const dock=document.getElementById("dock-items"); dock.innerHTML="";
   const add=(id,cls,label,fn,title)=>{ const b=document.createElement("button"); b.id=id; if(cls) b.className=cls;
     b.textContent=label; if(title) b.title=title; b.onclick=fn; dock.appendChild(b); };
-  add("nav-home","mark","BMCE Capital IP",()=>selectMission(),t("navHome"));
-  add("nav-index","",t("navIndex"),()=>openIndex());
-  add("nav-pricer","",t("navPricer"),()=>selectPricer());
-  add("nav-desk","",t("navDesk"),()=>selectDesk());
-  document.getElementById("nav-home").innerHTML='<span class="mk-l">BMCE Capital </span>IP';
-  add("nav-correlation","",t("navCorrelation"),()=>selectCorrelation());
-  add("nav-theory","",t("navTheory"),()=>selectTheory());
+  add("nav-home","mark","BMCE Capital Markets IP",()=>selectMission(),t("navHome"));
+  document.getElementById("nav-home").innerHTML='<span class="mk-l">BMCE Capital Markets </span>IP';
+  add("nav-tools","",t("navTools"),()=>selectDesk("note"));
+  add("nav-model","",t("navModel"),()=>selectModel());
+  add("nav-method","",t("navMethod"),()=>selectMethod());
   add("nav-supervisor","",t("navSupervisor"),()=>selectSupervisor());
   add("nav-recruiters","",t("navRecruiters"),()=>selectRecruiters());
   const body=document.getElementById("ix-body"); body.innerHTML=""; IX_ORDER.length=0; let n=0;
@@ -1731,19 +1779,14 @@ function stepSeries(d){
 }
 function syncNav(){
   document.querySelectorAll("#ix-body .ix-item").forEach(b=>b.classList.toggle("active", b.dataset.id===state.id && state.view==="series"));
-  const map={mission:"nav-home", supervisor:"nav-supervisor", recruiters:"nav-recruiters", correlation:"nav-correlation", theory:"nav-theory", pricer:"nav-pricer", desk:"nav-desk", series:"nav-index"};
-  for(const v in map){ const el=document.getElementById(map[v]); if(el) el.classList.toggle("active", state.view===v); }
+  document.querySelectorAll("#dock-items button").forEach(b=>b.classList.toggle("active", b.id===NAV_GROUP[state.view]));
+  renderSubnav();
 }
 function showView(view){   // "mission" | "supervisor" | "recruiters" | "correlation" | "theory" | "series"
   closeIndex();
   document.body.dataset.view=view;
-  document.getElementById("mission").style.display = view==="mission"?"block":"none";
-  document.getElementById("supervisor").style.display = view==="supervisor"?"block":"none";
-  document.getElementById("recruiters").style.display = view==="recruiters"?"block":"none";
-  document.getElementById("correlation").style.display = view==="correlation"?"block":"none";
-  document.getElementById("theory").style.display = view==="theory"?"block":"none";
-  document.getElementById("pricer").style.display = view==="pricer"?"block":"none";
-  document.getElementById("desk").style.display = view==="desk"?"block":"none";
+  for(const p of ["mission","model","method","supervisor","recruiters","correlation","theory","pricer","desk"])
+    document.getElementById(p).style.display = view===p?"block":"none";
   for(const el of ["head","definition","controls","cmpbar","card","stats-hd","stats","statstable","ana-hd","analysis","foot"])
     document.getElementById(el).style.display = view==="series"?"":"none";
   window.scrollTo(0,0);
@@ -1755,11 +1798,13 @@ function clearHead(){
 }
 function selectSeries(id, source){ state.id=id; state.source=source; state.view="series"; ANIM=true; syncNav(); refresh(); }
 function selectMission(){ state.view="mission"; syncNav(); clearHead(); renderMission(); showView("mission"); }
+function selectModel(){ state.view="model"; syncNav(); clearHead(); renderModel(); showView("model"); }
+function selectMethod(){ state.view="method"; syncNav(); clearHead(); renderMethod(); showView("method"); }
 function selectSupervisor(){ state.view="supervisor"; syncNav(); clearHead(); renderSupervisor(); showView("supervisor"); }
 function selectRecruiters(){ state.view="recruiters"; syncNav(); clearHead(); renderRecruiters(); showView("recruiters"); }
 function selectCorrelation(){ state.view="correlation"; syncNav(); clearHead(); renderCorrelation(); showView("correlation"); }
 function selectPricer(){ state.view="pricer"; syncNav(); clearHead(); renderPricer(); showView("pricer"); }
-function selectDesk(){ state.view="desk"; syncNav(); clearHead(); renderDesk(); showView("desk"); }
+function selectDesk(tab){ if(tab) DKS.tab=tab; state.view="desk"; syncNav(); clearHead(); renderDesk(); showView("desk"); }
 function selectTheory(){ state.view="theory"; syncNav(); clearHead(); renderTheory(); showView("theory"); const m=document.querySelector("main"); if(m) m.scrollTop=0; }
 // Granularites autorisees selon la frequence NATIVE de la serie
 const FREQ_GRANS = { M:["M","Q","Y"], Q:["Q","Y"], A:["Y"] };
@@ -1933,7 +1978,7 @@ function initHero(){
   wrap.addEventListener("pointermove",ev=>{ if(busy) return; const r=wrap.getBoundingClientRect(); const f=Math.max(0,Math.min(1,(ev.clientX-r.left)/r.width)); show(Math.round(f*(n-1))); });
   wrap.addEventListener("pointerleave",()=>{ if(!busy) rest(); });
 }
-function renderMission(){
+function renderModel(){
   const fr = LANG!=="en";
   const body = fr ? `
       <div class="m-steps">
@@ -1960,7 +2005,7 @@ function renderMission(){
           <li><b>Construit avec l'IA comme coach.</b> Ce site (recherche de sources, code, mise en forme) est réalisé avec l'aide de Claude, utilisé comme coach et facilitateur technique. Je n'aurais pas pu construire seul la partie technique. Les choix de fond, eux, restent les miens : quels inputs, quelles sources, quelles limites signaler.</li>
         </ul>
       </div>
-      <p class="m-hint">Ouvre l'index des indicateurs (bouton en bas) pour voir la définition, ses statistiques et l'analyse de ses mouvements.</p>` : `
+      <p class="m-hint">Ouvre l'onglet « Indicateurs (inputs) » ci-dessus pour voir chaque série : sa définition, ses statistiques et l'analyse de ses mouvements.</p>` : `
       <div class="m-steps">
         <div class="m-step"><span class="m-num">01</span><b>Choose the inputs</b><p>Select the indicators that genuinely weigh on the decision: those that cause or anticipate inflation two years out, and the external channels that drive it in Morocco.</p></div>
         <div class="m-step"><span class="m-num">02</span><b>Source the data</b><p>Source every input from primary data. The scope follows Bank Al-Maghrib's <b>Information Framework</b>, the official document listing the sources the Bank uses to build its forecasts.</p></div>
@@ -1985,28 +2030,256 @@ function renderMission(){
           <li><b>Built with AI as a coach.</b> This site (sourcing, code, formatting) is made with the help of Claude, used as a coach and technical facilitator. I could not have built the technical side on my own. The substantive choices remain mine: which inputs, which sources, which limitations to flag.</li>
         </ul>
       </div>
-      <p class="m-hint">Open the indicators index (button below) to see its definition, statistics and the analysis of its moves.</p>`;
-  document.getElementById("mission").innerHTML = heroHtml() + '<div class="m-rest">' + pageShell(
+      <p class="m-hint">Open the "Indicators (inputs)" tab above to see every series: its definition, statistics and the analysis of its moves.</p>`;
+  document.getElementById("model").innerHTML = heroHtml() + '<div class="m-rest">' + subnavHtml() + pageShell(
     fr?"L'exercice":"The exercise",
     fr?"Les inputs de la décision de politique monétaire de Bank Al-Maghrib":"The inputs behind Bank Al-Maghrib's monetary policy decision",
     fr?"Construire la base de données qui alimente un modèle d'anticipation des décisions de taux de BAM (hausse, baisse ou statu quo). Trois étapes.":"Building the database that feeds a model anticipating BAM's rate decisions (hike, cut or hold). Three steps.",
     body) + '</div>';
   initHero();
 }
+/* ---------- navigation : 4 espaces (accueil, outils, modele, methodologie) + sous-navigation ---------- */
+const NAV_GROUP={mission:"nav-home", desk:"nav-tools", pricer:"nav-tools", model:"nav-model", series:"nav-model", correlation:"nav-model", theory:"nav-model", method:"nav-method", supervisor:"nav-supervisor", recruiters:"nav-recruiters"};
+function subnavItems(){
+  const fr=LANG!=="en", g=NAV_GROUP[state.view];
+  if(g==="nav-tools") return [["note",fr?"Note du matin":"Morning note"],["curve",fr?"Courbe & rich/cheap":"Curve & rich/cheap"],["auctions",fr?"Adjudications":"Auctions"],["pricer",fr?"Pricer obligataire":"Bond pricer"]]
+    .map(([k,l])=>[k,l, state.view==="pricer" ? k==="pricer" : DKS.tab===k]);
+  if(g==="nav-model") return [["model",fr?"Vue d'ensemble":"Overview"],["series",fr?"Indicateurs (inputs)":"Indicators (inputs)"],["correlation",fr?"Analyse de corrélation":"Correlation analysis"],["theory",fr?"Théorie du modèle":"Model theory"]]
+    .map(([k,l])=>[k,l, state.view===k]);
+  return [];
+}
+function subnavHtml(){
+  const it=subnavItems(); if(!it.length) return "";
+  return `<div class="seg subnav-seg">${it.map(([k,l,on])=>`<button type="button" data-sn="${k}" class="${on?"on":""}">${l}</button>`).join("")}</div>`;
+}
+function renderSubnav(){
+  // sur la vue d'ensemble du modele, la sous-navigation est placee dans la page, sous le hero
+  document.getElementById("subnav").innerHTML = state.view==="model" ? "" : subnavHtml();
+}
+function goSub(k){
+  if(k==="pricer") selectPricer();
+  else if(k==="note"||k==="curve"||k==="auctions") selectDesk(k);
+  else if(k==="model") selectModel();
+  else if(k==="series") openIndex();
+  else if(k==="correlation") selectCorrelation();
+  else if(k==="theory") selectTheory();
+}
+
+/* ---------- page d'accueil ---------- */
+function renderMission(){
+  const fr=LANG!=="en";
+  let live="";
+  if(typeof DESK!=="undefined" && DESK){
+    const t10=DESK.tenors.find(x=>x.key==="10y"), mo=DESK.monia[DESK.monia.length-1], nx=(DESK.meetings||[]).find(m=>m>=DESK.built);
+    const cell=(k,v,s)=>`<div class="land-stat"><span>${k}</span><b>${v}</b><small>${s}</small></div>`;
+    live=`<div class="land-live">`
+      +(t10&&t10.level!=null?cell(fr?"Bon du Trésor 10 ans":"10y Treasury bond", prPct(t10.level), (fr?"courbe BAM du ":"BAM curve of ")+dkDate(DESK.asof)):"")
+      +(mo?cell("MONIA", dkPctNum(mo.monia), (fr?"séance du ":"session of ")+dkDate(mo.date)):"")
+      +cell(fr?"Taux directeur":"Policy rate", dkPctNum(DESK.policy.rate,2), fr?"Bank Al-Maghrib":"Bank Al-Maghrib")
+      +(nx?cell(fr?"Prochain Conseil":"Next Council", dkDate(nx), "Bank Al-Maghrib"):"")
+      +`</div>`;
+  }
+  const card=(num,title,desc,items,fn,cta)=>`<a class="land-card" href="#" onclick="${fn};return false;"><span class="land-num">${num}</span><b>${title}</b><p>${desc}</p><ul>${items.map(i=>`<li>${i}</li>`).join("")}</ul><span class="land-go">${cta}</span></a>`;
+  const cards = fr ? [
+    card("01","Outils pour le desk taux","Recalculés automatiquement chaque matin à partir des publications de Bank Al-Maghrib.",
+      ["Note du matin","Courbe BAM et analyse rich/cheap","Adjudications du Trésor","Pricer obligataire (formules AMMC)"],"selectDesk('note')","Ouvrir les outils"),
+    card("02","Modèle de prévision","Anticiper les décisions de taux de Bank Al-Maghrib : hausse, baisse ou statu quo.",
+      ["Les indicateurs (inputs) et leurs sources","L'analyse de corrélation avec les décisions passées","La théorie du modèle, expliquée depuis zéro"],"selectModel()","Ouvrir le modèle"),
+    card("03","Méthodologie","Comment chaque outil est construit, d'où vient chaque chiffre et comment il est vérifié.",
+      ["Le catalogue des outils","Les documents sources à télécharger","Les liens vers chaque publication utilisée"],"selectMethod()","Lire la méthodologie")
+  ] : [
+    card("01","Tools for the rates desk","Recomputed automatically every morning from Bank Al-Maghrib's publications.",
+      ["Morning note","BAM curve and rich/cheap analysis","Treasury auctions","Bond pricer (AMMC formulas)"],"selectDesk('note')","Open the tools"),
+    card("02","Forecast model","Anticipating Bank Al-Maghrib's rate decisions: hike, cut or hold.",
+      ["The indicators (inputs) and their sources","Correlation analysis against past decisions","The model's theory, explained from scratch"],"selectModel()","Open the model"),
+    card("03","Methodology","How each tool is built, where every number comes from and how it is checked.",
+      ["The tool catalogue","Source documents to download","Links to every publication used"],"selectMethod()","Read the methodology")
+  ];
+  document.getElementById("mission").innerHTML = `<section class="hero land"><div class="hero-in">
+      <div class="land-kick">${fr?"Projet de stage, desk taux de BMCE Capital Markets":"Internship project, rates desk at BMCE Capital Markets"}</div>
+      <h1 class="hero-h land-h">BMCE Capital Markets IP</h1>
+      <p class="land-lead">${fr?"Des outils exacts et automatiques pour aider le desk taux au quotidien, et un modèle pour anticiper les décisions de Bank Al-Maghrib.":"Exact, automatic tools to help the rates desk day to day, and a model to anticipate Bank Al-Maghrib's decisions."}</p>
+      ${live}
+      <button class="m-cta land-cta" onclick="selectDesk('note')">${fr?"Lire la note du matin":"Read the morning note"}</button>
+      <p class="hero-disc">${fr?"Projet réalisé dans le cadre d'un stage chez BMCE Capital Markets. Ce n'est pas une publication officielle de BMCE Capital ; les analyses engagent leur seul auteur.":"Project carried out during an internship at BMCE Capital Markets. This is not an official BMCE Capital publication; the analysis is the author's own."}</p>
+    </div></section>
+    <div class="m-rest page-in">
+      <div class="land-cards">${cards.join("")}</div>
+      <div class="m-notes"><div class="m-notes-hd">${fr?"Le projet":"The project"}</div><ul>${(fr?[
+        "Réalisé par Marwane Benaddi (EDHEC Business School, BBA3) pendant son stage sur le desk taux de BMCE Capital Markets.",
+        "Objectif : aider le desk au maximum, avec des chiffres exacts, vérifiés automatiquement et mis à jour sans saisie manuelle.",
+        "Construit avec l'aide de Claude (IA), utilisé comme coach et facilitateur technique. Les choix de fond, la vérification des chiffres et l'usage sur le desk restent les miens."
+      ]:[
+        "Built by Marwane Benaddi (EDHEC Business School, BBA3) during his internship on the rates desk at BMCE Capital Markets.",
+        "Goal: help the desk as much as possible, with exact numbers, checked automatically and updated with no manual input.",
+        "Built with the help of Claude (AI), used as a coach and technical facilitator. The substantive choices, checking the numbers and using it on the desk remain mine."
+      ]).map(x=>`<li>${x}</li>`).join("")}</ul></div>
+    </div>`;
+}
+
+/* ---------- page methodologie : catalogue des outils ---------- */
+function renderMethod(){
+  const fr=LANG!=="en";
+  const BK="https://www.bkam.ma/fr/Marches/Principaux-indicateurs/";
+  const U={
+    ref: BK+"Marche-obligataire/Marche-des-bons-de-tresor/Marche-secondaire/Taux-de-reference-des-bons-du-tresor",
+    adj: BK+"Marche-obligataire/Marche-des-bons-de-tresor/Marche-des-adjudications-des-bons-du-tresor/Resultats-des-emissions-de-bons-du-tresor",
+    monia: BK+"Marche-monetaire/Indice-monia-moroccan-overnight-index-average",
+    prev: "https://www.bkam.ma/Politique-monetaire/Cadre-d-analyse-et-de-prevision/Dispositif-de-prevision",
+    fred: s=>"https://fred.stlouisfed.org/series/"+s
+  };
+  const a=(l,u)=>`<a href="${u}" target="_blank" rel="noopener">${l}</a>`;
+  const doc=(href,title,desc)=>`<a class="m-doc" href="${href}" target="_blank" rel="noopener"><span class="m-doc-ico">PDF</span><span class="m-doc-txt"><b>${title}</b><span>${desc}</span></span><span class="m-doc-cta">${fr?"Télécharger":"Download"}</span></a>`;
+  const ul=xs=>`<ul>${xs.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+  const tool=(num,title,go,goLab,what,method,sources,checks,update)=>`<section class="mt-card">
+      <div class="mt-hd"><span class="land-num">${num}</span><h3>${title}</h3><button type="button" class="btn" onclick="${go}">${goLab}</button></div>
+      <p class="mt-what">${what}</p>
+      <div class="mt-grid">
+        <div><div class="mt-lab">${fr?"Méthode":"Method"}</div>${ul(method)}</div>
+        <div><div class="mt-lab">Sources</div>${ul(sources)}
+          ${checks.length?`<div class="mt-lab">${fr?"Vérifications":"Checks"}</div>${ul(checks)}`:""}
+          <div class="mt-lab">${fr?"Mise à jour":"Updates"}</div><p class="mt-up">${update}</p></div>
+      </div></section>`;
+  const open=fr?"Ouvrir":"Open";
+  const upd=fr?"Automatique, plusieurs fois par jour (voir « Automatisation et contrôles »).":"Automatic, several times a day (see \"Automation and checks\").";
+  const fredL=["DGS2","DGS10","ECBDFR","DEXUSEU","DCOILBRENTEU"].map(s=>a(s,U.fred(s))).join(", ");
+  const ammc=a(fr?"Circulaire AMMC, annexes du Livre II (PDF)":"AMMC circular, Book II annexes (PDF)","ammc-circulaire-annexes-livre-ii-2014.pdf");
+  const tr=(typeof TRESOR!=="undefined" && TRESOR)?TRESOR:[];
+  const trList=tr.length?`<details class="mt-det"><summary>${fr?`Les ${tr.length} communiqués d'émission du Trésor utilisés`:`The ${tr.length} Treasury issuance notices used`}</summary><ul>${tr.map(n=>`<li>${a((fr?"Séance du ":"Auction of ")+dkDate(n.seance)+(fr?", règlement le ":", settled ")+dkDate(n.settle),n.url)}</li>`).join("")}</ul></details>`:"";
+
+  const T = fr ? [
+    tool("01","Note du matin","selectDesk('note')",open,
+      "Le résumé de la journée pour le desk : mouvements de la courbe BAM, MONIA, dernière adjudication, lignes rich/cheap, marchés internationaux et prochain Conseil de BAM.",
+      ["Courbe BAM interpolée aux maturités standard (13, 26 et 52 semaines, 2, 5, 10, 15 et 20 ans) avec les règles du pricer, puis variations en points de base sur 1 jour, 1 semaine et 1 mois.",
+       "Direction de la courbe : « quasi inchangée » si aucune maturité ne bouge d'au moins 1 pb, « légère » hausse ou baisse sous 3 pb, « contrastés » si des maturités bougent en sens opposés.",
+       "MONIA comparé au dernier taux directeur de l'historique des décisions de BAM.",
+       "Texte généré à partir des données, sans saisie manuelle. Hausses en vert, baisses en rouge."],
+      [a("BAM : taux de référence des bons du Trésor",U.ref), a("BAM : indice MONIA",U.monia), a("BAM : résultats des émissions de bons du Trésor",U.adj), "FRED (Federal Reserve Bank of St. Louis) : "+fredL, "Calendrier 2026 des Conseils : communiqué de BAM du 16/12/2025."],
+      [], upd),
+    tool("02","Courbe et rich/cheap","selectDesk('curve')",open,
+      "Repère les lignes de la courbe BAM qui s'écartent du reste de la courbe : au-dessus (cheap) ou en dessous (rich).",
+      ["Chaque point de la courbe est ramené en taux actuariel base 365 (les points à moins d'un an, monétaires base 360, sont convertis comme dans le pricer).",
+       "Ajustement de Nelson-Siegel : τ cherché sur une grille de 600 valeurs entre 0,1 et 10 ans, les β par moindres carrés ordinaires.",
+       "Écart = taux observé − taux ajusté, en pb. Positif : cheap. Négatif : rich. Sous 1 pb : « sur la courbe ».",
+       "z-score de chaque ligne contre son propre historique d'écarts (minimum 20 séances) ; « anomalie » si |z| ≥ 2."],
+      [a("BAM : taux de référence des bons du Trésor",U.ref)],
+      ["Paramètres retrouvés exactement sur une courbe synthétique.","Une ligne choquée de +10 pb ressort bien comme la plus cheap."], upd),
+    tool("03","Adjudications du Trésor","selectDesk('auctions')",open,
+      "Résultats de chaque adjudication depuis juin 2023 : montants soumis et levés, couverture, taux moyen et limite, queue, écart à la courbe.",
+      ["BAM publie un prix pied de coupon pour les lignes au-delà de 26 semaines : le taux est obtenu en ajoutant le coupon couru puis en résolvant la formule de l'annexe II.2.N de la circulaire AMMC qui correspond à la ligne.",
+       "Coupon couru = coupon × jours depuis l'émission ou le coupon précédent / A, avec A = 366 si la période de coupon en cours contient un 29 février, 365 sinon.",
+       "Dates d'émission tirées des communiqués du Trésor ; si une ligne récente n'y figure pas, son taux n'est pas calculé (n.d.) plutôt qu'estimé.",
+       "Écart vs courbe = taux moyen − courbe BAM du dernier jour ouvré avant le règlement."],
+      [a("BAM : résultats des émissions de bons du Trésor",U.adj), "API officielle de Bank Al-Maghrib (adjudications), utilisée en secours si la page n'est pas joignable.", ammc+(fr?", annexe II.2.N (pp. 85 à 89)":""), trList],
+      ["Les 50 coupons courus publiés par le Trésor reproduits au centime.","Somme des lignes égale au total publié par BAM, couverture ≥ 1, queue ≥ 0.","Chaque prix recalculé par le pricer au taux obtenu redonne le prix publié plus le coupon couru (écart < 10<sup>−8</sup>).","Contrôle externe : la ligne 11/10/2032 ressort à 3,275 % à l'adjudication du 16/11/2026, et BAM la publie à 3,280 % dans sa courbe du 27/11/2026."], upd),
+    tool("04","Pricer obligataire","selectPricer()",open,
+      "Prix, coupon couru et sensibilité d'un titre à taux fixe, avec un taux d'actualisation tiré de la courbe BAM ou saisi à la main.",
+      ["Formules de l'annexe II.2.N de la circulaire AMMC : (1) maturité initiale ≤ 1 an ; (2) et (3) maturité résiduelle ≤ 1 an ; (4.1) ligne normale ; (4.2) et (4.3) ligne à premier coupon long.",
+       "Interpolation linéaire de la courbe BAM, extrapolation linéaire au-delà du dernier point, courbe plate avant le premier, arrondi à 3 décimales, conversion monétaire/actuariel quand l'interpolation franchit un an.",
+       "Sensibilité selon l'annexe II.2.M. Titres privés : prime de risque p (article II.2.35).",
+       "A lu comme la période de coupon en cours : c'est la lecture qui reproduit au centime les 50 coupons courus du Trésor (la lecture « année civile » en manque 8)."],
+      [ammc+", annexes II.2.N (pp. 85 à 89) et II.2.M (p. 84)", a("BAM : taux de référence des bons du Trésor",U.ref)],
+      ["L'interpolation du pricer et celle du desk sont comparées sur plus de 270 000 points : aucun écart."], fr?"Courbe BAM mise à jour automatiquement ; le calcul se fait dans le navigateur.":""),
+    tool("05","Modèle de prévision","selectModel()",open,
+      "Anticiper les décisions de taux de Bank Al-Maghrib (hausse, baisse ou statu quo) à partir des indicateurs qu'elle suit elle-même.",
+      ["Choix des inputs : le périmètre suit le Dispositif informationnel de BAM ligne par ligne, et les priorités suivent le modèle central de BAM (semi-structurel, 4 blocs).",
+       "Output gap reconstruit selon les trois méthodes du document de travail de BAM (Chafik, 2017), car il n'est pas publié pour le Maroc.",
+       "Analyse de corrélation : Pearson entre chaque input (pris le mois précédant chaque réunion) et la variation du taux directeur à cette réunion.",
+       "Théorie du modèle : l'économie, la statistique et la validation nécessaires, chaque symbole défini avant usage."],
+      [a("BAM : Dispositif de prévision",U.prev), a("HCP : banque de données statistiques","https://bds.hcp.ma"), a("Bank Al-Maghrib","https://www.bkam.ma"), a("Office des Changes","https://www.oc.gov.ma"), a("Trésorerie Générale du Royaume","https://www.tgr.gov.ma"), a("FRED","https://fred.stlouisfed.org"), a("FMI : World Economic Outlook","https://www.imf.org/en/Publications/WEO")],
+      [], fr?"Séries rafraîchies chaque jour depuis leurs sources.":"")
+  ] : [
+    tool("01","Morning note","selectDesk('note')",open,
+      "The desk's daily summary: BAM curve moves, MONIA, latest auction, rich/cheap lines, international markets and the next BAM Council.",
+      ["BAM curve interpolated at standard tenors (13, 26 and 52 weeks, 2, 5, 10, 15 and 20 years) with the pricer's rules, then changes in basis points over 1 day, 1 week and 1 month.",
+       "Curve direction: \"broadly unchanged\" if no tenor moves by 1 bp or more, \"slightly\" higher or lower under 3 bp, \"mixed\" if tenors move in opposite directions.",
+       "MONIA compared with the latest policy rate in BAM's decision history.",
+       "Text generated from the data, with no manual input. Rises in green, falls in red."],
+      [a("BAM: Treasury bond reference rates",U.ref), a("BAM: MONIA index",U.monia), a("BAM: Treasury bond issuance results",U.adj), "FRED (Federal Reserve Bank of St. Louis): "+fredL, "2026 Council calendar: BAM press release of 16/12/2025."],
+      [], upd),
+    tool("02","Curve and rich/cheap","selectDesk('curve')",open,
+      "Flags BAM curve lines that stand out from the rest of the curve: above it (cheap) or below it (rich).",
+      ["Each curve point is converted to a 365-day actuarial rate (points under one year, money-market on a 360-day basis, are converted as in the pricer).",
+       "Nelson-Siegel fit: τ searched on a grid of 600 values between 0.1 and 10 years, the βs by ordinary least squares.",
+       "Residual = observed yield − fitted yield, in bp. Positive: cheap. Negative: rich. Under 1 bp: \"on the curve\".",
+       "z-score of each line against its own residual history (minimum 20 sessions); \"anomaly\" if |z| ≥ 2."],
+      [a("BAM: Treasury bond reference rates",U.ref)],
+      ["Parameters recovered exactly on a synthetic curve.","A line shocked by +10 bp comes out as the cheapest."], upd),
+    tool("03","Treasury auctions","selectDesk('auctions')",open,
+      "Results of every auction since June 2023: bids and amounts raised, cover, average and stop-out yields, tail, spread to the curve.",
+      ["BAM publishes a clean price for lines beyond 26 weeks: the yield is obtained by adding accrued interest and solving the formula of annex II.2.N of the AMMC circular that fits the line.",
+       "Accrued interest = coupon × days since issue or the previous coupon / A, with A = 366 if the current coupon period contains a 29 February, 365 otherwise.",
+       "Issue dates from the Treasury's notices; if a recent line is missing from them, its yield is not computed (n/a) rather than estimated.",
+       "Spread to curve = average yield − the BAM curve of the last business day before settlement."],
+      [a("BAM: Treasury bond issuance results",U.adj), "Bank Al-Maghrib's official API (auctions), used as a fallback when the page is unreachable.", ammc+", annex II.2.N (pp. 85 to 89)", trList],
+      ["The Treasury's 50 published accrued coupons reproduced to the centime.","Line sums equal BAM's published total, cover ≥ 1, tail ≥ 0.","Every price repriced by the pricer at the computed yield returns the published price plus accrued interest (error < 10<sup>−8</sup>).","External check: the 11/10/2032 line comes out at 3.275% at the 16/11/2026 auction, and BAM publishes it at 3.280% in its 27/11/2026 curve."], upd),
+    tool("04","Bond pricer","selectPricer()",open,
+      "Price, accrued interest and sensitivity of a fixed-rate security, with a discount rate from the BAM curve or entered by hand.",
+      ["Formulas of annex II.2.N of the AMMC circular: (1) initial maturity ≤ 1 year; (2) and (3) residual maturity ≤ 1 year; (4.1) standard line; (4.2) and (4.3) long-first-coupon line.",
+       "Linear interpolation of the BAM curve, linear extrapolation beyond the last point, flat before the first, rounded to 3 decimals, money-market/actuarial conversion when the interpolation crosses one year.",
+       "Sensitivity per annex II.2.M. Private issuers: risk premium p (article II.2.35).",
+       "A read as the current coupon period: the reading that reproduces the Treasury's 50 accrued coupons to the centime (the \"calendar year\" reading misses 8)."],
+      [ammc+", annexes II.2.N (pp. 85 to 89) and II.2.M (p. 84)", a("BAM: Treasury bond reference rates",U.ref)],
+      ["The pricer's interpolation and the desk's are compared on more than 270,000 points: no difference."], "BAM curve updated automatically; the calculation runs in the browser."),
+    tool("05","Forecast model","selectModel()",open,
+      "Anticipating Bank Al-Maghrib's rate decisions (hike, cut or hold) from the indicators it follows itself.",
+      ["Choice of inputs: the scope follows BAM's Information Framework line by line, and priorities follow BAM's central model (semi-structural, 4 blocks).",
+       "Output gap reconstructed with the three methods of BAM's working paper (Chafik, 2017), since it is not published for Morocco.",
+       "Correlation analysis: Pearson between each input (taken the month before each meeting) and the change in the policy rate at that meeting.",
+       "Model theory: the economics, statistics and validation needed, every symbol defined before use."],
+      [a("BAM: Forecasting Framework",U.prev), a("HCP: statistical database","https://bds.hcp.ma"), a("Bank Al-Maghrib","https://www.bkam.ma"), a("Office des Changes","https://www.oc.gov.ma"), a("Trésorerie Générale du Royaume","https://www.tgr.gov.ma"), a("FRED","https://fred.stlouisfed.org"), a("IMF: World Economic Outlook","https://www.imf.org/en/Publications/WEO")],
+      [], "Series refreshed daily from their sources.")
+  ];
+  const docs = fr ? [
+    doc("ammc-circulaire-annexes-livre-ii-2014.pdf","Circulaire du CDVM (AMMC), annexes du Livre II, octobre 2014","Annexe II.2.N (pp. 85 à 89) : formules de prix des titres à taux fixe. Annexe II.2.M (p. 84) : sensibilité. Utilisée par le pricer et le calcul des taux d'adjudication."),
+    doc("dispositif-informationnel-bam.pdf","Dispositif informationnel de Bank Al-Maghrib","Les sources que BAM utilise pour ses prévisions. Définit le périmètre des inputs du modèle."),
+    doc("ref-output-gap-chafik-bam-2017.pdf","Output gap : document de travail de BAM (Chafik, 2017)","Les trois méthodes utilisées pour reconstruire l'output gap."),
+    doc("ref-output-gap-hp.pdf","Output gap : filtre de Hodrick-Prescott (Bassite et El Khattab)","Étude marocaine détaillant la méthode du filtre HP."),
+    doc("ref-output-gap-fonction-production.pdf","Output gap : fonction de production (Hefnaoui et Charfi, 2024)","Étude marocaine détaillant la méthode de la fonction de production.")
+  ] : [
+    doc("ammc-circulaire-annexes-livre-ii-2014.pdf","CDVM (AMMC) circular, Book II annexes, October 2014","Annex II.2.N (pp. 85 to 89): pricing formulas for fixed-rate securities. Annex II.2.M (p. 84): sensitivity. Used by the pricer and the auction yield calculation."),
+    doc("dispositif-informationnel-bam.pdf","Bank Al-Maghrib's Information Framework","The sources BAM uses for its forecasts. Sets the scope of the model's inputs."),
+    doc("ref-output-gap-chafik-bam-2017.pdf","Output gap: BAM working paper (Chafik, 2017)","The three methods used to reconstruct the output gap."),
+    doc("ref-output-gap-hp.pdf","Output gap: Hodrick-Prescott filter (Bassite and El Khattab)","Moroccan study detailing the HP filter method."),
+    doc("ref-output-gap-fonction-production.pdf","Output gap: production function (Hefnaoui and Charfi, 2024)","Moroccan study detailing the production function method.")
+  ];
+  const auto = fr ? [
+    "<b>Collecte.</b> Le site de Bank Al-Maghrib refuse les serveurs de GitHub. Un Mac récupère donc la courbe, les adjudications et le MONIA trois fois par jour (7h, 12h et 18h30) et les envoie sur GitHub.",
+    "<b>Calcul et publication.</b> À chaque envoi, et chaque matin vers 7h30, GitHub Actions recalcule tous les outils et publie le site.",
+    "<b>Tests bloquants.</b> Avant chaque publication, une série de tests vérifie les calculs (interpolation, coupons courus, formules AMMC, totaux d'adjudication, Nelson-Siegel). Si un seul test échoue, le site n'est pas mis à jour.",
+    "<b>Pages BAM contrôlées.</b> Une page de BAM n'est acceptée que si elle correspond bien à la date demandée : une page d'erreur ne peut pas être prise pour un jour sans adjudication.",
+    "<b>Limites connues.</b> La courbe et le MONIA dépendent du Mac (l'API courbe de BAM est figée depuis février 2025, et il n'existe pas d'API MONIA). Une nouvelle ligne émise par le Trésor doit être ajoutée au registre des communiqués pour que son taux d'adjudication soit calculé."
+  ] : [
+    "<b>Collection.</b> Bank Al-Maghrib's website refuses GitHub's servers. A Mac therefore fetches the curve, auctions and MONIA three times a day (7:00, 12:00 and 18:30) and sends them to GitHub.",
+    "<b>Computation and publishing.</b> On every upload, and every morning around 7:30, GitHub Actions recomputes every tool and publishes the site.",
+    "<b>Blocking tests.</b> Before every publication, a test suite checks the calculations (interpolation, accrued coupons, AMMC formulas, auction totals, Nelson-Siegel). If a single test fails, the site is not updated.",
+    "<b>Checked BAM pages.</b> A BAM page is only accepted if it matches the requested date: an error page cannot be mistaken for a day without an auction.",
+    "<b>Known limits.</b> The curve and MONIA depend on the Mac (BAM's curve API has been frozen since February 2025, and there is no MONIA API). A new line issued by the Treasury must be added to the notice registry for its auction yield to be computed."
+  ];
+  document.getElementById("method").innerHTML = pageShell(
+    fr?"Méthodologie":"Methodology",
+    fr?"Comment chaque outil est construit":"How each tool is built",
+    fr?"Le catalogue des outils du site : ce que fait chacun, la méthode, les sources (avec les liens) et les vérifications. Les documents de référence sont téléchargeables en bas de page.":"The catalogue of the site's tools: what each does, the method, the sources (with links) and the checks. The reference documents can be downloaded at the bottom of the page.",
+    `<div class="mt-list">${T.join("")}</div>
+     <section class="mt-card"><div class="mt-hd"><span class="land-num">06</span><h3>${fr?"Automatisation et contrôles":"Automation and checks"}</h3></div>${ul(auto)}</section>
+     <section class="pr-sec"><h3>${fr?"Documents à télécharger":"Documents to download"}</h3><div class="mt-docs">${docs.join("")}</div></section>
+     <div class="m-notes"><div class="m-notes-hd">${fr?"Construit avec l'IA":"Built with AI"}</div><ul><li>${fr?"Le code de ce site est écrit avec l'aide de Claude (IA), utilisé comme coach et facilitateur technique. Les choix de méthode, les sources retenues et la vérification des chiffres restent les miens.":"This site's code is written with the help of Claude (AI), used as a coach and technical facilitator. The method choices, the sources kept and checking the numbers remain mine."}</li></ul></div>`);
+}
+
 function renderSupervisor(){
   const fr = LANG!=="en";
   const body = fr ? `
       <div class="m-source">
         <div class="m-source-hd">Le contexte</div>
-        <p>BMCE Capital IP est le livrable de l'exercice que vous m'avez confié sur le desk Rates de BMCE Capital Markets : « choisir les inputs de la décision de politique monétaire de Bank Al-Maghrib ». Il documente chaque étape, de la donnée brute jusqu'à l'analyse, pour que le raisonnement soit vérifiable de bout en bout.</p>
+        <p>BMCE Capital Markets IP contient le livrable de l'exercice que vous m'avez confié sur le desk Rates de BMCE Capital Markets : « choisir les inputs de la décision de politique monétaire de Bank Al-Maghrib ». Il documente chaque étape, de la donnée brute jusqu'à l'analyse, pour que le raisonnement soit vérifiable de bout en bout.</p>
         <p><b>À savoir avant de le lire :</b> ce site est construit avec l'aide de Claude (IA), utilisé comme coach et facilitateur technique, pour le sourcing des données et le code du site. Je n'aurais pas pu construire seul cette partie technique. C'est un projet où j'apprends activement, pas une démonstration de compétences techniques que je maîtriserais déjà seul.</p>
       </div>
       <div class="m-steps">
         <div class="m-step"><span class="m-num">1</span><b>Ce qu'on m'a demandé</b><p>Choisir les inputs, aller chercher la donnée à la source, puis analyser les mouvements avec des statistiques descriptives et le contexte macro.</p></div>
         <div class="m-step"><span class="m-num">2</span><b>Comment j'ai procédé</b><p>Le périmètre suit le Dispositif informationnel de BAM ligne par ligne. Chaque série est sourcée directement (HCP, BAM, Office des Changes, TGR, FRED, FMI), jamais via un agrégateur. Le choix des inputs et leur justification sont miens ; l'IA m'a aidé à trouver, extraire et coder les données.</p></div>
-        <div class="m-step"><span class="m-num">3</span><b>Ce qui reste ouvert</b><p>Trois points sont signalés explicitement sur la page « La démarche » : la reconstruction de l'output gap, le choix des inputs encore à consolider, et le sourcing primaire. Je veux en discuter avec vous.</p></div>
+        <div class="m-step"><span class="m-num">3</span><b>Ce qui reste ouvert</b><p>Trois points sont signalés explicitement sur la page « Modèle de prévision » : la reconstruction de l'output gap, le choix des inputs encore à consolider, et le sourcing primaire. Je veux en discuter avec vous.</p></div>
       </div>
-      <a class="m-cta" href="#" onclick="selectMission();return false;">Ouvrir la page « La démarche »</a>
+      <a class="m-cta" href="#" onclick="selectModel();return false;">Ouvrir la page « Modèle de prévision »</a>
       <div class="m-notes">
         <div class="m-notes-hd">Ce que je cherche comme retour</div>
         <ul>
@@ -2015,18 +2288,18 @@ function renderSupervisor(){
           <li><b>Sur la suite.</b> La prochaine étape est de construire le modèle d'anticipation proprement dit sur cette base de données. Je suis preneur d'un cadrage sur la priorité entre rigueur statistique et lisibilité opérationnelle.</li>
         </ul>
       </div>
-      <p class="m-hint">Toutes les séries, définitions et sources sont accessibles depuis l'index des indicateurs, en bas de page.</p>` : `
+      <p class="m-hint">Toutes les séries, définitions et sources sont accessibles depuis l'onglet « Indicateurs » de la page Modèle de prévision.</p>` : `
       <div class="m-source">
         <div class="m-source-hd">Context</div>
-        <p>BMCE Capital IP is the deliverable for the exercise assigned to me on the Rates desk at BMCE Capital Markets: "choose the inputs behind Bank Al-Maghrib's monetary policy decision." It documents every step, from raw data to analysis, so the reasoning can be checked end to end.</p>
+        <p>BMCE Capital Markets IP holds the deliverable for the exercise assigned to me on the Rates desk at BMCE Capital Markets: "choose the inputs behind Bank Al-Maghrib's monetary policy decision." It documents every step, from raw data to analysis, so the reasoning can be checked end to end.</p>
         <p><b>Worth knowing before reading on:</b> this site is built with the help of Claude (AI), used as a coach and technical facilitator, for data sourcing and the site's code. I could not have built this technical side on my own. This is a project I am actively learning from, not a showcase of technical skills I already master solo.</p>
       </div>
       <div class="m-steps">
         <div class="m-step"><span class="m-num">1</span><b>What I was asked</b><p>Choose the inputs, source the data directly, then analyse the moves with descriptive statistics and macro context.</p></div>
         <div class="m-step"><span class="m-num">2</span><b>How I went about it</b><p>The scope follows BAM's Information Framework line by line. Every series is sourced directly (HCP, BAM, Office des Changes, TGR, FRED, IMF), never through an aggregator. The choice of inputs and their justification are mine; the AI helped me find, extract and code the data.</p></div>
-        <div class="m-step"><span class="m-num">3</span><b>What is still open</b><p>Three points are flagged explicitly on the "Approach" page: the output-gap reconstruction, the input selection still being consolidated, and primary sourcing. I want to discuss these with you.</p></div>
+        <div class="m-step"><span class="m-num">3</span><b>What is still open</b><p>Three points are flagged explicitly on the "Forecast model" page: the output-gap reconstruction, the input selection still being consolidated, and primary sourcing. I want to discuss these with you.</p></div>
       </div>
-      <a class="m-cta" href="#" onclick="selectMission();return false;">Open the "Approach" page</a>
+      <a class="m-cta" href="#" onclick="selectModel();return false;">Open the "Forecast model" page</a>
       <div class="m-notes">
         <div class="m-notes-hd">The feedback I am looking for</div>
         <ul>
@@ -2035,7 +2308,7 @@ function renderSupervisor(){
           <li><b>On next steps.</b> The next stage is building the actual anticipation model on top of this database. I would welcome guidance on prioritising statistical rigour versus operational readability.</li>
         </ul>
       </div>
-      <p class="m-hint">Every series, definition and source is available from the indicators index at the bottom of the page.</p>`;
+      <p class="m-hint">Every series, definition and source is available from the "Indicators" tab of the Forecast model page.</p>`;
   document.getElementById("supervisor").innerHTML = pageShell(
     fr?"POUR MON MAÎTRE DE STAGE":"FOR MY SUPERVISOR",
     fr?"Le livrable de l'exercice « inputs de la décision BAM »":"The deliverable for the “BAM decision inputs” exercise",
@@ -2059,7 +2332,7 @@ function renderRecruiters(){
         <div class="m-step"><span class="m-num">3</span><b>Honnêteté sur les limites</b><p>Chaque série a une définition complète et, quand c'est pertinent, ses limites explicitement signalées. Idem pour la méthode : ce qui est solide, ce qui reste à consolider.</p></div>
       </div>
       <div class="m-badges">${badges}</div>
-      <a class="m-cta" href="#" onclick="selectMission();return false;">Explorer les données</a>
+      <a class="m-cta" href="#" onclick="selectModel();return false;">Explorer les données</a>
       <div class="m-notes">
         <div class="m-notes-hd">À propos</div>
         <ul>
@@ -2078,7 +2351,7 @@ function renderRecruiters(){
         <div class="m-step"><span class="m-num">3</span><b>Honesty about limits</b><p>Every series carries a complete definition and, where relevant, its limitations flagged explicitly. Same for the method: what is solid, what is still a work in progress.</p></div>
       </div>
       <div class="m-badges">${badges}</div>
-      <a class="m-cta" href="#" onclick="selectMission();return false;">Explore the data</a>
+      <a class="m-cta" href="#" onclick="selectModel();return false;">Explore the data</a>
       <div class="m-notes">
         <div class="m-notes-hd">About</div>
         <ul>
@@ -2212,6 +2485,8 @@ function setLang(lang){
   applyChromeText();
   buildNav(); syncNav();
   if(state.view==="mission") renderMission();
+  else if(state.view==="model") renderModel();
+  else if(state.view==="method") renderMethod();
   else if(state.view==="supervisor") renderSupervisor();
   else if(state.view==="recruiters") renderRecruiters();
   else if(state.view==="correlation") renderCorrelation();
@@ -2237,8 +2512,9 @@ document.addEventListener("keydown",e=>{
   else if(e.key==="/" && !typing){ e.preventDefault(); openIndex(); }
   else if(!typing && !open && state.view==="series"){ if(e.key==="ArrowRight") stepSeries(1); else if(e.key==="ArrowLeft") stepSeries(-1); }
 });
+document.addEventListener("click",e=>{ const b=e.target.closest("button[data-sn]"); if(b) goSub(b.dataset.sn); });
 applyChromeText();
-buildNav(); selectMission();   // on ouvre sur la page "La démarche"
+buildNav(); selectMission();   // on ouvre sur la page d'accueil
 </script>
 </body>
 </html>
@@ -2472,6 +2748,16 @@ def decision_counts():
             "PAIRS": pairs, "SAME": same, "SAMEPCT": round(100 * same / pairs)}
 
 
+def tresor_notices():
+    """Communiques d'emission du Tresor utilises par le registre des lignes (liens affiches sur la page Methodologie)."""
+    try:
+        n = json.loads((DATADIR / "tresor_communiques.json").read_text(encoding="utf-8"))["notices"]
+        return [{"seance": x["seance"], "settle": x["settle"], "url": x["url"]} for x in sorted(n, key=lambda x: x["settle"])]
+    except Exception as e:
+        print(f"Communiques du Tresor : indisponibles ({e!r})")
+        return []
+
+
 def build_desk_data():
     """Desk taux (desk.py). Taux directeur = derniere decision de data/Decisions_BAM.csv. Ne casse jamais le build."""
     import csv as _c
@@ -2506,6 +2792,7 @@ def main():
             .replace("__THEORY_EN__", json.dumps(theory["en"], ensure_ascii=False))
             .replace("__CURVE__", json.dumps(curve, ensure_ascii=False))
             .replace("__DESK__", json.dumps(desk_data, ensure_ascii=False))
+            .replace("__TRESOR__", json.dumps(tresor_notices(), ensure_ascii=False))
             .replace("/*__PRICER__*/", (ROOT / "pricer.js").read_text(encoding="utf-8"))
             .replace("/*__DESK_JS__*/", (ROOT / "desk.js").read_text(encoding="utf-8"))
             .replace("__LOGO_W__", _b64(ASSETS / "bmce-capital-logo-white.png"))
@@ -2520,6 +2807,7 @@ def main():
         "ref_output_gap_hp.pdf": "ref-output-gap-hp.pdf",
         "ref_output_gap_fonction_production.pdf": "ref-output-gap-fonction-production.pdf",
         "ref_output_gap_chafik2017.pdf": "ref-output-gap-chafik-bam-2017.pdf",
+        "AMMC_circulaire_annexes_livre2_oct2014.pdf": "ammc-circulaire-annexes-livre-ii-2014.pdf",
     }
     for src_name, dest_name in docs.items():
         src = DATADIR / src_name

@@ -208,13 +208,12 @@ function dkAuctionTab(){
 function renderDesk(){
   const fr=dkFr(), el=document.getElementById("desk");
   if(typeof DESK==="undefined" || !DESK){ el.innerHTML=pageShell(fr?"Outil":"Tool", fr?"Desk taux MAD":"MAD rates desk", "", `<p>${fr?"Données indisponibles.":"Data unavailable."}</p>`); return; }
-  const tabs=[["note",fr?"Note du matin":"Morning note"],["curve",fr?"Courbe & rich/cheap":"Curve & rich/cheap"],["auctions",fr?"Adjudications":"Auctions"]];
   const body = DKS.tab==="curve" ? dkCurveTab() : (DKS.tab==="auctions" ? dkAuctionTab() : dkNoteTab());
-  el.innerHTML=pageShell(fr?"Outil":"Tool", fr?"Desk taux MAD":"MAD rates desk",
-    fr?`Trois outils de desk taux, recalculés chaque matin à partir des publications de Bank Al-Maghrib : la note du matin, la courbe et l'analyse rich/cheap, les adjudications du Trésor. Courbe BAM au ${dkDate(DESK.asof)}, page générée le ${dkDate(DESK.built)}.`
-      :`Three rates desk tools, recomputed every morning from Bank Al-Maghrib's publications: the morning note, the curve with rich/cheap analysis, and Treasury auctions. BAM curve as of ${dkDate(DESK.asof)}, page generated on ${dkDate(DESK.built)}.`,
-    `<div class="seg dk-tabs" id="dk-tabs">${tabs.map(([k,l])=>`<button type="button" data-k="${k}" class="${k===DKS.tab?"on":""}">${l}</button>`).join("")}</div><div id="dk-body">${body}</div>`);
-  document.getElementById("dk-tabs").addEventListener("click",e=>{ const b=e.target.closest("button[data-k]"); if(!b) return; DKS.tab=b.dataset.k; renderDesk(); });
+  const TT={note:fr?"Note du matin":"Morning note",curve:fr?"Courbe et rich/cheap":"Curve and rich/cheap",auctions:fr?"Adjudications du Trésor":"Treasury auctions"};
+  el.innerHTML=pageShell(fr?"Outils pour le desk taux":"Tools for the rates desk", TT[DKS.tab]||TT.note,
+    fr?`Recalculé automatiquement à partir des publications de Bank Al-Maghrib. Courbe BAM au ${dkDate(DESK.asof)}, page générée le ${dkDate(DESK.built)}. Méthode et sources détaillées sur la page Méthodologie.`
+      :`Recomputed automatically from Bank Al-Maghrib's publications. BAM curve as of ${dkDate(DESK.asof)}, page generated on ${dkDate(DESK.built)}. Method and sources in detail on the Methodology page.`,
+    `<div id="dk-body">${body}</div>`);
   const c=document.getElementById("dk-copy"); if(c) c.addEventListener("click",dkCopy);
   const s=document.getElementById("dk-settle"); if(s) s.addEventListener("change",()=>{ DKS.settle=s.value; renderDesk(); });
 }
