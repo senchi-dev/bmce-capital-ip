@@ -6,6 +6,8 @@ Sources primaires uniquement :
   - Resultats des emissions de bons du Tresor, BAM (un tableau par date de reglement).
   - Indice MONIA, BAM (page publique).
   - FRED (taux US, EUR/USD, Brent, taux de depot BCE).
+  - DTFE, communiques PDF (dtfe.py) : TMP officiel des adjudications, communiques de seance, cotations E-Bond,
+    besoin mensuel du Tresor, placements des excedents de tresorerie.
 
 Conventions (identiques au pricer, pricer.js / annexe II.2.N de la circulaire AMMC) :
   - point de courbe : maturite m = echeance - date de valeur publiee ; <= 365 j : taux monetaire (base 360),
@@ -25,6 +27,8 @@ from pathlib import Path
 
 import numpy as np
 import requests
+
+import dtfe as _dtfe
 
 ROOT = Path(__file__).resolve().parent
 CACHE = ROOT / "data" / "desk_cache.json"
@@ -532,7 +536,7 @@ def implied_yield(an, tf, full):
 COMMUNIQUES = ROOT / "data" / "tresor_communiques.json"
 
 
-def load_registry(auctions_all):
+def load_registry(auctions_all, dc=None):
     """Date d'emission officielle par ligne (echeance|coupon), tiree des communiques d'emission du Tresor :
     - ligne citee avec un code ISIN : date d'emission du communique (tous les communiques doivent concorder) ;
     - nouvelle ligne proposee (sans ISIN) : emise a cette date seulement si BAM publie un montant adjuge ce jour-la
@@ -552,6 +556,15 @@ def load_registry(auctions_all):
                 reg[key] = {"em": em, "isin": r["isin"], "src": "isin"}
             else:
                 proposals.append((key, n["settle"]))
+    for sea in sorted(((dc or {}).get("seances") or {}).values(), key=lambda x: x["seance"]):
+        for ln in sea["lines"]:
+            key = f"{date.fromisoformat(ln['maturity']).strftime('%d/%m/%Y')}|{ln['coupon']:.2f}"
+            em = date.fromisoformat(ln["jouissance"])
+            if key in reg and reg[key]["em"] != em:
+                raise ValueError(f"communique DTFE en desaccord sur la date d'emission de {key}")
+            reg[key] = {"em": em, "isin": ln["isin"], "src": "isin"}
+        for ln in sea["new"]:
+            proposals.append((f"{date.fromisoformat(ln['maturity']).strftime('%d/%m/%Y')}|{ln['coupon']:.2f}", sea["settle"]))
     for key, settle in proposals:
         if key in reg:
             continue
@@ -602,7 +615,24 @@ def coupon_dates(settle, maturity):
 
 
 # ---------------------------------------------------------------- adjudications
-def auction_metrics(settle_iso, auc, curves, reg, fs):
+def official_row(off, r):
+    """Ligne du resultat DTFE correspondant a une ligne BAM (meme echeance et coupon), si les deux sources concordent
+    (montant retenu et prix moyen identiques). Sinon None : on n'affiche pas un TMP qu'on ne peut pas rattacher."""
+    if not off or not r["allotted"] or r["coupon"] is None:
+        return None
+    mat = fr_date(r["maturity"]).isoformat()
+    c = [x for x in off["rows"] if x["maturity"] == mat and abs((x["coupon"] or 0) - r["coupon"]) < 1e-9 and x["allotted"]]
+    if len(c) != 1:
+        return None
+    x = c[0]
+    if abs(x["allotted"] - r["allotted"]) > 0.05:
+        return None
+    if x["pmp"] is not None and (r["wavg"] is None or abs(x["pmp"] - r["wavg"]) > 0.005):
+        return None
+    return x
+
+
+def auction_metrics(settle_iso, auc, curves, reg, fs, off=None):
     settle = date.fromisoformat(settle_iso)
     prev = sorted(k for k in curves if k < settle_iso)
     ref_date = prev[-1] if prev else None
@@ -614,7 +644,14 @@ def auction_metrics(settle_iso, auc, curves, reg, fs):
         vals = [v for v in (r["min"], r["max"], r["limit"], r["wavg"]) if v is not None]
         quote = "price" if vals and max(vals) > 20 else "rate"
         row = dict(r, m=m, quote=quote, y_wavg=None, y_limit=None, tail_bp=None, curve=None, spread_bp=None,
-                   cover=None, served=None, accrued=None, formula=None, emission=None, line_how=None, na=None)
+                   cover=None, served=None, accrued=None, formula=None, emission=None, line_how=None, na=None,
+                   tmp_off=None, last_tmp=None, chg_bp=None, isin=None)
+        if quote == "rate" and r["allotted"] and r["wavg"] is not None:
+            row["tmp_off"] = r["wavg"] / 100            # 13/26 semaines : taux publie, identique BAM et DTFE
+        o = official_row(off, r)
+        if o:
+            row.update(tmp_off=o["tmp"] / 100, last_tmp=o["last_tmp"] / 100 if o["last_tmp"] is not None else None,
+                       chg_bp=o["chg_bp"], isin=o["isin"])
         if r["allotted"]:
             row["cover"] = r["bids"] / r["allotted"]
             row["served"] = r["allotted"] / r["bids"]
@@ -642,7 +679,161 @@ def auction_metrics(settle_iso, auc, curves, reg, fs):
     bids = sum(r["bids"] or 0 for r in auc["rows"])
     allot = sum(r["allotted"] or 0 for r in auc["rows"])
     return {"settle": settle_iso, "curve_date": ref_date, "rows": out, "bids": bids, "allotted": allot,
-            "total_bam": auc["total"], "served": (allot / bids) if bids else None, "src": auc.get("src", "page")}
+            "total_bam": auc["total"], "served": (allot / bids) if bids else None, "src": auc.get("src", "page"),
+            "dtfe": {"auction": off["auction"], "url": off["url"]} if off else None}
+
+
+# ---------------------------------------------------------------- DTFE : seance a venir, offre, E-Bond, portage, liquidite
+def _dmy(iso_d):
+    return date.fromisoformat(iso_d).strftime("%d/%m/%Y")
+
+
+def preauction(dc, auctions, curves):
+    """Derniere seance annoncee par la DTFE, avec pour chaque ligne offerte : cotation E-Bond, niveau de la courbe BAM,
+    et l'historique officiel de la ligne (dernier TMP, couverture) tire des resultats DTFE."""
+    seas = sorted((dc.get("seances") or {}).values(), key=lambda x: x["seance"])
+    if not seas:
+        return None
+    sea = seas[-1]
+    res = dc.get("results") or {}
+    done = next((r for r in res.values() if r["auction"] == sea["seance"]), None)
+    eb_dates = sorted(dc.get("ebond") or {})
+    eb = dc["ebond"][eb_dates[-1]] if eb_dates else None
+    cdates = sorted(k for k in curves if curves[k])
+    cdate = cdates[-1] if cdates else None
+    P = curve_points(curves[cdate]) if cdate else []
+    settle = date.fromisoformat(sea["settle"])
+
+    def history(isin, mat_iso):
+        h = []
+        for st in sorted(res, reverse=True):
+            for x in res[st]["rows"]:
+                if (isin and x["isin"] == isin) or (not isin and x["maturity"] == mat_iso):
+                    h.append({"auction": res[st]["auction"], "settle": st, "bids": x["bids"], "allotted": x["allotted"],
+                              "tmp": x["tmp"], "tmp_bids": x["tmp_bids"], "pmp": x["pmp"]})
+        return h
+
+    def enrich(ln, isin):
+        mat = date.fromisoformat(ln["maturity"])
+        m = (mat - settle).days
+        cr = curve_rate(P, m) if P else None
+        q = next((x for x in (eb["rows"] if eb else []) if x["isin"] == isin), None) if isin else None
+        h = history(isin, ln["maturity"])
+        served = [x for x in h if x["allotted"]]
+        return dict(ln, isin=isin, m=m, curve=cr, curve_kind="mon" if m <= 365 else "act",
+                    ebond=dict(q, date=eb["date"]) if q else None, history=h[:6],
+                    last_served=served[0] if served else None)
+    lines = [enrich(ln, ln["isin"]) for ln in sea["lines"]] + [enrich(dict(ln, cc=None, first_coupon=None), None) for ln in sea["new"]]
+    return {"seance": sea["seance"], "settle": sea["settle"], "tenors": sea["tenors"], "url": sea["url"],
+            "result_published": bool(done), "curve_date": cdate, "lines": lines}
+
+
+def supply(dc, auctions, today):
+    """Besoin mensuel annonce par la DTFE (fourchette) et montant leve aux adjudications, par mois de reglement."""
+    raised, n = {}, {}
+    for st, a in auctions.items():
+        if a:
+            raised[st[:7]] = raised.get(st[:7], 0) + (a["total"]["allotted"] or 0)
+            n[st[:7]] = n.get(st[:7], 0) + 1
+    bes = dc.get("besoin") or {}
+    months = sorted(set(bes) | {today.isoformat()[:7]})
+    months = [m for m in months if m >= (today - timedelta(days=400)).isoformat()[:7]]
+    rows = [{"month": m, "lo": bes[m]["lo"] if m in bes else None, "hi": bes[m]["hi"] if m in bes else None,
+             "raised": raised.get(m, 0) / 1000, "n": n.get(m, 0), "url": bes[m]["url"] if m in bes else None}
+            for m in months]
+    return rows[::-1]
+
+
+def ebond_view(dc, curves):
+    """Dernieres cotations E-Bond, comparees a la courbe BAM du meme jour et a la cotation d'une semaine avant."""
+    ds = sorted(dc.get("ebond") or {})
+    if not ds:
+        return None
+    last = ds[-1]
+    wk = [d for d in ds if d <= (date.fromisoformat(last) - timedelta(days=7)).isoformat()]
+    prev = dc["ebond"][wk[-1]] if wk else None
+    bam = {p["echeance"]: p["taux"] for p in (curves.get(last) or [])}
+    rows = []
+    for x in dc["ebond"][last]["rows"]:
+        mid = (x["sell"] + x["buy"]) / 2 if x["sell"] is not None and x["buy"] is not None else None
+        p = next((y for y in (prev["rows"] if prev else []) if y["isin"] == x["isin"]), None)
+        pmid = (p["sell"] + p["buy"]) / 2 if p and p["sell"] is not None and p["buy"] is not None else None
+        rows.append(dict(x, mid=mid, spread_bp=(x["buy"] - x["sell"]) * 100 if mid is not None else None,
+                         bam=bam.get(_dmy(x["maturity"])),
+                         d1w_bp=(mid - pmid) * 100 if mid is not None and pmid is not None else None))
+    hist = []
+    for d in ds:
+        sp = [(y["buy"] - y["sell"]) * 100 for y in dc["ebond"][d]["rows"] if y["sell"] is not None and y["buy"] is not None]
+        if sp:
+            hist.append({"date": d, "avg_spread_bp": sum(sp) / len(sp), "n": len(sp)})
+    return {"date": last, "prev_date": wk[-1] if wk else None, "url": dc["ebond"][last]["url"], "rows": rows,
+            "history": hist, "n_days": len(ds), "first": ds[0]}
+
+
+def mod_duration(settle, mat, cpn, y):
+    """Duration modifiee (annees) d'un titre a coupons annuels ; <= 1 an : titre monetaire (base 360)."""
+    m = (mat - settle).days
+    if m <= 365:
+        return (m / 360) / (1 + y * m / 360)
+    ds = coupon_dates(settle, mat)
+    t = [(d - settle).days / 365 for d in ds]
+    cf = [cpn + (100 if d == mat else 0) for d in ds]
+    pv = [c / (1 + y) ** ti for c, ti in zip(cf, t)]
+    return sum(ti * v for ti, v in zip(t, pv)) / sum(pv) / (1 + y)
+
+
+CARRY_HORIZONS = (30, 91)
+
+
+def carry_rolldown(curves, ebond, monia):
+    """Portage et roll-down de chaque ligne de la courbe BAM, horizons 1 et 3 mois.
+    Roll-down : taux de la courbe (regles du pricer) a la maturite residuelle moins l'horizon, a courbe inchangee.
+    Portage : (taux - financement) x horizon. Tout est ramene en taux actuariel base 365 pour etre additionnable."""
+    ds = sorted(k for k in curves if curves[k])
+    if not ds:
+        return None
+    last = ds[-1]
+    d0 = date.fromisoformat(last)
+    P = curve_points(curves[last])
+    cpn = {x["maturity"]: x["coupon"] for x in (ebond["rows"] if ebond else [])}
+    fin = monia[-1]["monia"] / 100 if monia else None
+    rows = []
+    for m, r, ech in P:
+        mat = fr_date(ech)
+        y = r if m > 365 else to_act(r, m)
+        c = cpn.get(mat.isoformat())
+        D = mod_duration(d0, mat, c if c is not None else y * 100, y)
+        roll = {}
+        for h in CARRY_HORIZONS:
+            if m - h <= 0:
+                roll[h] = None
+                continue
+            r2 = curve_rate(P, m - h)
+            y2 = r2 if m - h > 365 else to_act(r2, m - h)
+            roll[h] = (y - y2) * 1e4
+        rows.append({"echeance": ech, "m": m, "years": m / 365, "bam": r * 100, "y_act": y * 100, "coupon": c,
+                     "coupon_src": "ebond" if c is not None else "par", "dmod": D, "roll_bp": {str(h): v for h, v in roll.items()}})
+    return {"date": last, "fin_default": fin * 100 if fin is not None else None,
+            "fin_date": monia[-1]["date"] if monia else None, "horizons": list(CARRY_HORIZONS), "rows": rows}
+
+
+def liquidity(dc, monia, policy):
+    """Placements des excedents du Tresor (montant et taux par jour de reglement) et MONIA."""
+    pl = list((dc.get("placements") or {}).values())
+    by = {}
+    for x in pl:
+        d = by.setdefault(x["settle"], {"date": x["settle"], "amount": 0.0, "w": 0.0, "pension": 0.0, "blanc": 0.0, "ops": 0})
+        d["amount"] += x["amount"]
+        d["w"] += x["amount"] * x["rate"]
+        d[x["kind"]] += x["amount"]
+        d["ops"] += 1
+    days = []
+    for k in sorted(by):
+        d = by[k]
+        days.append({"date": k, "amount": d["amount"], "rate": d["w"] / d["amount"] if d["amount"] else None,
+                     "pension": d["pension"], "blanc": d["blanc"], "ops": d["ops"]})
+    ops = sorted(pl, key=lambda x: (x["settle"], -x["amount"]), reverse=True)
+    return {"days": days, "ops": ops[:40], "monia": monia, "policy": policy}
 
 
 # ---------------------------------------------------------------- FRED (contexte international)
@@ -769,9 +960,14 @@ def build_desk(policy, today=None, fred_key=None, log=print):
         except RuntimeError as e:
             api_status = {"date": last_iso, "ok": False, "same": None}
             log(f"{'Desk : API BAM adjudications':<30} ECHEC ({e})")
-    reg, fs = load_registry(auctions), first_seen(auctions, curves)
+    dc = _dtfe.sync_dtfe(log)
+    reg, fs = load_registry(auctions, dc), first_seen(auctions, curves)
     shown = [iso for iso in sorted(auctions) if iso >= (today - timedelta(days=AUCTION_DISPLAY_DAYS)).isoformat()]
-    auc = [auction_metrics(iso, auctions[iso], curves, reg, fs) for iso in shown]
+    res = dc.get("results") or {}
+    auc = [auction_metrics(iso, auctions[iso], curves, reg, fs, res.get(iso)) for iso in shown]
+    n_off = sum(1 for a in auc for r in a["rows"] if r["tmp_off"] is not None and r["quote"] == "price")
+    n_px = sum(1 for a in auc for r in a["rows"] if r["allotted"] and r["quote"] == "price")
+    log(f"{'Desk : TMP officiels DTFE':<30} {n_off}/{n_px} lignes cotees en prix")
     log(f"{'Desk : registre des lignes':<30} {len(reg)} lignes datees par les communiques du Tresor")
 
     # 4) MONIA
@@ -795,6 +991,9 @@ def build_desk(policy, today=None, fred_key=None, log=print):
                     "rmse_bp": fits[last]["fit"]["rmse_bp"], "n_days": len(dates), "first_day": dates[0]},
             "richcheap": rc, "chart": chart, "auctions": auc[::-1], "monia": monia[-10:], "global": glob,
             "meetings": BAM_MEETINGS, "policy": policy, "api_status": api_status}
+    eb = ebond_view(dc, curves)
+    desk.update(preauction=preauction(dc, auctions, curves), supply=supply(dc, auctions, today), ebond=eb,
+                carry=carry_rolldown(curves, eb, monia), liquidity=liquidity(dc, monia[-60:], policy))
     desk["note"] = {lang: build_note(desk, lang) for lang in ("fr", "en")}
     return desk
 
@@ -859,6 +1058,11 @@ def build_note(D, lang):
         if len(mo) >= 5:
             avg5 = sum(x["monia"] for x in mo[-5:]) / 5
             items.append(f"Moyenne 5 séances : {_pct(avg5, lang)}" if fr else f"5-day average: {_pct(avg5, lang)}")
+        lq = D.get("liquidity")
+        if lq and lq["days"]:
+            d = lq["days"][-1]
+            items.append(f"Placements du Trésor réglés le {_dt(d['date'], lang)} : {_f(d['amount'], 0, lang)} MDH, taux moyen {_pct(d['rate'], lang, 2)}"
+                         if fr else f"Treasury cash placements settled on {_dt(d['date'], lang)}: MAD {_f(d['amount'], 0, lang)}m at an average {_pct(d['rate'], lang, 2)}")
         secs.append({"h": "Marché monétaire" if fr else "Money market", "lead": None, "items": items})
 
     # Derniere adjudication
@@ -871,8 +1075,12 @@ def build_note(D, lang):
                   f"({_f(a['served'] * 100, 1, lang)}% served)")]
         served = [r for r in a["rows"] if r["allotted"]]
         for r in served:
-            y = _pct(r["y_wavg"] * 100, lang) if r["y_wavg"] is not None else ("taux n.d." if fr else "yield n/a")
-            sp = f" ({_bp(r['spread_bp'], lang)} vs {'courbe' if fr else 'curve'})" if r["spread_bp"] is not None else ""
+            if r["tmp_off"] is not None:
+                y = _pct(r["tmp_off"] * 100, lang)
+                sp = (f" ({_bp(r['chg_bp'], lang)} vs {'dernier TMP' if fr else 'previous TMP'})" if r["chg_bp"] is not None else "")
+            else:
+                y = ("TMP DTFE non disponible" if fr else "DTFE TMP not available")
+                sp = ""
             amt = (_f(r["allotted"], 0, lang) + " MDH") if fr else ("MAD " + _f(r["allotted"], 0, lang) + "m")
             items.append(f"{r['tenor'] if fr else tenor_en(r['tenor'])} : {amt} {'à' if fr else 'at'} {y}{sp}" if fr else
                          f"{tenor_en(r['tenor'])}: {amt} at {y}{sp}")
@@ -883,6 +1091,29 @@ def build_note(D, lang):
             items.append(("Non servi : " if fr else "Not served: ") + ", ".join(unserved))
         secs.append({"h": (f"Adjudication réglée le {_dt(a['settle'], lang)}" if fr else f"Auction settled on {_dt(a['settle'], lang)}"),
                      "lead": None, "items": items})
+
+    # Prochaine adjudication (communique de seance de la DTFE, tant que le resultat n'est pas publie)
+    pa = D.get("preauction")
+    if pa and not pa["result_published"]:
+        items = []
+        for ln in pa["lines"]:
+            lab = ln["tenor"] if fr else tenor_en(ln["tenor"])
+            bits = [f"{lab} {_ech(_dmy(ln['maturity']), lang)} ({_pct(ln['coupon'], lang, 2)})"
+                    + ("" if ln["isin"] else (" nouvelle ligne" if fr else " new line"))]
+            if ln["ebond"] and ln["ebond"]["sell"] is not None:
+                bits.append(f"E-Bond {_f(ln['ebond']['sell'], 2, lang)}/{_f(ln['ebond']['buy'], 2, lang)} %"
+                            if fr else f"E-Bond {_f(ln['ebond']['sell'], 2, lang)}/{_f(ln['ebond']['buy'], 2, lang)}%")
+            if ln["curve"] is not None:
+                bits.append((f"courbe BAM {_pct(ln['curve'] * 100, lang)}" if fr else f"BAM curve {_pct(ln['curve'] * 100, lang)}"))
+            ls = ln["last_served"]
+            if ls:
+                bits.append((f"dernier TMP {_pct(ls['tmp'], lang)} le {_dt(ls['auction'], lang)}" if fr
+                             else f"last TMP {_pct(ls['tmp'], lang)} on {_dt(ls['auction'], lang)}"))
+            items.append(", ".join(bits))
+        secs.append({"h": (f"Prochaine adjudication : séance du {_dt(pa['seance'], lang)}" if fr
+                           else f"Next auction: session of {_dt(pa['seance'], lang)}"),
+                     "lead": (f"Maturités : {pa['tenors']}. Règlement le {_dt(pa['settle'], lang)}." if fr
+                              else f"Settlement on {_dt(pa['settle'], lang)}."), "items": items})
 
     # Rich / cheap
     rc = D["richcheap"]

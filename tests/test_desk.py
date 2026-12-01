@@ -207,6 +207,70 @@ check(desk._bp(0.04, "fr") == "0,0 pb" and desk._bp(-0.06, "en") == "−0.1 bp
       "formatage pb")
 check(desk._f(-1.25, 1, "fr") in ("−1,2", "−1,3") and desk._f(9455, 0, "fr") == "9 455", "formatage nombres")
 
+# ------------------------------------------------------------------ 8. DTFE : resultats, seances, E-Bond, placements
+print("8. DTFE : concordance avec BAM, coupons courus, calendrier des coupons, cotations")
+import dtfe  # noqa: E402
+dc = dtfe.load_cache()
+n_ok = 0
+for st, res in sorted((dc.get("results") or {}).items()):
+    a = auctions.get(st)
+    check(a is not None, f"resultat DTFE {st} sans adjudication BAM au meme reglement")
+    if not a:
+        continue
+    for r in res["rows"]:
+        if not r["allotted"]:
+            continue
+        mat = date.fromisoformat(r["maturity"]).strftime("%d/%m/%Y")
+        b = [x for x in a["rows"] if x["maturity"] == mat and x["allotted"]]
+        check(len(b) == 1, f"{st} {mat} : ligne servie DTFE absente cote BAM")
+        if len(b) != 1:
+            continue
+        b = b[0]
+        same = abs(b["allotted"] - r["allotted"]) < 0.05 and (
+            abs(b["wavg"] - r["pmp"]) < 0.005 if r["pmp"] is not None else abs(b["wavg"] - r["tmp"]) < 0.0005)
+        check(same, f"{st} {mat} : BAM {b['allotted']} a {b['wavg']} / DTFE {r['allotted']} a {r['pmp'] or r['tmp']}")
+        n_ok += same
+check(n_ok >= 30, f"seulement {n_ok} lignes DTFE/BAM comparees")
+print(f"   {n_ok} lignes servies : montant et prix moyen identiques entre la DTFE et BAM")
+
+n_cc = n_fc = 0
+for sea in (dc.get("seances") or {}).values():
+    s_ = date.fromisoformat(sea["settle"])
+    for ln in sea["lines"]:
+        em, mat = date.fromisoformat(ln["jouissance"]), date.fromisoformat(ln["maturity"])
+        c1 = desk.first_coupon(em, mat)
+        if ln["first_coupon"] > ln["jouissance"]:            # le champ est parfois une coquille (date anterieure)
+            check(c1.isoformat() == ln["first_coupon"], f"{ln['isin']} : 1er coupon {c1} vs DTFE {ln['first_coupon']}")
+            n_fc += 1
+        an = desk.analyze(em, mat, s_, c1)
+        if an["Mi"] > 365:
+            cc = round(desk.accrued(an, ln["coupon"] / 100) * 1000, 2)
+        else:                                               # lignes a un an ou moins : base 360
+            cc = round(ln["coupon"] * (s_ - em).days / 360 * 1000, 2)
+        check(abs(cc - ln["cc"]) < 0.005, f"{ln['isin']} au {s_} : coupon couru {cc} vs DTFE {ln['cc']}")
+        n_cc += 1
+print(f"   {n_cc} coupons courus des communiques de seance reproduits au centime ; {n_fc} dates de 1er coupon conformes")
+
+eb = dc.get("ebond") or {}
+bad = [(d, r["isin"]) for d, v in eb.items() for r in v["rows"] if r["sell"] is not None and r["buy"] is not None and r["sell"] > r["buy"]]
+check(not bad, f"E-Bond : taux de vente > taux d'achat {bad[:3]}")
+pl = list((dc.get("placements") or {}).values())
+check(all(x["amount"] > 0 and 0 < x["rate"] < 10 for x in pl), "placements : montant ou taux hors bornes")
+print(f"   {len(eb)} jours de cotations E-Bond, {len(pl)} placements du Tresor controles")
+
+# ------------------------------------------------------------------ 9. portage : duration modifiee
+print("9. duration modifiee vs derivee numerique du prix")
+worst = 0.0
+for mat, cpn, y in ((date(2035, 6, 18), 3.55, 0.0358), (date(2055, 4, 19), 4.50, 0.0459), (date(2028, 2, 14), 2.30, 0.0248)):
+    s_ = date(2026, 12, 1)
+    ds = desk.coupon_dates(s_, mat)
+    def pv(yy):
+        return sum((cpn + (100 if d == mat else 0)) / (1 + yy) ** ((d - s_).days / 365) for d in ds)
+    num = -(pv(y + 1e-6) - pv(y - 1e-6)) / 2e-6 / pv(y)
+    worst = max(worst, abs(num - desk.mod_duration(s_, mat, cpn, y)))
+check(worst < 1e-5, f"duration modifiee : ecart {worst}")
+print(f"   ecart max {worst:.1e} an")
+
 print()
 if FAIL:
     print(f"{len(FAIL)} ECHEC(S)")

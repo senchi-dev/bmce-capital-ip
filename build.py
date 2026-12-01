@@ -1210,6 +1210,12 @@ HTML = r"""<!doctype html>
   .dk-num td, .dk-num th{ font-variant-numeric:tabular-nums; white-space:nowrap; }
   .dk-num tr.on td{ background:var(--accent-soft); }
   .dk-up{ color:#15803D; } .dk-dn{ color:#DC2626; }
+  .dk-p a, .pr-sec .dk-p a{ color:var(--accent); text-decoration:underline; text-underline-offset:2px; }
+  .dk-h2{ font-family:var(--display); font-size:clamp(24px,2.6vw,34px); font-weight:740; letter-spacing:-.03em; margin:46px 0 14px; }
+  .dk-hist{ font-size:12.5px; line-height:1.5; color:var(--muted); white-space:nowrap; }
+  .dk-sq{ display:inline-block; width:11px; height:11px; border-radius:3px; margin-right:6px; vertical-align:-1px; }
+  .dk-carry-in{ display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; }
+  .dk-carry-in input{ width:110px; font:inherit; font-size:15px; color:var(--ink); background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:8px 12px; }
   @media (prefers-color-scheme: dark){ .dk-up{ color:#4ADE80; } .dk-dn{ color:#F87171; } }
   .dk-note .dk-up{ color:#4ADE80; font-weight:650; } .dk-note .dk-dn{ color:#FF7A7A; font-weight:650; }
   .dk-ns{ padding:14px 0; border-top:1px solid rgba(255,255,255,.12); } .dk-ns:first-of-type{ border-top:0; padding-top:0; }
@@ -2042,7 +2048,7 @@ function renderModel(){
 const NAV_GROUP={mission:"nav-home", desk:"nav-tools", pricer:"nav-tools", model:"nav-model", series:"nav-model", correlation:"nav-model", theory:"nav-model", method:"nav-method", supervisor:"nav-supervisor", recruiters:"nav-recruiters"};
 function subnavItems(){
   const fr=LANG!=="en", g=NAV_GROUP[state.view];
-  if(g==="nav-tools") return [["note",fr?"Note du matin":"Morning note"],["curve",fr?"Courbe & rich/cheap":"Curve & rich/cheap"],["auctions",fr?"Adjudications":"Auctions"],["pricer",fr?"Pricer obligataire":"Bond pricer"]]
+  if(g==="nav-tools") return [["note",fr?"Note du matin":"Morning note"],["auctions",fr?"Adjudications":"Auctions"],["curve",fr?"Courbe, rich/cheap & E-Bond":"Curve, rich/cheap & E-Bond"],["carry",fr?"Portage & roll-down":"Carry & roll-down"],["liq",fr?"Liquidité":"Liquidity"],["pricer",fr?"Pricer obligataire":"Bond pricer"]]
     .map(([k,l])=>[k,l, state.view==="pricer" ? k==="pricer" : DKS.tab===k]);
   if(g==="nav-model") return [["model",fr?"Vue d'ensemble":"Overview"],["series",fr?"Indicateurs (inputs)":"Indicators (inputs)"],["correlation",fr?"Analyse de corrélation":"Correlation analysis"],["theory",fr?"Théorie du modèle":"Model theory"]]
     .map(([k,l])=>[k,l, state.view===k]);
@@ -2058,7 +2064,7 @@ function renderSubnav(){
 }
 function goSub(k){
   if(k==="pricer") selectPricer();
-  else if(k==="note"||k==="curve"||k==="auctions") selectDesk(k);
+  else if(["note","curve","auctions","carry","liq"].includes(k)) selectDesk(k);
   else if(k==="model") selectModel();
   else if(k==="series") openIndex();
   else if(k==="correlation") selectCorrelation();
@@ -2082,14 +2088,14 @@ function renderMission(){
   const card=(num,title,desc,items,fn,cta)=>`<a class="land-card" href="#" onclick="${fn};return false;"><span class="land-num">${num}</span><b>${title}</b><p>${desc}</p><ul>${items.map(i=>`<li>${i}</li>`).join("")}</ul><span class="land-go">${cta}</span></a>`;
   const cards = fr ? [
     card("01","Outils pour le desk taux","Recalculés automatiquement chaque matin à partir des publications de Bank Al-Maghrib.",
-      ["Note du matin","Courbe BAM et analyse rich/cheap","Adjudications du Trésor","Pricer obligataire (formules AMMC)"],"selectDesk('note')","Ouvrir les outils"),
+      ["Note du matin","Adjudications : séance à venir et TMP officiels","Courbe, rich/cheap et cotations E-Bond","Portage et roll-down, liquidité","Pricer obligataire (formules AMMC)"],"selectDesk('note')","Ouvrir les outils"),
     card("02","Modèle de prévision","Anticiper les décisions de taux de Bank Al-Maghrib : hausse, baisse ou statu quo.",
       ["Les indicateurs (inputs) et leurs sources","L'analyse de corrélation avec les décisions passées","La théorie du modèle, expliquée depuis zéro"],"selectModel()","Ouvrir le modèle"),
     card("03","Méthodologie","Comment chaque outil est construit, d'où vient chaque chiffre et comment il est vérifié.",
       ["Le catalogue des outils","Les documents sources à télécharger","Les liens vers chaque publication utilisée"],"selectMethod()","Lire la méthodologie")
   ] : [
     card("01","Tools for the rates desk","Recomputed automatically every morning from Bank Al-Maghrib's publications.",
-      ["Morning note","BAM curve and rich/cheap analysis","Treasury auctions","Bond pricer (AMMC formulas)"],"selectDesk('note')","Open the tools"),
+      ["Morning note","Auctions: upcoming session and official TMPs","Curve, rich/cheap and E-Bond quotes","Carry and roll-down, liquidity","Bond pricer (AMMC formulas)"],"selectDesk('note')","Open the tools"),
     card("02","Forecast model","Anticipating Bank Al-Maghrib's rate decisions: hike, cut or hold.",
       ["The indicators (inputs) and their sources","Correlation analysis against past decisions","The model's theory, explained from scratch"],"selectModel()","Open the model"),
     card("03","Methodology","How each tool is built, where every number comes from and how it is checked.",
@@ -2126,13 +2132,15 @@ function renderMethod(){
     adj: BK+"Marche-obligataire/Marche-des-bons-de-tresor/Marche-des-adjudications-des-bons-du-tresor/Resultats-des-emissions-de-bons-du-tresor",
     monia: BK+"Marche-monetaire/Indice-monia-moroccan-overnight-index-average",
     prev: "https://www.bkam.ma/Politique-monetaire/Cadre-d-analyse-et-de-prevision/Dispositif-de-prevision",
-    fred: s=>"https://fred.stlouisfed.org/series/"+s
+    fred: s=>"https://fred.stlouisfed.org/series/"+s,
+    dtfe: "https://www.finances.gov.ma/fr/Pages/communiques.aspx"
   };
   const a=(l,u)=>`<a href="${u}" target="_blank" rel="noopener">${l}</a>`;
   const doc=(href,title,desc)=>`<a class="m-doc" href="${href}" target="_blank" rel="noopener"><span class="m-doc-ico">PDF</span><span class="m-doc-txt"><b>${title}</b><span>${desc}</span></span><span class="m-doc-cta">${fr?"Télécharger":"Download"}</span></a>`;
   const ul=xs=>`<ul>${xs.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+  let mtN=0;
   const tool=(num,title,go,goLab,what,method,sources,checks,update)=>`<section class="mt-card">
-      <div class="mt-hd"><span class="land-num">${num}</span><h3>${title}</h3><button type="button" class="btn" onclick="${go}">${goLab}</button></div>
+      <div class="mt-hd"><span class="land-num">${String(++mtN).padStart(2,"0")}</span><h3>${title}</h3><button type="button" class="btn" onclick="${go}">${goLab}</button></div>
       <p class="mt-what">${what}</p>
       <div class="mt-grid">
         <div><div class="mt-lab">${fr?"Méthode":"Method"}</div>${ul(method)}</div>
@@ -2165,13 +2173,38 @@ function renderMethod(){
       [a("BAM : taux de référence des bons du Trésor",U.ref)],
       ["Paramètres retrouvés exactement sur une courbe synthétique.","Une ligne choquée de +10 pb ressort bien comme la plus cheap."], upd),
     tool("03","Adjudications du Trésor","selectDesk('auctions')",open,
-      "Résultats de chaque adjudication depuis juin 2023 : montants soumis et levés, couverture, taux moyen et limite, queue, écart à la courbe.",
-      ["BAM publie un prix pied de coupon pour les lignes au-delà de 26 semaines : le taux est obtenu en ajoutant le coupon couru puis en résolvant la formule de l'annexe II.2.N de la circulaire AMMC qui correspond à la ligne.",
+      "La séance à venir (lignes offertes, cotations, dernier TMP), l'offre du Trésor (besoin annoncé et montant levé), puis les résultats de chaque adjudication depuis juin 2023 avec le TMP officiel de la DTFE.",
+      ["Séance à venir : communiqué de séance de la DTFE (maturités, lignes assimilées, jouissance, 1er coupon, coupon couru), complété par la cotation E-Bond de la ligne, la courbe BAM à sa maturité résiduelle et l'historique officiel de la ligne.",
+       "Offre du Trésor : besoin mensuel annoncé par la DTFE (fourchette) à côté du montant levé, par mois de règlement. Les deux ne coïncident pas toujours, aucun « reste à lever » n'en est déduit.",
+       "TMP officiel : lu dans le résultat de la DTFE et affiché seulement si la ligne concorde avec celle de BAM (montant et prix moyen identiques).",
+       "BAM publie un prix pied de coupon pour les lignes au-delà de 26 semaines : le taux est obtenu en ajoutant le coupon couru puis en résolvant la formule de l'annexe II.2.N de la circulaire AMMC qui correspond à la ligne.",
        "Coupon couru = coupon × jours depuis l'émission ou le coupon précédent / A, avec A = 366 si la période de coupon en cours contient un 29 février, 365 sinon.",
        "Dates d'émission tirées des communiqués du Trésor ; si une ligne récente n'y figure pas, son taux n'est pas calculé (n.d.) plutôt qu'estimé.",
        "Écart vs courbe = taux moyen − courbe BAM du dernier jour ouvré avant le règlement."],
-      [a("BAM : résultats des émissions de bons du Trésor",U.adj), "API officielle de Bank Al-Maghrib (adjudications), utilisée en secours si la page n'est pas joignable.", ammc+(fr?", annexe II.2.N (pp. 85 à 89)":""), trList],
-      ["Les 50 coupons courus publiés par le Trésor reproduits au centime.","Somme des lignes égale au total publié par BAM, couverture ≥ 1, queue ≥ 0.","Chaque prix recalculé par le pricer au taux obtenu redonne le prix publié plus le coupon couru (écart < 10<sup>−8</sup>).","Contrôle externe : la ligne 11/10/2032 ressort à 3,275 % à l'adjudication du 16/11/2026, et BAM la publie à 3,280 % dans sa courbe du 27/11/2026."], upd),
+      [a("DTFE : communiqués (séances, résultats, besoin mensuel)",U.dtfe), a("BAM : résultats des émissions de bons du Trésor",U.adj), "API officielle de Bank Al-Maghrib (adjudications), utilisée en secours si la page n'est pas joignable.", ammc+(fr?", annexe II.2.N (pp. 85 à 89)":""), trList],
+      ["Chaque ligne servie du résultat DTFE concorde avec BAM (montant retenu et prix moyen).","Les coupons courus des communiqués de séance sont reproduits au centime, et les dates de 1er coupon publiées suivent la règle du site.","Les 50 coupons courus publiés par le Trésor reproduits au centime.","Somme des lignes égale au total publié par BAM, couverture ≥ 1, queue ≥ 0.","Chaque prix recalculé par le pricer au taux obtenu redonne le prix publié plus le coupon couru (écart < 10<sup>−8</sup>).","Contrôle externe : la ligne 11/10/2032 ressort à 3,275 % à l'adjudication du 16/11/2026, et BAM la publie à 3,280 % dans sa courbe du 27/11/2026."], upd),
+    tool("","Cotations E-Bond Maroc","selectDesk('curve')",open,
+      "Les meilleurs taux affichés chaque jour par les intermédiaires en valeurs du Trésor sur la plateforme E-Bond : la fourchette de chaque ligne mesure sa liquidité.",
+      ["Lecture du communiqué quotidien de la DTFE : taux à la vente, taux à l'achat, montant minimum coté, par ligne (ISIN).",
+       "Milieu de fourchette comparé au taux de la courbe BAM du même jour, et à la cotation d'une semaine plus tôt.",
+       "La courbe de référence BAM correspond, sur la plupart des lignes, au milieu des cotations E-Bond."],
+      [a("DTFE : cotations E-Bond (communiqués quotidiens)",U.dtfe)],
+      ["Taux à la vente toujours inférieur ou égal au taux à l'achat, sur tout l'historique."], upd),
+    tool("","Portage et roll-down","selectDesk('carry')",open,
+      "Ce que rapporte chaque ligne de la courbe sur 1 ou 3 mois si la courbe ne bouge pas, et de combien son taux peut monter avant de perdre de l'argent.",
+      ["Roll-down = taux à la maturité résiduelle − taux de la courbe à la maturité résiduelle moins l'horizon (interpolation du pricer, taux actuariels base 365).",
+       "Portage = taux × jours/365 − financement × jours/360. Financement par défaut : MONIA, modifiable (coût de repo du desk).",
+       "Rendement sur l'horizon ≈ portage + roll-down × duration modifiée ; point mort = rendement / duration.",
+       "Duration modifiée avec le coupon de la ligne tiré des cotations E-Bond."],
+      [a("BAM : taux de référence des bons du Trésor",U.ref), a("BAM : indice MONIA",U.monia), a("DTFE : cotations E-Bond",U.dtfe)],
+      ["Duration modifiée comparée à la dérivée numérique du prix : écart inférieur à 10<sup>−5</sup> an."], upd),
+    tool("","Liquidité du marché monétaire","selectDesk('liq')",open,
+      "Les placements quotidiens des excédents du Trésor auprès des banques (montant, nature, taux), à côté du MONIA et du taux directeur.",
+      ["Lecture de chaque communiqué de placement de la DTFE : règlement, échéance, durée, montant, taux moyen pondéré.",
+       "Agrégation par jour de règlement : total placé, part en pension et en blanc, taux moyen pondéré par les montants.",
+       "Les opérations de Bank Al-Maghrib ne sont pas encore intégrées (son API renvoie une réponse vide pour ce service)."],
+      [a("DTFE : placements des excédents de trésorerie",U.dtfe), a("BAM : indice MONIA",U.monia)],
+      ["La durée de chaque placement doit correspondre aux dates publiées : un communiqué incohérent est écarté."], upd),
     tool("04","Pricer obligataire","selectPricer()",open,
       "Prix, coupon couru et sensibilité d'un titre à taux fixe, avec un taux d'actualisation tiré de la courbe BAM ou saisi à la main.",
       ["Formules de l'annexe II.2.N de la circulaire AMMC : (1) maturité initiale ≤ 1 an ; (2) et (3) maturité résiduelle ≤ 1 an ; (4.1) ligne normale ; (4.2) et (4.3) ligne à premier coupon long.",
@@ -2206,13 +2239,38 @@ function renderMethod(){
       [a("BAM: Treasury bond reference rates",U.ref)],
       ["Parameters recovered exactly on a synthetic curve.","A line shocked by +10 bp comes out as the cheapest."], upd),
     tool("03","Treasury auctions","selectDesk('auctions')",open,
-      "Results of every auction since June 2023: bids and amounts raised, cover, average and stop-out yields, tail, spread to the curve.",
-      ["BAM publishes a clean price for lines beyond 26 weeks: the yield is obtained by adding accrued interest and solving the formula of annex II.2.N of the AMMC circular that fits the line.",
+      "The upcoming session (lines offered, quotes, last TMP), Treasury supply (announced need and amount raised), then the results of every auction since June 2023 with the DTFE's official TMP.",
+      ["Upcoming session: the DTFE's session notice (tenors, reopened lines, start date, first coupon, accrued interest), plus the line's E-Bond quote, the BAM curve at its residual maturity and the line's official history.",
+       "Treasury supply: monthly need announced by the DTFE (range) next to the amount raised, by settlement month. The two do not always match; no \"amount left to raise\" is inferred.",
+       "Official TMP: read from the DTFE result and shown only if the line matches BAM's (same allotted amount and average price).",
+       "BAM publishes a clean price for lines beyond 26 weeks: the yield is obtained by adding accrued interest and solving the formula of annex II.2.N of the AMMC circular that fits the line.",
        "Accrued interest = coupon × days since issue or the previous coupon / A, with A = 366 if the current coupon period contains a 29 February, 365 otherwise.",
        "Issue dates from the Treasury's notices; if a recent line is missing from them, its yield is not computed (n/a) rather than estimated.",
        "Spread to curve = average yield − the BAM curve of the last business day before settlement."],
-      [a("BAM: Treasury bond issuance results",U.adj), "Bank Al-Maghrib's official API (auctions), used as a fallback when the page is unreachable.", ammc+", annex II.2.N (pp. 85 to 89)", trList],
-      ["The Treasury's 50 published accrued coupons reproduced to the centime.","Line sums equal BAM's published total, cover ≥ 1, tail ≥ 0.","Every price repriced by the pricer at the computed yield returns the published price plus accrued interest (error < 10<sup>−8</sup>).","External check: the 11/10/2032 line comes out at 3.275% at the 16/11/2026 auction, and BAM publishes it at 3.280% in its 27/11/2026 curve."], upd),
+      [a("DTFE: notices (sessions, results, monthly need)",U.dtfe), a("BAM: Treasury bond issuance results",U.adj), "Bank Al-Maghrib's official API (auctions), used as a fallback when the page is unreachable.", ammc+", annex II.2.N (pp. 85 to 89)", trList],
+      ["Every allotted line in the DTFE result matches BAM (allotted amount and average price).","Accrued interest in the session notices is reproduced to the centime, and the published first-coupon dates follow the site's rule.","The Treasury's 50 published accrued coupons reproduced to the centime.","Line sums equal BAM's published total, cover ≥ 1, tail ≥ 0.","Every price repriced by the pricer at the computed yield returns the published price plus accrued interest (error < 10<sup>−8</sup>).","External check: the 11/10/2032 line comes out at 3.275% at the 16/11/2026 auction, and BAM publishes it at 3.280% in its 27/11/2026 curve."], upd),
+    tool("","E-Bond Maroc quotes","selectDesk('curve')",open,
+      "The best yields shown every day by the Treasury dealers on the E-Bond platform: each line's spread measures its liquidity.",
+      ["Reads the DTFE's daily notice: offer yield, bid yield, minimum size quoted, per line (ISIN).",
+       "Mid compared with the BAM curve rate on the same day, and with the quote one week earlier.",
+       "On most lines, BAM's reference curve matches the mid of the E-Bond quotes."],
+      [a("DTFE: E-Bond quotes (daily notices)",U.dtfe)],
+      ["Offer yield always at or below the bid yield, over the whole history."], upd),
+    tool("","Carry and roll-down","selectDesk('carry')",open,
+      "What each curve line earns over 1 or 3 months if the curve does not move, and how far its yield can rise before losing money.",
+      ["Roll-down = yield at the residual maturity − curve yield at the residual maturity minus the horizon (pricer interpolation, 365-day actuarial yields).",
+       "Carry = yield × days/365 − funding × days/360. Default funding: MONIA, editable (the desk's repo cost).",
+       "Horizon return ≈ carry + roll-down × modified duration; breakeven = return / duration.",
+       "Modified duration with the line's coupon taken from the E-Bond quotes."],
+      [a("BAM: Treasury bond reference rates",U.ref), a("BAM: MONIA index",U.monia), a("DTFE: E-Bond quotes",U.dtfe)],
+      ["Modified duration compared with the numerical derivative of the price: gap below 10<sup>−5</sup> year."], upd),
+    tool("","Money-market liquidity","selectDesk('liq')",open,
+      "The Treasury's daily placements of excess cash with banks (amount, type, rate), next to MONIA and the policy rate.",
+      ["Reads each DTFE placement notice: settlement, maturity, term, amount, weighted average rate.",
+       "Aggregated by settlement day: total placed, repo vs unsecured, amount-weighted average rate.",
+       "Bank Al-Maghrib's own operations are not integrated yet (its API returns an empty answer for that service)."],
+      [a("DTFE: placements of excess cash",U.dtfe), a("BAM: MONIA index",U.monia)],
+      ["Each placement's term must match the published dates: an inconsistent notice is discarded."], upd),
     tool("04","Bond pricer","selectPricer()",open,
       "Price, accrued interest and sensitivity of a fixed-rate security, with a discount rate from the BAM curve or entered by hand.",
       ["Formulas of annex II.2.N of the AMMC circular: (1) initial maturity ≤ 1 year; (2) and (3) residual maturity ≤ 1 year; (4.1) standard line; (4.2) and (4.3) long-first-coupon line.",
@@ -2244,13 +2302,13 @@ function renderMethod(){
     doc("ref-output-gap-fonction-production.pdf","Output gap: production function (Hefnaoui and Charfi, 2024)","Moroccan study detailing the production function method.")
   ];
   const auto = fr ? [
-    "<b>Collecte.</b> Le site de Bank Al-Maghrib refuse les serveurs de GitHub. Un Mac récupère donc la courbe, les adjudications et le MONIA trois fois par jour (7h, 12h et 18h30) et les envoie sur GitHub.",
+    "<b>Collecte.</b> Le site de Bank Al-Maghrib refuse les serveurs de GitHub. Un Mac récupère donc la courbe, les adjudications et le MONIA trois fois par jour (7h, 12h et 18h30) et les envoie sur GitHub. Il lit aussi les communiqués PDF de la DTFE (qui n'a pas d'API) : chaque PDF est contrôlé avant d'être retenu.",
     "<b>Calcul et publication.</b> À chaque envoi, et chaque matin vers 7h30, GitHub Actions recalcule tous les outils et publie le site.",
     "<b>Tests bloquants.</b> Avant chaque publication, une série de tests vérifie les calculs (interpolation, coupons courus, formules AMMC, totaux d'adjudication, Nelson-Siegel). Si un seul test échoue, le site n'est pas mis à jour.",
     "<b>Pages BAM contrôlées.</b> Une page de BAM n'est acceptée que si elle correspond bien à la date demandée : une page d'erreur ne peut pas être prise pour un jour sans adjudication.",
     "<b>Limites connues.</b> La courbe et le MONIA dépendent du Mac (l'API courbe de BAM est figée depuis février 2025, et il n'existe pas d'API MONIA). Une nouvelle ligne émise par le Trésor doit être ajoutée au registre des communiqués pour que son taux d'adjudication soit calculé."
   ] : [
-    "<b>Collection.</b> Bank Al-Maghrib's website refuses GitHub's servers. A Mac therefore fetches the curve, auctions and MONIA three times a day (7:00, 12:00 and 18:30) and sends them to GitHub.",
+    "<b>Collection.</b> Bank Al-Maghrib's website refuses GitHub's servers. A Mac therefore fetches the curve, auctions and MONIA three times a day (7:00, 12:00 and 18:30) and sends them to GitHub. It also reads the DTFE's PDF notices (the DTFE has no API): every PDF is checked before being kept.",
     "<b>Computation and publishing.</b> On every upload, and every morning around 7:30, GitHub Actions recomputes every tool and publishes the site.",
     "<b>Blocking tests.</b> Before every publication, a test suite checks the calculations (interpolation, accrued coupons, AMMC formulas, auction totals, Nelson-Siegel). If a single test fails, the site is not updated.",
     "<b>Checked BAM pages.</b> A BAM page is only accepted if it matches the requested date: an error page cannot be mistaken for a day without an auction.",
@@ -2261,7 +2319,7 @@ function renderMethod(){
     fr?"Comment chaque outil est construit":"How each tool is built",
     fr?"Le catalogue des outils du site : ce que fait chacun, la méthode, les sources (avec les liens) et les vérifications. Les documents de référence sont téléchargeables en bas de page.":"The catalogue of the site's tools: what each does, the method, the sources (with links) and the checks. The reference documents can be downloaded at the bottom of the page.",
     `<div class="mt-list">${T.join("")}</div>
-     <section class="mt-card"><div class="mt-hd"><span class="land-num">06</span><h3>${fr?"Automatisation et contrôles":"Automation and checks"}</h3></div>${ul(auto)}</section>
+     <section class="mt-card"><div class="mt-hd"><span class="land-num">${String(++mtN).padStart(2,"0")}</span><h3>${fr?"Automatisation et contrôles":"Automation and checks"}</h3></div>${ul(auto)}</section>
      <section class="pr-sec"><h3>${fr?"Documents à télécharger":"Documents to download"}</h3><div class="mt-docs">${docs.join("")}</div></section>
      <div class="m-notes"><div class="m-notes-hd">${fr?"Construit avec l'IA":"Built with AI"}</div><ul><li>${fr?"Le code de ce site est écrit avec l'aide de Claude (IA), utilisé comme coach et facilitateur technique. Les choix de méthode, les sources retenues et la vérification des chiffres restent les miens.":"This site's code is written with the help of Claude (AI), used as a coach and technical facilitator. The method choices, the sources kept and checking the numbers remain mine."}</li></ul></div>`);
 }

@@ -170,21 +170,26 @@ function dkAuctionTab(){
     if(r.na) det.push(r.na==="emission"?(fr?"taux non calculé : date d'émission officielle non disponible":"yield not computed: official issue date unavailable"):(fr?"taux non calculé : convention non vérifiée":"yield not computed: convention not verified"));
     return `<tr><td><b>${dkAucTenor(r.tenor)}</b></td><td>${dkEch(r.maturity)}${det.length?`<br><span class="dk-sub">${det.join(" · ")}</span>`:""}</td>`
       +`<td>${r.bids==null?"0":prNum(r.bids,0)}</td><td>${r.allotted?prNum(r.allotted,0):`<span class="dk-sub">${fr?"non servi":"not served"}</span>`}</td>`
-      +`<td>${r.cover==null?"n.d.":prNum(r.cover,2)+"x"}</td><td>${r.quote==="price"?(fr?"prix":"price"):(fr?"taux":"rate")}</td><td>${pub}</td><td>${lim}</td>`
-      +`<td><b>${r.y_wavg==null?"n.d.":prPct(r.y_wavg)}</b></td><td>${r.tail_bp==null?"n.d.":dkBp(r.tail_bp)}</td><td>${r.curve==null?"n.d.":prPct(r.curve)}</td><td><b>${dkBp(r.spread_bp)}</b></td></tr>`; });
-  const head=[fr?"Maturité":"Tenor",fr?"Ligne":"Line",fr?"Soumis (MDH)":"Bids (MADm)",fr?"Retenu (MDH)":"Allotted (MADm)",fr?"Couverture":"Cover",fr?"Cotation":"Quoted in",fr?"Moyen pondéré publié":"Published average",fr?"Limite publiée":"Published limit",fr?"Taux moyen":"Average yield",fr?"Queue":"Tail",`${fr?"Courbe BAM":"BAM curve"}<br><span class="dk-sub">${dkDate(a.curve_date)}</span>`,fr?"Écart vs courbe":"vs curve"];
+      +`<td>${r.cover==null?"n.d.":prNum(r.cover,2)+"x"}</td><td>${pub}</td><td>${lim}</td>`
+      +`<td><b>${r.tmp_off==null?(r.allotted?`<span class="dk-sub">${fr?"non publié":"not published"}</span>`:"n.d."):prPct(r.tmp_off)}</b></td><td class="${dkCls(r.chg_bp)}">${r.chg_bp==null?"n.d.":dkBp(r.chg_bp)}</td>`
+      +`<td>${r.quote==="price"?(r.y_wavg==null?"n.d.":prPct(r.y_wavg)):`<span class="dk-sub">${fr?"= TMP":"= TMP"}</span>`}</td><td>${r.tail_bp==null?"n.d.":dkBp(r.tail_bp)}</td><td>${r.curve==null?"n.d.":prPct(r.curve)}</td><td><b>${dkBp(r.spread_bp)}</b></td></tr>`; });
+  const head=[fr?"Maturité":"Tenor",fr?"Ligne":"Line",fr?"Soumis (MDH)":"Bids (MADm)",fr?"Retenu (MDH)":"Allotted (MADm)",fr?"Couverture":"Cover",fr?"Moyen pondéré publié":"Published average",fr?"Limite publiée":"Published limit",fr?"TMP officiel (DTFE)":"Official TMP (DTFE)",fr?"vs dernier TMP":"vs previous TMP",fr?"Taux AMMC recalculé":"Recomputed AMMC yield",fr?"Queue (AMMC)":"Tail (AMMC)",`${fr?"Courbe BAM du":"BAM curve of"} ${a.curve_date?dkDate(a.curve_date):"n.d."}`,fr?"Écart AMMC vs courbe":"AMMC spread to curve"];
   const hRows=L.map(x=>{ const served=x.rows.filter(r=>r.allotted).map(r=>dkAucTenor(r.tenor)).join(", ")||(fr?"aucune":"none");
     return `<tr class="${x===a?"on":""}"><td>${dkDate(x.settle)}</td><td>${prNum(x.bids,0)}</td><td>${prNum(x.allotted,0)}</td><td>${x.served==null?"n.d.":prNum(x.served*100,1)+DK_NB+"%"}</td><td>${served}</td></tr>`; });
-  return `
+  return `${dkPreAuction()}${dkSupply()}
+    <h3 class="dk-h2">${fr?"Résultats des adjudications":"Auction results"}</h3>
     <div class="dk-pick"><label for="dk-settle">${fr?"Date de règlement":"Settlement date"}</label><select id="dk-settle">${opts}</select></div>
     <div class="dk-kpis">${kpi(fr?"Soumis":"Bids", prNum(a.bids,0)+DK_NB+(fr?"MDH":"MADm"))}${kpi(fr?"Levé":"Raised", prNum(a.allotted,0)+DK_NB+(fr?"MDH":"MADm"))}${kpi(fr?"Taux de satisfaction":"Served", a.served==null?"n.d.":prNum(a.served*100,1)+DK_NB+"%")}${kpi(fr?"Couverture globale":"Overall cover", a.allotted?prNum(a.bids/a.allotted,2)+"x":"n.d.")}</div>
     <section class="pr-sec"><h3>${fr?"Résultats par ligne":"Results by line"}</h3>
       <p class="dk-p">${a.src==="api"?(fr?"Source : API officielle de BAM (la page publique de BAM n'était pas joignable ; ces chiffres seront remplacés par ceux de la page au prochain rafraîchissement et tout écart sera signalé).":"Source: BAM's official API (BAM's public page was unreachable; these figures will be replaced by the page's at the next refresh and any difference will be flagged)."):(fr?"Source : page « Résultats des émissions de bons du Trésor » de BAM.":"Source: BAM's \"Treasury bond issuance results\" page.")}</p>
+      ${a.dtfe?`<p class="dk-p">${fr?"TMP officiels : ":"Official TMPs: "}<a href="${a.dtfe.url}" target="_blank" rel="noopener">${fr?`résultat de l'adjudication du ${dkDate(a.dtfe.auction)} (DTFE)`:`result of the ${dkDate(a.dtfe.auction)} auction (DTFE)`}</a></p>`:`<p class="dk-p">${fr?"Le résultat officiel de la DTFE pour cette séance n'a pas pu être retrouvé en ligne : le TMP des lignes cotées en prix n'est pas affiché.":"The DTFE's official result for this session could not be found online: the TMP of price-quoted lines is not shown."}</p>`}
       ${dkTbl(head,rows,"dk-num")}</section>
     <section class="pr-sec"><h3>${fr?`Historique (${L.length} adjudications)`:`History (${L.length} auctions)`}</h3>${dkHistSvg()}
       ${dkTbl([fr?"Règlement":"Settlement",fr?"Soumis (MDH)":"Bids (MADm)",fr?"Levé (MDH)":"Raised (MADm)",fr?"Satisfaction":"Served",fr?"Maturités servies":"Tenors served"],hRows,"dk-num")}</section>
     <section class="pr-sec"><h3>${fr?"Méthode":"Method"}</h3><ul>${(fr?[
       "Source : résultats des émissions de bons du Trésor publiés par BAM, par date de règlement. Montants en millions de dirhams.",
+      "TMP officiel : taux moyen pondéré retenu publié par la DTFE dans le résultat de chaque adjudication (PDF lu automatiquement). Il n'est affiché que si la ligne DTFE concorde avec la ligne BAM (même échéance, même coupon, même montant retenu, même prix moyen)  ; la concordance est vérifiée automatiquement à chaque mise à jour. Lignes à 13 et 26 semaines : BAM publie directement le taux, identique à celui de la DTFE.",
+      "Écart entre le TMP officiel et le taux AMMC recalculé : nul pour les lignes monétaires, 2 pb au plus quand le premier coupon ne dépasse l'année que de quelques semaines, il atteint 5 à 29 pb pour les lignes émises avec un premier coupon long (premier coupon plus d'un an après la jouissance), et il grandit avec la longueur de ce premier coupon. La DTFE ne publie pas sa convention de calcul pour ces lignes ; aucune variante testée (coupon plein, prix pied de coupon, base 360, calendrier de l'émission) ne la reproduit. Le TMP officiel est donc affiché tel quel, et le taux AMMC sert aux comparaisons avec la courbe BAM, qui suit la même convention (la ligne 11/10/2032 ressort à 3,275 % en AMMC et figure à 3,280 % dans la courbe BAM).",
       "Couverture = soumis / retenu ; taux de satisfaction = retenu / soumis. Queue = taux limite − taux moyen pondéré (en pb) : plus elle est grande, plus le Trésor a dû aller chercher des offres chères pour servir le montant.",
       "Lignes à 13 et 26 semaines : BAM publie un taux, repris tel quel (taux monétaire). Autres lignes : BAM publie un prix pied de coupon. Le taux est obtenu en ajoutant le coupon couru puis en résolvant la formule de l'annexe II.2.N de la circulaire AMMC qui correspond à la ligne : (1) maturité initiale ≤ 1 an ; (2) ou (3) maturité résiduelle ≤ 1 an ; (4.1) ligne normale ; (4.2) et (4.3) ligne à premier coupon long. Ce sont les formules du pricer du site, vérifiées à l'identique.",
       "Calendrier des coupons : premier coupon au premier anniversaire de l'échéance situé au moins un an après l'émission (premier coupon long sinon), puis chaque année. Coupon couru = coupon × jours depuis l'émission ou le coupon précédent / A, avec A = 366 si la période de coupon en cours contient un 29 février, 365 sinon. Cette règle reproduit au centime les 50 coupons courus publiés par le Trésor dans 20 communiqués d'émission (juin à novembre 2026) ; un premier coupon court, ou A pris sur l'année civile, ne les reproduit pas.",
@@ -194,6 +199,8 @@ function dkAuctionTab(){
       "Vérifications automatiques à chaque mise à jour : les 50 coupons courus du Trésor reproduits au centime, sommes des lignes égales au total publié par BAM, queue ≥ 0, couverture ≥ 1, et chaque prix recalculé au taux obtenu par le pricer du site redonne le prix publié plus le coupon couru (écart < 10<sup>−8</sup>), avec la même formule et le même A."
     ]:[
       "Source: Treasury bond issuance results published by BAM, by settlement date. Amounts in MAD millions.",
+      "Official TMP: weighted average yield allotted, published by the DTFE in each auction result (PDF read automatically). It is shown only when the DTFE line matches the BAM line (same maturity, coupon, allotted amount and average price); the match is checked automatically at every update. 13- and 26-week lines: BAM publishes the rate directly, identical to the DTFE's.",
+      "Gap between the official TMP and the recomputed AMMC yield: zero for money-market lines, 2 bp at most when the first coupon exceeds a year by only a few weeks, it reaches 5 to 29 bp for lines issued with a long first coupon (first coupon more than a year after the start date), and grows with the length of that first coupon. The DTFE does not publish its convention for these lines; no tested variant (full coupon, clean price, 360-day basis, issue-date calendar) reproduces it. The official TMP is therefore shown as is, and the AMMC yield is used for comparisons with the BAM curve, which follows the same convention (the 11/10/2032 line comes out at 3.275% in AMMC and sits at 3.280% in the BAM curve).",
       "Cover = bids / allotted; served = allotted / bids. Tail = stop-out yield − weighted average yield (in bp): the larger it is, the further the Treasury had to go into expensive bids to fill the amount.",
       "13- and 26-week lines: BAM publishes a rate, used as is (money-market rate). Other lines: BAM publishes a clean price. The yield is obtained by adding accrued interest and solving the formula of annex II.2.N of the AMMC circular that fits the line: (1) initial maturity ≤ 1 year; (2) or (3) residual maturity ≤ 1 year; (4.1) standard line; (4.2) and (4.3) long-first-coupon line. These are the site pricer's formulas, checked to match exactly.",
       "Coupon calendar: first coupon on the first anniversary of the maturity date falling at least one year after issue (long first coupon otherwise), then yearly. Accrued interest = coupon × days since issue or the previous coupon / A, with A = 366 if the current coupon period contains a 29 February, 365 otherwise. This rule reproduces to the centime the 50 accrued coupons the Treasury published in 20 issuance notices (June to November 2026); a short first coupon, or A taken on the calendar year, does not.",
@@ -208,12 +215,119 @@ function dkAuctionTab(){
 function renderDesk(){
   const fr=dkFr(), el=document.getElementById("desk");
   if(typeof DESK==="undefined" || !DESK){ el.innerHTML=pageShell(fr?"Outil":"Tool", fr?"Desk taux MAD":"MAD rates desk", "", `<p>${fr?"Données indisponibles.":"Data unavailable."}</p>`); return; }
-  const body = DKS.tab==="curve" ? dkCurveTab() : (DKS.tab==="auctions" ? dkAuctionTab() : dkNoteTab());
-  const TT={note:fr?"Note du matin":"Morning note",curve:fr?"Courbe et rich/cheap":"Curve and rich/cheap",auctions:fr?"Adjudications du Trésor":"Treasury auctions"};
+  const body = DKS.tab==="curve" ? dkCurveTab()+dkEbond() : (DKS.tab==="auctions" ? dkAuctionTab() : (DKS.tab==="carry" ? dkCarryTab() : (DKS.tab==="liq" ? dkLiqTab() : dkNoteTab())));
+  const TT={note:fr?"Note du matin":"Morning note",curve:fr?"Courbe et rich/cheap":"Curve and rich/cheap",auctions:fr?"Adjudications du Trésor":"Treasury auctions",carry:fr?"Portage et roll-down":"Carry and roll-down",liq:fr?"Liquidité du marché monétaire":"Money-market liquidity"};
   el.innerHTML=pageShell(fr?"Outils pour le desk taux":"Tools for the rates desk", TT[DKS.tab]||TT.note,
     fr?`Recalculé automatiquement à partir des publications de Bank Al-Maghrib. Courbe BAM au ${dkDate(DESK.asof)}, page générée le ${dkDate(DESK.built)}. Méthode et sources détaillées sur la page Méthodologie.`
       :`Recomputed automatically from Bank Al-Maghrib's publications. BAM curve as of ${dkDate(DESK.asof)}, page generated on ${dkDate(DESK.built)}. Method and sources in detail on the Methodology page.`,
     `<div id="dk-body">${body}</div>`);
   const c=document.getElementById("dk-copy"); if(c) c.addEventListener("click",dkCopy);
   const s=document.getElementById("dk-settle"); if(s) s.addEventListener("change",()=>{ DKS.settle=s.value; renderDesk(); });
+  const hz=document.getElementById("dk-h"); if(hz) hz.addEventListener("change",()=>{ DKC.h=hz.value; renderDesk(); });
+  const fi=document.getElementById("dk-fin"); if(fi) fi.addEventListener("change",()=>{ const v=parseFloat(fi.value); if(isFinite(v)){ DKC.fin=v; renderDesk(); } });
+}
+
+/* ---------- DTFE : seance a venir, offre du Tresor, E-Bond, portage & roll-down, liquidite ---------- */
+function dkIso2Ech(iso){ const [y,m,d]=iso.split("-"); return dkEch(`${d}/${m}/${y}`); }
+function dkPreAuction(){
+  const fr=dkFr(), P=DESK.preauction; if(!P) return "";
+  const rows=P.lines.map(l=>{
+    const eb=l.ebond&&l.ebond.sell!=null?`${prNum(l.ebond.sell,2)} / ${prNum(l.ebond.buy,2)}${DK_NB}%`:"n.d.";
+    const ls=l.last_served;
+    const hist=l.history.filter(h=>h.bids).slice(0,4).map(h=>`${dkDate(h.auction)} : ${h.allotted?prNum(h.allotted,0):"0"} / ${prNum(h.bids,0)}${h.tmp!=null?(fr?" à ":" at ")+dkPctNum(h.tmp):""}`).join("<br>");
+    return `<tr><td><b>${fr?l.tenor:dkAucTenor(l.tenor)}</b><br><span class="dk-sub">${l.isin||(fr?"nouvelle ligne":"new line")}</span></td>`
+      +`<td>${dkIso2Ech(l.maturity)}<br><span class="dk-sub">coupon ${prNum(l.coupon,2)}${DK_NB}%${l.first_coupon&&l.first_coupon>l.jouissance?` · ${fr?"1er coupon":"1st coupon"} ${dkDate(l.first_coupon)}`:""}</span></td>`
+      +`<td>${l.cc==null?"n.d.":prNum(l.cc,2)}</td><td>${eb}${l.ebond?`<br><span class="dk-sub">${dkDate(l.ebond.date)}</span>`:""}</td>`
+      +`<td>${l.curve==null?"n.d.":prPct(l.curve)}<br><span class="dk-sub">${l.curve_kind==="mon"?(fr?"monétaire":"money-market"):(fr?"actuariel":"actuarial")}</span></td>`
+      +`<td>${ls?dkPctNum(ls.tmp)+`<br><span class="dk-sub">${dkDate(ls.auction)}</span>`:"n.d."}</td><td class="dk-hist">${hist||"n.d."}</td></tr>`; });
+  const head=[fr?"Maturité":"Tenor",fr?"Ligne":"Line",fr?"Coupon couru (DH / 100 000)":"Accrued (MAD / 100,000)",fr?"E-Bond vente / achat":"E-Bond offer / bid",fr?"Courbe BAM":"BAM curve",fr?"Dernier TMP de la ligne":"Line's last TMP",fr?"Dernières séances (retenu / soumis, MDH)":"Recent sessions (allotted / bids, MADm)"];
+  const status=P.result_published?(fr?"Résultat publié : voir le tableau des résultats ci-dessous.":"Result published: see the results table below."):(fr?"Résultat pas encore publié.":"Result not yet published.");
+  return `<section class="pr-sec"><h3>${fr?`Séance du ${dkDate(P.seance)}`:`Session of ${dkDate(P.seance)}`}</h3>
+    <p class="dk-p">${fr?`Maturités annoncées par la DTFE : ${P.tenors}. Règlement le ${dkDate(P.settle)}. ${status} Courbe BAM du ${dkDate(P.curve_date)}, interpolée à la maturité résiduelle au règlement.`:`Settlement on ${dkDate(P.settle)}. ${status} BAM curve of ${dkDate(P.curve_date)}, interpolated at the residual maturity on settlement.`} <a href="${P.url}" target="_blank" rel="noopener">${fr?"Communiqué de la DTFE":"DTFE notice"}</a></p>
+    ${dkTbl(head,rows,"dk-num")}</section>`;
+}
+function dkSupply(){
+  const fr=dkFr(), S=DESK.supply; if(!S||!S.length) return "";
+  const MF=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
+  const lab=m=>{ const [y,mm]=m.split("-").map(Number); return fr?`${MF[mm-1]} ${y}`:`${DK_MON[mm-1]} ${y}`; };
+  const rows=S.map(r=>`<tr><td><b>${lab(r.month)}</b></td><td>${r.lo==null?(fr?"non publié":"not published"):(r.url?`<a href="${r.url}" target="_blank" rel="noopener">${prNum(r.lo,1)} ${fr?"à":"to"} ${prNum(r.hi,1)}</a>`:`${prNum(r.lo,1)} ${fr?"à":"to"} ${prNum(r.hi,1)}`)}</td><td>${prNum(r.raised,2)}</td><td>${r.n}</td></tr>`);
+  return `<section class="pr-sec"><h3>${fr?"Offre du Trésor : besoin annoncé et montant levé":"Treasury supply: announced need and amount raised"}</h3>
+    <p class="dk-p">${fr?"Chaque début de mois, la DTFE annonce une fourchette de montant à lever par adjudication. Montant levé : somme des montants retenus publiés par BAM, par mois de règlement. Les deux ne coïncident pas toujours (la DTFE ne précise pas la convention de date, et l'annonce est prévisionnelle) : le tableau les met côte à côte sans en déduire de « reste à lever ».":"At the start of each month the DTFE announces a range to raise through auctions. Amount raised: sum of the allotted amounts published by BAM, by settlement month. The two do not always match (the DTFE does not state its date convention, and the announcement is a forecast): the table shows them side by side without inferring an \"amount left to raise\"."}</p>
+    ${dkTbl([fr?"Mois":"Month",fr?"Besoin annoncé (MMDH)":"Announced need (MADbn)",fr?"Levé (MMDH)":"Raised (MADbn)",fr?"Adjudications":"Auctions"],rows,"dk-num")}</section>`;
+}
+function dkEbond(){
+  const fr=dkFr(), E=DESK.ebond; if(!E) return "";
+  const rows=E.rows.map(r=>`<tr><td><b>${dkIso2Ech(r.maturity)}</b><br><span class="dk-sub">${r.isin}</span></td><td>${prNum(r.coupon,2)}${DK_NB}%</td><td>${dkPctNum(r.sell,2)}</td><td>${dkPctNum(r.buy,2)}</td><td>${r.mid==null?"n.d.":dkPctNum(r.mid,3)}</td><td><b>${r.spread_bp==null?"n.d.":prNum(r.spread_bp,0)+DK_NB+(fr?"pb":"bp")}</b></td><td>${r.min_mdh}</td><td>${r.bam==null?"n.d.":dkPctNum(r.bam,2)}</td><td>${r.bam==null||r.mid==null?"n.d.":dkBp((r.mid-r.bam)*100)}</td><td class="${dkCls(r.d1w_bp)}">${dkBp(r.d1w_bp)}</td></tr>`);
+  const H=E.history, avg=H.length?H.reduce((s,x)=>s+x.avg_spread_bp,0)/H.length:null, today=H.length?H[H.length-1].avg_spread_bp:null;
+  return `<section class="pr-sec"><h3>${fr?"Marché secondaire : cotations E-Bond Maroc":"Secondary market: E-Bond Maroc quotes"}</h3>
+    <p class="dk-p">${fr?`Meilleurs taux affichés par les intermédiaires en valeurs du Trésor à la clôture du ${dkDate(E.date)} (publication de la DTFE). Taux à la vente : l'IVT vend à ce taux (le plus bas) ; taux à l'achat : il achète à ce taux. La fourchette mesure la liquidité de la ligne : plus elle est large, plus un aller-retour coûte cher. Fourchette moyenne du jour : ${today==null?"n.d.":prNum(today,1)} pb, contre ${avg==null?"n.d.":prNum(avg,1)} pb en moyenne sur ${E.n_days} séances depuis le ${dkDate(E.first)}.`:`Best yields shown by the Treasury dealers at the close of ${dkDate(E.date)} (DTFE publication). Offer yield: the dealer sells at this yield (the lower one); bid yield: it buys at this yield. The spread measures the line's liquidity: the wider it is, the more a round trip costs. Average spread today: ${today==null?"n/a":prNum(today,1)} bp, vs ${avg==null?"n/a":prNum(avg,1)} bp on average over ${E.n_days} sessions since ${dkDate(E.first)}.`} <a href="${E.url}" target="_blank" rel="noopener">${fr?"Communiqué du jour":"Today's notice"}</a></p>
+    ${dkTbl([fr?"Échéance":"Maturity","Coupon",fr?"Vente":"Offer",fr?"Achat":"Bid",fr?"Milieu":"Mid",fr?"Fourchette":"Spread",fr?"Min. coté (MDH)":"Min. size (MADm)",fr?"Taux BAM":"BAM rate",fr?"Milieu − BAM":"Mid − BAM",fr?"Milieu, 1 sem.":"Mid, 1 wk"],rows,"dk-num")}</section>`;
+}
+const DKC={ h:"30", fin:null };
+function dkCarryTab(){
+  const fr=dkFr(), C=DESK.carry; if(!C) return `<p>${fr?"Données indisponibles.":"Data unavailable."}</p>`;
+  if(DKC.fin==null) DKC.fin=C.fin_default!=null?C.fin_default:2.25;
+  const h=+DKC.h, f=DKC.fin/100;
+  const calc=C.rows.filter(r=>r.roll_bp[DKC.h]!=null).map(r=>{
+    const y=r.y_act/100, D=r.dmod;
+    const carryPct=(y*h/365 - f*h/360)*100;          // revenu net sur l'horizon, en % du prix
+    const rollPct=r.roll_bp[DKC.h]/100*D;             // gain de prix du roll-down, en %
+    const tot=carryPct+rollPct;
+    return Object.assign({},r,{carryPct,rollPct,tot,carryBp:carryPct/D*100,be:tot/D*100}); }).sort((a,b)=>b.tot-a.tot);
+  const rows=calc.map(r=>`<tr><td><b>${dkEch(r.echeance)}</b></td><td>${prNum(r.years,2)}</td><td>${dkPctNum(r.y_act)}</td><td>${r.coupon==null?`<span class="dk-sub">${fr?"≈ taux":"≈ yield"}</span>`:prNum(r.coupon,2)+DK_NB+"%"}</td><td>${prNum(r.dmod,2)}</td>`
+    +`<td class="${dkCls(r.roll_bp[DKC.h])}">${dkBp(r.roll_bp[DKC.h])}</td><td class="${dkCls(r.carryBp)}">${dkBp(r.carryBp)}</td><td><b>${dkBp(r.be)}</b></td><td class="${dkCls(r.tot)}"><b>${dkSign(r.tot,2)}${DK_NB}%</b></td></tr>`);
+  const head=[fr?"Échéance":"Maturity",fr?"Années":"Years",fr?"Taux actuariel":"Actuarial yield","Coupon",fr?"Duration mod.":"Mod. duration","Roll-down",fr?"Portage":"Carry",fr?"Point mort":"Breakeven",fr?"Rendement sur l'horizon":"Horizon return"];
+  return `
+    <div class="dk-pick dk-carry-in"><label for="dk-h">${fr?"Horizon":"Horizon"}</label><select id="dk-h"><option value="30" ${DKC.h==="30"?"selected":""}>${fr?"1 mois (30 j)":"1 month (30 d)"}</option><option value="91" ${DKC.h==="91"?"selected":""}>${fr?"3 mois (91 j)":"3 months (91 d)"}</option></select>
+      <label for="dk-fin">${fr?"Taux de financement (%)":"Funding rate (%)"}</label><input id="dk-fin" type="number" step="0.01" value="${DKC.fin.toFixed(3)}"></div>
+    <section class="pr-sec"><h3>${fr?"Ce que rapporte chaque ligne si la courbe ne bouge pas":"What each line earns if the curve does not move"}</h3>
+      <p class="dk-p">${fr?`Courbe BAM du ${dkDate(C.date)}. Financement par défaut : MONIA du ${dkDate(C.fin_date)} (${dkPctNum(C.fin_default)}), à remplacer par le coût de repo du desk. Classement par rendement sur l'horizon. Point mort : de combien le taux de la ligne peut monter sur l'horizon avant que la position perde de l'argent.`:`BAM curve of ${dkDate(C.date)}. Default funding: MONIA of ${dkDate(C.fin_date)} (${dkPctNum(C.fin_default)}), to be replaced by the desk's repo cost. Ranked by horizon return. Breakeven: how far the line's yield can rise over the horizon before the position loses money.`}</p>
+      ${dkTbl(head,rows,"dk-num")}</section>
+    <section class="pr-sec"><h3>${fr?"Méthode":"Method"}</h3><ul>${(fr?[
+      "Roll-down : en vieillissant, la ligne descend le long de la courbe. Roll-down = taux à sa maturité résiduelle aujourd'hui − taux de la courbe à la maturité résiduelle moins l'horizon (interpolation du pricer, taux ramenés en actuariel base 365). Positif : le taux baisse en vieillissant, la ligne gagne du prix.",
+      "Portage (en % du prix) = taux actuariel × jours/365 − taux de financement × jours/360 (financement monétaire, base 360). Affiché aussi en points de base de taux : portage en % / duration modifiée.",
+      "Rendement sur l'horizon ≈ portage + roll-down × duration modifiée. Point mort = rendement sur l'horizon / duration modifiée, en pb.",
+      "Duration modifiée : coupons annuels aux dates anniversaires de l'échéance, coupon de la ligne tiré des cotations E-Bond (même échéance) ; sans cotation, coupon pris égal au taux (titre au pair, signalé « ≈ taux »). Lignes à un an ou moins : titre monétaire.",
+      "Hypothèses : courbe inchangée sur l'horizon, approximation au premier ordre (sans convexité), pas de coupon détaché pendant l'horizon pris en compte séparément. C'est un outil de classement, pas une valorisation."
+    ]:[
+      "Roll-down: as it ages, the line slides down the curve. Roll-down = yield at its residual maturity today − curve yield at the residual maturity minus the horizon (pricer interpolation, yields converted to 365-day actuarial). Positive: the yield falls as it ages, the line gains price.",
+      "Carry (in % of price) = actuarial yield × days/365 − funding rate × days/360 (money-market funding, 360-day basis). Also shown in basis points of yield: carry in % / modified duration.",
+      "Horizon return ≈ carry + roll-down × modified duration. Breakeven = horizon return / modified duration, in bp.",
+      "Modified duration: annual coupons on the maturity's anniversaries, coupon taken from the E-Bond quotes (same maturity); without a quote, coupon set equal to the yield (par bond, flagged \"≈ yield\"). Lines of one year or less: money-market instrument.",
+      "Assumptions: unchanged curve over the horizon, first-order approximation (no convexity), no separate treatment of a coupon paid during the horizon. It is a ranking tool, not a valuation."
+    ]).map(x=>`<li>${x}</li>`).join("")}</ul></section>`;
+}
+function dkLiqSvg(days){
+  const fr=dkFr(), W=760, H=220, ml=50, mr=12, mt=14, mb=34; if(!days.length) return "";
+  const mx=Math.max(...days.map(d=>d.amount)), bw=(W-ml-mr)/days.length, Y=v=>H-mb-v/mx*(H-mt-mb);
+  let g=""; const step=Math.pow(10,Math.floor(Math.log10(mx||1)));
+  for(let v=0; v<=mx; v+=step*(mx/step>5?2:1)) g+=`<line x1="${ml}" x2="${W-mr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${ml-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="var(--muted)">${prNum(v,0)}</text>`;
+  days.forEach((d,i)=>{ const x=ml+i*bw+bw*0.15, w=bw*0.7;
+    g+=`<rect x="${x}" y="${Y(d.pension)}" width="${w}" height="${H-mb-Y(d.pension)}" fill="var(--blue)"/><rect x="${x}" y="${Y(d.amount)}" width="${w}" height="${Y(d.pension)-Y(d.amount)}" fill="var(--hike)"/>`;
+    if(i%Math.ceil(days.length/8)===0) g+=`<text x="${x+w/2}" y="${H-12}" text-anchor="middle" font-size="10.5" fill="var(--muted)">${d.date.slice(8)}/${d.date.slice(5,7)}</text>`; });
+  return `<div class="pr-curve"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${fr?"Placements quotidiens du Trésor, en MDH":"Daily Treasury placements, MADm"}">${g}</svg></div><div class="dk-leg"><span><i class="dk-sq" style="background:var(--blue)"></i>${fr?"avec prise en pension":"repo"}</span><span><i class="dk-sq" style="background:var(--hike)"></i>${fr?"en blanc (sans garantie)":"unsecured"}</span></div>`;
+}
+function dkLiqTab(){
+  const fr=dkFr(), L=DESK.liquidity; if(!L) return `<p>${fr?"Données indisponibles.":"Data unavailable."}</p>`;
+  const pol=L.policy.rate, mon={}; (L.monia||[]).forEach(m=>mon[m.date]=m);
+  const days=L.days.slice(-40);
+  const rows=days.slice().reverse().map(d=>{ const m=mon[d.date];
+    return `<tr><td>${dkDate(d.date)}</td><td><b>${prNum(d.amount,0)}</b></td><td>${prNum(d.pension,0)}</td><td>${prNum(d.blanc,0)}</td><td>${d.ops}</td><td>${dkPctNum(d.rate,3)}</td><td>${m?dkPctNum(m.monia):"n.d."}</td><td>${dkBp((d.rate-pol)*100)}</td></tr>`; });
+  const ops=L.ops.slice(0,15).map(o=>`<tr><td>${dkDate(o.settle)}</td><td>${o.kind==="pension"?(fr?"pension":"repo"):(fr?"blanc":"unsecured")}</td><td>${o.days} ${fr?"j":"d"}</td><td>${prNum(o.amount,0)}</td><td>${dkPctNum(o.rate,2)}</td></tr>`);
+  return `
+    <section class="pr-sec"><h3>${fr?"Placements des excédents du Trésor":"Treasury cash placements"}</h3>
+      <p class="dk-p">${fr?`Chaque jour, le Trésor place sa trésorerie excédentaire auprès des banques, en pension (contre titres) ou en blanc (sans garantie). Ces placements apportent de la liquidité au marché monétaire et donnent un taux de marché quotidien. Taux directeur : ${dkPctNum(pol,2)}. Source : communiqués de la DTFE, ${L.days.length} jours depuis le ${L.days.length?dkDate(L.days[0].date):""}.`:`Every day the Treasury lends its excess cash to banks, through repo (against securities) or unsecured. These placements add liquidity to the money market and give a daily market rate. Policy rate: ${dkPctNum(pol,2)}. Source: DTFE notices, ${L.days.length} days since ${L.days.length?dkDate(L.days[0].date):""}.`}</p>
+      ${dkLiqSvg(days)}
+      ${dkTbl([fr?"Règlement":"Settlement",fr?"Total placé (MDH)":"Total placed (MADm)",fr?"En pension":"Repo",fr?"En blanc":"Unsecured",fr?"Opérations":"Operations",fr?"Taux moyen pondéré":"Weighted rate","MONIA",fr?"Taux moyen − directeur":"Rate − policy"],rows,"dk-num")}</section>
+    <section class="pr-sec"><h3>${fr?"Dernières opérations":"Latest operations"}</h3>
+      ${dkTbl([fr?"Règlement":"Settlement",fr?"Nature":"Type",fr?"Durée":"Term",fr?"Montant (MDH)":"Amount (MADm)",fr?"Taux":"Rate"],ops,"dk-num")}</section>
+    <section class="pr-sec"><h3>${fr?"Méthode et limites":"Method and limits"}</h3><ul>${(fr?[
+      "Chaque communiqué de placement est lu et contrôlé : la durée doit correspondre à l'écart entre les dates de règlement et d'échéance. Un communiqué incohérent n'est pas retenu (cas du 30/10/2026, échéance publiée « 02 octobre » pour un placement de 3 jours).",
+      "Taux moyen pondéré du jour = moyenne des taux des opérations réglées ce jour-là, pondérée par les montants.",
+      "Les opérations de Bank Al-Maghrib (avances à 7 jours, pensions, prêts garantis) ne sont pas encore intégrées : son API officielle renvoie une réponse vide pour ce service."
+    ]:[
+      "Each placement notice is read and checked: the term must match the gap between settlement and maturity dates. An inconsistent notice is not kept (case of 30/10/2026, maturity published as \"02 October\" for a 3-day placement).",
+      "Daily weighted rate = average of the rates of the operations settled that day, weighted by amount.",
+      "Bank Al-Maghrib's own operations (7-day advances, repos, secured loans) are not integrated yet: its official API returns an empty answer for that service."
+    ]).map(x=>`<li>${x}</li>`).join("")}</ul></section>`;
 }
