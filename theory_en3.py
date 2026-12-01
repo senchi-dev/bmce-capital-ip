@@ -1,4 +1,5 @@
 """Page 'Model theory' : English text, part 3 (few events, inputs, backtesting, example, limits, glossary, references)."""
+from theory_results import results_section
 from theory_common import eq, sym, call, tbl
 
 
@@ -105,7 +106,9 @@ def part3():
         + call("note", "Why this is only a toy", "Five cases cannot distinguish skill from luck: the 95% interval on a recall of 2 out of 3 runs from about 9% to 99%. A real backtest faces the same problem with @@MOVES@@ events, which is why intervals and baselines come first.")
     )))
 
-    out.append(("limits", "13. Limits, risks and what would change my mind", (
+    out.append(results_section("en"))
+
+    out.append(("limits", "14. Limits, risks and what would change my mind", (
         "<ul>"
         "<li><b>Tiny, clustered sample.</b> @@MOVES@@ moves in streaks; effective independent information is smaller still.</li>"
         "<li><b>Regime changes.</b> The reaction function itself changes when the policy regime does (the Lucas critique): coefficients estimated on one era may not hold in the next.</li>"
@@ -119,7 +122,7 @@ def part3():
                "If it does not, the correct conclusion is 'these data do not allow reliable anticipation', which is a legitimate and useful finding, not a failure to be hidden.")
     )))
 
-    out.append(("glossary", "14. Glossary and formula sheet", (
+    out.append(("glossary", "15. Glossary and formula sheet", (
         "<h4>Terms</h4>"
         + sym([("Basis point (bp)", "0.01 percentage point; a 25 bp cut takes 3.00% to 2.75%"),
                ("Key rate", "BAM's policy rate (taux directeur)"), ("Output gap", "actual minus potential GDP, in % of potential"),
@@ -148,7 +151,7 @@ def part3():
         ])
     )))
 
-    out.append(("refs", "15. References", (
+    out.append(("refs", "16. References", (
         "<ul>"
         "<li>Bank Al-Maghrib. <i>Dispositif de prévision</i> (forecasting framework), bkam.ma, section Politique monétaire.</li>"
         "<li>Taylor, J. B. (1993). Discretion versus policy rules in practice. <i>Carnegie-Rochester Conference Series on Public Policy</i>.</li>"

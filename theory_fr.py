@@ -13,8 +13,8 @@ def part1():
 
     out.append(("status", "Statut et mode de lecture", (
         call("warn", "À lire en premier",
-             "Cette page est la <b>conception théorique</b> du modèle d'anticipation. <b>Aucun modèle n'a encore été estimé ni backtesté.</b> "
-             "Tout ce qui suit décrit ce qui sera construit, pourquoi, et comment il sera jugé. Les résultats ne seront ajoutés qu'après un vrai test walk-forward (section 11). "
+             "Cette page est la <b>conception théorique</b> du modèle d'anticipation. <b>Un premier modèle de base (v1) a été estimé et backtesté : ses résultats, bons sur le papier mais fragiles, sont en section 13.</b> "
+             "Le reste décrit comment le modèle est construit, pourquoi, et comment il est jugé (section 11). "
              "Les nombres marqués <i>illustratif</i> sont inventés pour enseigner un calcul et ne sont pas des résultats.")
         + call("note", "Qui a écrit ceci et comment",
                "Ce site est construit avec l'aide de Claude (IA), utilisé comme coach et facilitateur technique. L'auteur apprend les statistiques et ne prétend pas les maîtriser ; "

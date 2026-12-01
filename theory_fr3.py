@@ -1,4 +1,5 @@
 """Page 'Theorie du modele' : texte francais, partie 3 (peu d'evenements, inputs, backtest, exemple, limites, glossaire, references)."""
+from theory_results import results_section
 from theory_common import eq, sym, call, tbl
 
 
@@ -105,7 +106,9 @@ def part3():
         + call("note", "Pourquoi ce n'est qu'un jouet", "Cinq cas ne permettent pas de distinguer compétence et chance : l'intervalle à 95 % d'un rappel de 2 sur 3 va d'environ 9 % à 99 %. Un vrai backtest rencontre le même problème avec @@MOVES@@ événements, c'est pourquoi les intervalles et les références passent en premier.")
     )))
 
-    out.append(("limits", "13. Limites, risques et ce qui me ferait changer d'avis", (
+    out.append(results_section("fr"))
+
+    out.append(("limits", "14. Limites, risques et ce qui me ferait changer d'avis", (
         "<ul>"
         "<li><b>Échantillon minuscule et groupé.</b> @@MOVES@@ mouvements par séries ; l'information indépendante effective est encore plus petite.</li>"
         "<li><b>Changements de régime.</b> La fonction de réaction elle-même change quand le régime de politique change (critique de Lucas) : des coefficients estimés sur une époque peuvent ne pas tenir sur la suivante.</li>"
@@ -119,7 +122,7 @@ def part3():
                "Si ce n'est pas le cas, la bonne conclusion est « ces données ne permettent pas une anticipation fiable », ce qui est un résultat légitime et utile, pas un échec à cacher.")
     )))
 
-    out.append(("glossary", "14. Glossaire et aide-mémoire des formules", (
+    out.append(("glossary", "15. Glossaire et aide-mémoire des formules", (
         "<h4>Termes</h4>"
         + sym([("Point de base (pb)", "0,01 point de pourcentage ; une baisse de 25 pb fait passer de 3,00 % à 2,75 %"),
                ("Taux directeur", "taux de politique monétaire de BAM"), ("Output gap", "PIB effectif moins PIB potentiel, en % du potentiel"),
@@ -148,7 +151,7 @@ def part3():
         ])
     )))
 
-    out.append(("refs", "15. Références", (
+    out.append(("refs", "16. Références", (
         "<ul>"
         "<li>Bank Al-Maghrib. <i>Dispositif de prévision</i>, bkam.ma, rubrique Politique monétaire.</li>"
         "<li>Taylor, J. B. (1993). Discretion versus policy rules in practice. <i>Carnegie-Rochester Conference Series on Public Policy</i>.</li>"
