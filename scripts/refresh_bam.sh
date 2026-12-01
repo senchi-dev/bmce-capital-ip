@@ -1,0 +1,20 @@
+#!/bin/bash
+# Lance par launchd (~/Library/LaunchAgents/com.marwane.bmceip.bamsync.plist), 3 fois par jour.
+# bkam.ma bloque les serveurs de GitHub Actions : les donnees BAM du desk (courbe, adjudications, MONIA)
+# sont donc recuperees depuis ce Mac, puis seul le cache est pousse ; ce push declenche le build et le
+# deploiement CI. Ne committe que les deux fichiers de donnees, jamais le reste de l'arbre de travail.
+set -u
+cd /Users/mwn/world-data || exit 1
+LOG="$HOME/Library/Logs/bmceip-bamsync.log"
+FILES="data/desk_cache.json data/courbe_bam_latest.json"
+echo "===== $(date '+%F %T')" >> "$LOG"
+git pull --rebase --autostash -q >> "$LOG" 2>&1 || { echo "git pull KO" >> "$LOG"; exit 1; }
+/usr/bin/python3 -c "import sys,warnings; warnings.filterwarnings('ignore'); sys.path.insert(0,'.'); import desk; sys.exit(0 if desk.sync_bam() else 2)" >> "$LOG" 2>&1 \
+  || { echo "sync BAM KO (bkam injoignable ?)" >> "$LOG"; exit 1; }
+if git diff --quiet -- $FILES; then echo "rien de neuf" >> "$LOG"; exit 0; fi
+git commit -q -m "data: BAM desk refresh $(date '+%F %H:%M')" -- $FILES >> "$LOG" 2>&1 || { echo "commit KO" >> "$LOG"; exit 1; }
+for k in 1 2 3; do
+  git push -q >> "$LOG" 2>&1 && { echo "push OK" >> "$LOG"; exit 0; }
+  git pull --rebase --autostash -q >> "$LOG" 2>&1
+done
+echo "push KO" >> "$LOG"; exit 1

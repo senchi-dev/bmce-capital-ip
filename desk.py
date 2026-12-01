@@ -79,7 +79,13 @@ def _rows(table_html):
     return out
 
 
+_BKAM_DOWN = False   # disjoncteur : bkam.ma bloque les serveurs GitHub ; apres un echec complet, on n'insiste plus
+
+
 def _get(url, params):
+    global _BKAM_DOWN
+    if _BKAM_DOWN:
+        return None
     for k in range(3):
         try:
             r = requests.get(url, params=params, headers=UA, timeout=25)
@@ -87,6 +93,7 @@ def _get(url, params):
             return r.text
         except Exception:
             time.sleep(1.5 * (k + 1))
+    _BKAM_DOWN = True
     return None
 
 
@@ -162,6 +169,34 @@ def parse_monia(page):
 def fetch_monia():
     page = _get(MONIA_URL, {})
     return parse_monia(page) if page else []
+
+
+def sync_monia():
+    """Fusionne les 10 dernieres seances publiees dans le cache (garde ~60 seances). Renvoie l'historique en cache."""
+    cache = _load_cache()
+    store = {r["date"]: r for r in cache.get("monia", [])}
+    for r in fetch_monia():
+        store[r["date"]] = r
+    hist = [store[k] for k in sorted(store)][-60:]
+    cache["monia"] = hist
+    CACHE.write_text(json.dumps(cache, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
+    return hist
+
+
+def sync_bam(today=None, log=print):
+    """Rafraichit toutes les donnees BAM du desk (a lancer depuis une machine qui atteint bkam.ma).
+    Met aussi a jour data/courbe_bam_latest.json, la courbe du pricer, au meme format que build.load_courbe_bam."""
+    today = today or date.today()
+    curves, n1 = _sync("curve", fetch_ref_curve, CURVE_WINDOW_DAYS, today)
+    auctions, n2 = _sync("auction", fetch_auction, AUCTION_WINDOW_DAYS, today)
+    monia = sync_monia()
+    if curves:
+        last = max(curves)
+        (ROOT / "data" / "courbe_bam_latest.json").write_text(
+            json.dumps({"date": last, "points": curves[last]}, ensure_ascii=False, indent=1), encoding="utf-8")
+    log(f"BAM : {len(curves)} courbes ({n1} req.), {len(auctions)} adjudications ({n2} req.), "
+        f"MONIA {len(monia)} seances, bkam {'injoignable' if _BKAM_DOWN else 'OK'}")
+    return not _BKAM_DOWN
 
 
 # ---------------------------------------------------------------- cache incremental
@@ -470,8 +505,8 @@ def build_desk(policy, today=None, fred_key=None, log=print):
     auc = [auction_metrics(iso, auctions[iso], curves) for iso in sorted(auctions)]
 
     # 4) MONIA
-    monia = fetch_monia()
-    log(f"{'Desk : MONIA':<30} {len(monia)} jours")
+    monia = sync_monia()
+    log(f"{'Desk : MONIA':<30} {len(monia)} jours{' (cache, bkam injoignable)' if _BKAM_DOWN else ''}")
 
     # 5) international
     glob = []
