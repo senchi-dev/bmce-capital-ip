@@ -44,7 +44,7 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "chore: refresh data [skip ci]"
           # Le Mac pousse data/ pendant que la CI construit : on rebase sur ces commits (aucun ne touche public/).
-          for k in 1 2 3; do git push && exit 0; git pull --rebase; done
+          for k in 1 2 3; do git push && exit 0; git pull --rebase --autostash; done
           exit 1
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
