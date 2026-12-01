@@ -10,6 +10,9 @@ function dkSign(x,d){ const h=0.5*Math.pow(10,-d); if(x>=h) return "+"+prNum(x,d
 function dkBp(x,d){ if(x==null||isNaN(x)) return "n.d."; return dkSign(x,d==null?1:d)+DK_NB+(dkFr()?"pb":"bp"); }
 function dkPctNum(v,d){ return v==null?"n.d.":prNum(v,d==null?3:d)+DK_NB+"%"; }   // v deja en %
 function dkCls(x){ return x==null?"":(x>0.05?"dk-up":(x<-0.05?"dk-dn":"")); }
+/* variations de la note : ⟦+x⟧ vert (hausse), ⟦−x⟧ rouge (baisse) */
+function dkMark(s){ return s.replace(/⟦([^⟧]*)⟧/g,(m,v)=>`<span class="${v[0]==="+"?"dk-up":(v[0]==="−"?"dk-dn":"")}">${v}</span>`); }
+function dkPlain(s){ return s.replace(/[⟦⟧]/g,""); }
 function dkTbl(head,rows,cls){ return `<div class="th-tbl ${cls||""}"><table><thead><tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div>`; }
 function dkTenorLabel(t){ return dkFr()?t.fr:t.en; }
 function dkAucTenor(s){ if(dkFr()) return s; const m=/(\d+)\s*(semaines|ans|an)/.exec(s); return m?m[1]+(m[2]==="semaines"?"w":"y"):s; }
@@ -17,7 +20,7 @@ function dkAucTenor(s){ if(dkFr()) return s; const m=/(\d+)\s*(semaines|ans|an)/
 /* ---------- onglet 1 : note du matin ---------- */
 function dkNoteTab(){
   const fr=dkFr(), D=DESK, C=D.comps;
-  const paras=D.note[fr?"fr":"en"];
+  const secs=D.note[fr?"fr":"en"];
   const title=(fr?"Note du matin, desk taux MAD : ":"Morning note, MAD rates desk: ")+dkDate(D.built);
   const tRows=D.tenors.map(t=>`<tr><td><b>${dkTenorLabel(t)}</b></td><td>${prNum(t.days,0)}</td><td>${t.level==null?"n.d.":prPct(t.level)}</td>`
     +["d1d","d1w","d1m"].map(k=>`<td class="${dkCls(t[k])}">${dkBp(t[k])}</td>`).join("")+`</tr>`);
@@ -26,7 +29,7 @@ function dkNoteTab(){
     (fr?"1 semaine":"1 week")+`<br><span class="dk-sub">vs ${dkDate(C["1w"])}</span>`,
     (fr?"1 mois":"1 month")+`<br><span class="dk-sub">vs ${dkDate(C["1m"])}</span>`];
   const pol=D.policy.rate;
-  const mRows=D.monia.slice().reverse().map(m=>`<tr><td>${dkDate(m.date)}</td><td>${dkPctNum(m.monia)}</td><td class="${dkCls(m.monia-pol)}">${dkBp((m.monia-pol)*100)}</td><td>${prNum(m.volume,0)}</td><td>${dkDate(m.published)}</td></tr>`);
+  const mRows=D.monia.slice().reverse().map(m=>`<tr><td>${dkDate(m.date)}</td><td>${dkPctNum(m.monia)}</td><td>${dkBp((m.monia-pol)*100)}</td><td>${prNum(m.volume,0)}</td><td>${dkDate(m.published)}</td></tr>`);
   const gRows=D.global.map(g=>{
     const ch = g.kind==="rate" ? dkBp((g.value-g.prev)*100,0) : dkSign((g.value/g.prev-1)*100,2)+DK_NB+"%";
     const val = g.kind==="rate" ? dkPctNum(g.value,2) : prNum(g.value, g.kind==="fx"?4:2);
@@ -35,7 +38,7 @@ function dkNoteTab(){
     <div class="dk-note">
       <div class="dk-note-hd"><div><div class="pr-lab">${fr?"Note du matin":"Morning note"}</div><div class="dk-note-t">${dkDate(D.built)}</div></div>
         <button type="button" class="btn dk-copy" id="dk-copy">${fr?"Copier la note":"Copy note"}</button></div>
-      ${paras.map(p=>`<p>${p}</p>`).join("")}
+      ${secs.map(x=>`<div class="dk-ns"><div class="dk-nh">${x.h}</div>${x.lead?`<p class="dk-nl">${x.lead}</p>`:""}<ul>${x.items.map(i=>`<li>${dkMark(i)}</li>`).join("")}</ul></div>`).join("")}
     </div>
     <section class="pr-sec"><h3>${fr?"Niveaux par maturité":"Levels by tenor"}</h3>
       <p class="dk-p">${fr?`Courbe de référence BAM du ${dkDate(D.asof)}, interpolée aux maturités standard avec les règles du pricer (annexe II.2.N). Taux monétaire jusqu'à 52 semaines, actuariel au-delà.`:`BAM reference curve of ${dkDate(D.asof)}, interpolated at standard tenors with the pricer's rules (annex II.2.N). Money-market rate up to 52 weeks, actuarial beyond.`}</p>
@@ -63,7 +66,7 @@ function dkNoteTab(){
     ]).map(x=>`<li>${x}</li>`).join("")}</ul></section>`;
 }
 function dkCopy(){
-  const fr=dkFr(), txt=[(fr?"Note du matin, desk taux MAD, ":"Morning note, MAD rates desk, ")+dkDate(DESK.built), ...DESK.note[fr?"fr":"en"]].join("\n\n");
+  const fr=dkFr(), txt=[(fr?"Note du matin, desk taux MAD, ":"Morning note, MAD rates desk, ")+dkDate(DESK.built), ...DESK.note[fr?"fr":"en"].map(x=>[x.h.toUpperCase(), ...(x.lead?[x.lead]:[]), ...x.items.map(i=>"- "+dkPlain(i))].join("\n"))].join("\n\n");
   const b=document.getElementById("dk-copy");
   const ok=()=>{ b.textContent=fr?"Copiée":"Copied"; setTimeout(()=>{ b.textContent=fr?"Copier la note":"Copy note"; },1600); };
   if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok,()=>{});
@@ -105,7 +108,7 @@ function dkCurveTab(){
     const read = Math.abs(r.resid_bp)<1 ? (fr?"sur la courbe":"on the curve") : (r.resid_bp>0?"cheap":"rich");
     const anom = (r.z!=null && Math.abs(r.z)>=2) ? ` <span class="dk-tag">${fr?"anomalie":"anomaly"}</span>` : "";
     return `<tr><td><b>${dkEch(r.echeance)}</b></td><td>${prNum(r.years,2)}</td><td>${dkPctNum(r.bam)}</td><td>${r.m<=365?(fr?"monétaire":"money-market"):(fr?"actuariel":"actuarial")}</td><td>${dkPctNum(r.act)}</td><td>${dkPctNum(r.fit)}</td>`
-      +`<td class="${dkCls(r.resid_bp)}"><b>${dkBp(r.resid_bp)}</b></td><td>${r.mean_bp==null?"n.d.":dkBp(r.mean_bp)}</td><td>${r.z==null?(fr?`n.d. (${r.n_obs} obs.)`:`n/a (${r.n_obs} obs.)`):prNum(r.z,2).replace("-",DK_MINUS)+` <span class="dk-sub">(${r.n_obs})</span>`}</td><td>${read}${anom}</td></tr>`; });
+      +`<td><b>${dkBp(r.resid_bp)}</b></td><td>${r.mean_bp==null?"n.d.":dkBp(r.mean_bp)}</td><td>${r.z==null?(fr?`n.d. (${r.n_obs} obs.)`:`n/a (${r.n_obs} obs.)`):prNum(r.z,2).replace("-",DK_MINUS)+` <span class="dk-sub">(${r.n_obs})</span>`}</td><td>${read}${anom}</td></tr>`; });
   const head=[fr?"Échéance":"Maturity",fr?"Années":"Years",fr?"Taux BAM":"BAM rate",fr?"Nature":"Type",fr?"Actuariel équiv.":"Actuarial equiv.",fr?"Ajusté NS":"NS fitted",fr?"Écart":"Residual",fr?"Écart moyen":"Mean residual","z-score",fr?"Lecture":"Reading"];
   const kv=[["τ",prNum(F.tau,2)+(fr?" ans":" years")],["β0",prNum(F.beta[0],3)],["β1",prNum(F.beta[1],3)],["β2",prNum(F.beta[2],3)],["RMSE",prNum(F.rmse_bp,2)+DK_NB+(fr?"pb":"bp")],[fr?"Historique":"History",`${F.n_days} ${fr?"séances depuis le":"sessions since"} ${dkDate(F.first_day)}`]];
   return `
@@ -168,7 +171,7 @@ function dkAuctionTab(){
     return `<tr><td><b>${dkAucTenor(r.tenor)}</b></td><td>${dkEch(r.maturity)}${det.length?`<br><span class="dk-sub">${det.join(" · ")}</span>`:""}</td>`
       +`<td>${r.bids==null?"0":prNum(r.bids,0)}</td><td>${r.allotted?prNum(r.allotted,0):`<span class="dk-sub">${fr?"non servi":"not served"}</span>`}</td>`
       +`<td>${r.cover==null?"n.d.":prNum(r.cover,2)+"x"}</td><td>${r.quote==="price"?(fr?"prix":"price"):(fr?"taux":"rate")}</td><td>${pub}</td><td>${lim}</td>`
-      +`<td><b>${r.y_wavg==null?"n.d.":prPct(r.y_wavg)}</b></td><td>${r.tail_bp==null?"n.d.":dkBp(r.tail_bp)}</td><td>${r.curve==null?"n.d.":prPct(r.curve)}</td><td class="${dkCls(r.spread_bp)}"><b>${dkBp(r.spread_bp)}</b></td></tr>`; });
+      +`<td><b>${r.y_wavg==null?"n.d.":prPct(r.y_wavg)}</b></td><td>${r.tail_bp==null?"n.d.":dkBp(r.tail_bp)}</td><td>${r.curve==null?"n.d.":prPct(r.curve)}</td><td><b>${dkBp(r.spread_bp)}</b></td></tr>`; });
   const head=[fr?"Maturité":"Tenor",fr?"Ligne":"Line",fr?"Soumis (MDH)":"Bids (MADm)",fr?"Retenu (MDH)":"Allotted (MADm)",fr?"Couverture":"Cover",fr?"Cotation":"Quoted in",fr?"Moyen pondéré publié":"Published average",fr?"Limite publiée":"Published limit",fr?"Taux moyen":"Average yield",fr?"Queue":"Tail",`${fr?"Courbe BAM":"BAM curve"}<br><span class="dk-sub">${dkDate(a.curve_date)}</span>`,fr?"Écart vs courbe":"vs curve"];
   const hRows=L.map(x=>{ const served=x.rows.filter(r=>r.allotted).map(r=>dkAucTenor(r.tenor)).join(", ")||(fr?"aucune":"none");
     return `<tr class="${x===a?"on":""}"><td>${dkDate(x.settle)}</td><td>${prNum(x.bids,0)}</td><td>${prNum(x.allotted,0)}</td><td>${x.served==null?"n.d.":prNum(x.served*100,1)+DK_NB+"%"}</td><td>${served}</td></tr>`; });

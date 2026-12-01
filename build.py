@@ -1166,7 +1166,13 @@ HTML = r"""<!doctype html>
   .dk-sub{ font-size:11.5px; color:var(--muted); font-weight:400; }
   .dk-num td, .dk-num th{ font-variant-numeric:tabular-nums; white-space:nowrap; }
   .dk-num tr.on td{ background:var(--accent-soft); }
-  .dk-up{ color:var(--hike); } .dk-dn{ color:var(--accent); }
+  .dk-up{ color:#15803D; } .dk-dn{ color:#DC2626; }
+  @media (prefers-color-scheme: dark){ .dk-up{ color:#4ADE80; } .dk-dn{ color:#F87171; } }
+  .dk-note .dk-up{ color:#4ADE80; font-weight:650; } .dk-note .dk-dn{ color:#FF7A7A; font-weight:650; }
+  .dk-ns{ padding:14px 0; border-top:1px solid rgba(255,255,255,.12); } .dk-ns:first-of-type{ border-top:0; padding-top:0; }
+  .dk-nh{ font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:rgba(255,255,255,.62); margin-bottom:6px; }
+  .dk-nl{ font-weight:650; margin:0 0 6px !important; }
+  .dk-ns ul{ margin:0; padding-left:18px; } .dk-ns li{ font-size:15.5px; line-height:1.6; margin:2px 0; max-width:92ch; }
   .dk-note{ background:var(--navy); color:#FFFFFF; border-radius:28px; padding:30px 32px; margin:0 0 24px;
             --ink:#FFFFFF; --muted:rgba(255,255,255,.66); --line:rgba(255,255,255,.16); }
   .dk-note p{ font-size:15.5px; line-height:1.65; margin:0 0 14px; max-width:92ch; }

@@ -799,10 +799,17 @@ def build_desk(policy, today=None, fred_key=None, log=print):
     return desk
 
 
+def _chg(s):
+    """Marque une variation (hausse/baisse) : desk.js la colore, la copie texte retire les marqueurs."""
+    return "⟦" + s + "⟧"
+
+
 def build_note(D, lang):
+    """Note du matin en sections : [{"h": titre, "lead": phrase ou None, "items": [puces]}].
+    Les variations sont entourees de ⟦ ⟧ (vert si +, rouge si −)."""
     fr = lang == "fr"
     T = {t["key"]: t for t in D["tenors"]}
-    paras = []
+    secs = []
 
     # Courbe MAD
     moves = [t["d1d"] for t in D["tenors"] if t["d1d"] is not None]
@@ -817,113 +824,110 @@ def build_note(D, lang):
                 ("Yields slightly lower" if big < 3 else "Yields lower")
     else:
         trend = "Mouvements contrastés" if fr else "Mixed moves"
+    w = D["comps"]["1w"]
+    items = []
+    for key, lab_fr, lab_en in (("2y", "2 ans", "2y"), ("10y", "10 ans", "10y"), ("20y", "20 ans", "20y")):
+        t = T[key]
+        s = f"{lab_fr if fr else lab_en} : {_pct(t['level'] * 100, lang)}" if fr else f"{lab_en}: {_pct(t['level'] * 100, lang)}"
+        if t["d1d"] is not None:
+            s += f", {_chg(_bp(t['d1d'], lang))} {'sur 1 jour' if fr else 'on the day'}"
+        if w and t["d1w"] is not None:
+            s += f", {_chg(_bp(t['d1w'], lang))} {'sur 1 semaine' if fr else 'on the week'}"
+        items.append(s)
     s2, s10 = T["2y"], T["10y"]
     slope = (s10["level"] - s2["level"]) * 1e4
-    dslope = (s10["d1d"] - s2["d1d"]) if (s2["d1d"] is not None and s10["d1d"] is not None) else None
-    p = (f"{trend} sur la courbe de référence BAM du {_dt(D['asof'], lang)} (vs {_dt(D['comps']['1d'], lang)}) : "
-         f"2 ans {_pct(s2['level'] * 100, lang)} ({_bp(s2['d1d'], lang)}), "
-         f"10 ans {_pct(s10['level'] * 100, lang)} ({_bp(s10['d1d'], lang)}), "
-         f"20 ans {_pct(T['20y']['level'] * 100, lang)} ({_bp(T['20y']['d1d'], lang)}). "
-         f"Pente 2-10 ans : {_f(slope, 1, lang)} pb"
-         if fr else
-         f"{trend} on the BAM reference curve of {_dt(D['asof'], lang)} (vs {_dt(D['comps']['1d'], lang)}): "
-         f"2y {_pct(s2['level'] * 100, lang)} ({_bp(s2['d1d'], lang)}), "
-         f"10y {_pct(s10['level'] * 100, lang)} ({_bp(s10['d1d'], lang)}), "
-         f"20y {_pct(T['20y']['level'] * 100, lang)} ({_bp(T['20y']['d1d'], lang)}). "
-         f"2s10s slope: {_f(slope, 1, lang)} bp")
-    if dslope is not None:
-        p += f" ({_bp(dslope, lang)})"
-    w = D["comps"]["1w"]
-    if w and s10["d1w"] is not None:
-        p += (f". Sur une semaine (vs {_dt(w, lang)}) : 2 ans {_bp(s2['d1w'], lang)}, 10 ans {_bp(s10['d1w'], lang)}."
-              if fr else f". Over one week (vs {_dt(w, lang)}): 2y {_bp(s2['d1w'], lang)}, 10y {_bp(s10['d1w'], lang)}.")
-    else:
-        p += "."
-    paras.append(p)
+    s = (f"Pente 2-10 ans : {_f(slope, 1, lang)} pb" if fr else f"2s10s slope: {_f(slope, 1, lang)} bp")
+    if s2["d1d"] is not None and s10["d1d"] is not None:
+        s += f", {_chg(_bp(s10['d1d'] - s2['d1d'], lang))} {'sur 1 jour' if fr else 'on the day'}"
+    items.append(s)
+    head = (f"Courbe BAM du {_dt(D['asof'], lang)}" if fr else f"BAM curve of {_dt(D['asof'], lang)}")
+    sub = (f"vs {_dt(D['comps']['1d'], lang)}" + (f" et {_dt(w, lang)}" if w else "")) if fr else \
+          (f"vs {_dt(D['comps']['1d'], lang)}" + (f" and {_dt(w, lang)}" if w else ""))
+    secs.append({"h": head, "lead": f"{trend} ({sub}).", "items": items})
 
     # Marche monetaire
     mo = D["monia"]
     if mo:
         last_m = mo[-1]
         pol = D["policy"]["rate"]
-        p = (f"MONIA à {_pct(last_m['monia'], lang)} le {_dt(last_m['date'], lang)} "
-             f"({_bp((last_m['monia'] - pol) * 100, lang)} vs taux directeur à {_pct(pol, lang, 2)}), "
-             f"volume {_f(last_m['volume'], 0, lang)} MDH."
-             if fr else
-             f"MONIA at {_pct(last_m['monia'], lang)} on {_dt(last_m['date'], lang)} "
-             f"({_bp((last_m['monia'] - pol) * 100, lang)} vs the {_pct(pol, lang, 2)} policy rate), "
-             f"volume MAD {_f(last_m['volume'], 0, lang)}m.")
+        items = [f"MONIA du {_dt(last_m['date'], lang)} : {_pct(last_m['monia'], lang)}, "
+                 f"{_bp((last_m['monia'] - pol) * 100, lang)} vs taux directeur ({_pct(pol, lang, 2)})"
+                 if fr else
+                 f"MONIA on {_dt(last_m['date'], lang)}: {_pct(last_m['monia'], lang)}, "
+                 f"{_bp((last_m['monia'] - pol) * 100, lang)} vs the policy rate ({_pct(pol, lang, 2)})"]
+        items.append((f"Volume : {_f(last_m['volume'], 0, lang)} MDH" if fr else f"Volume: MAD {_f(last_m['volume'], 0, lang)}m"))
         if len(mo) >= 5:
             avg5 = sum(x["monia"] for x in mo[-5:]) / 5
-            p += (f" Moyenne 5 séances : {_pct(avg5, lang)}." if fr else f" 5-day average: {_pct(avg5, lang)}.")
-        paras.append(p)
+            items.append(f"Moyenne 5 séances : {_pct(avg5, lang)}" if fr else f"5-day average: {_pct(avg5, lang)}")
+        secs.append({"h": "Marché monétaire" if fr else "Money market", "lead": None, "items": items})
 
     # Derniere adjudication
     if D["auctions"]:
         a = D["auctions"][0]
+        items = [(f"{_f(a['allotted'], 0, lang)} MDH levés pour {_f(a['bids'], 0, lang)} MDH soumis "
+                  f"(taux de satisfaction {_f(a['served'] * 100, 1, lang)} %)"
+                  if fr else
+                  f"MAD {_f(a['allotted'], 0, lang)}m raised on MAD {_f(a['bids'], 0, lang)}m of bids "
+                  f"({_f(a['served'] * 100, 1, lang)}% served)")]
         served = [r for r in a["rows"] if r["allotted"]]
-        parts = []
         for r in served:
             y = _pct(r["y_wavg"] * 100, lang) if r["y_wavg"] is not None else ("taux n.d." if fr else "yield n/a")
-            sp = f", {_bp(r['spread_bp'], lang)} vs {'courbe' if fr else 'curve'}" if r["spread_bp"] is not None else ""
-            amt = (_f(r["allotted"], 0, lang) + " MDH") if fr else ("MAD " + _f(r["allotted"], 0, lang) + "m")
-            parts.append(f"{r['tenor'] if fr else tenor_en(r['tenor'])} {amt} {'à' if fr else 'at'} {y}{sp}")
+            sp = f" ({_bp(r['spread_bp'], lang)} vs {'courbe' if fr else 'curve'})" if r["spread_bp"] is not None else ""
+            amt = (_f(r["allotted"], 0, lang) + " MDH") if fr else ("MAD " + _f(r["allotted"], 0, lang) + "m")
+            items.append(f"{r['tenor'] if fr else tenor_en(r['tenor'])} : {amt} {'à' if fr else 'at'} {y}{sp}" if fr else
+                         f"{tenor_en(r['tenor'])}: {amt} at {y}{sp}")
+        if not served:
+            items.append("Aucun montant retenu" if fr else "Nothing allotted")
         unserved = [r["tenor"] if fr else tenor_en(r["tenor"]) for r in a["rows"] if not r["allotted"]]
-        if fr:
-            p = (f"Adjudication réglée le {_dt(a['settle'], lang)} : {_f(a['allotted'], 0, lang)} MDH levés pour "
-                 f"{_f(a['bids'], 0, lang)} MDH soumis (taux de satisfaction {_f(a['served'] * 100, 1, lang)} %). ")
-            p += ("Retenu : " + " ; ".join(parts) + "." if parts else "Aucun montant retenu.")
-            if unserved:
-                p += " Non servi : " + ", ".join(unserved) + "."
-        else:
-            p = (f"Auction settled on {_dt(a['settle'], lang)}: MAD {_f(a['allotted'], 0, lang)}m raised on "
-                 f"MAD {_f(a['bids'], 0, lang)}m of bids ({_f(a['served'] * 100, 1, lang)}% served). ")
-            p += ("Allotted: " + "; ".join(parts) + "." if parts else "Nothing allotted.")
-            if unserved:
-                p += " Not served: " + ", ".join(unserved) + "."
-        paras.append(p)
+        if unserved:
+            items.append(("Non servi : " if fr else "Not served: ") + ", ".join(unserved))
+        secs.append({"h": (f"Adjudication réglée le {_dt(a['settle'], lang)}" if fr else f"Auction settled on {_dt(a['settle'], lang)}"),
+                     "lead": None, "items": items})
 
     # Rich / cheap
     rc = D["richcheap"]
     if rc:
         cheap = max(rc, key=lambda r: r["resid_bp"])
         rich = min(rc, key=lambda r: r["resid_bp"])
-        p = (f"Écarts à la courbe ajustée (Nelson-Siegel, RMSE {_f(D['fit']['rmse_bp'], 1, lang)}\u00a0pb) : "
-             f"ligne la plus au-dessus (cheap) {_ech(cheap['echeance'], lang)} ({_bp(cheap['resid_bp'], lang)}), "
-             f"la plus en dessous (rich) {_ech(rich['echeance'], lang)} ({_bp(rich['resid_bp'], lang)})."
-             if fr else
-             f"Residuals to the fitted curve (Nelson-Siegel, RMSE {_f(D['fit']['rmse_bp'], 1, lang)}\u00a0bp): "
-             f"line furthest above (cheap) {_ech(cheap['echeance'], lang)} ({_bp(cheap['resid_bp'], lang)}), "
-             f"furthest below (rich) {_ech(rich['echeance'], lang)} ({_bp(rich['resid_bp'], lang)}).")
+        items = [(f"Plus cheap (taux au-dessus de la courbe) : {_ech(cheap['echeance'], lang)}, {_bp(cheap['resid_bp'], lang)}"
+                  if fr else f"Cheapest (yield above the curve): {_ech(cheap['echeance'], lang)}, {_bp(cheap['resid_bp'], lang)}"),
+                 (f"Plus rich (taux en dessous de la courbe) : {_ech(rich['echeance'], lang)}, {_bp(rich['resid_bp'], lang)}"
+                  if fr else f"Richest (yield below the curve): {_ech(rich['echeance'], lang)}, {_bp(rich['resid_bp'], lang)}")]
         zs = [r for r in rc if r["z"] is not None]
         if zs:
             a = max(zs, key=lambda r: abs(r["z"]))
-            p += (f" Plus forte anomalie vs son propre historique : {_ech(a['echeance'], lang)} (z = {_f(a['z'], 1, lang)} "
-                  f"sur {a['n_obs']} séances, écart moyen {_bp(a['mean_bp'], lang)})."
-                  if fr else
-                  f" Largest anomaly vs its own history: {_ech(a['echeance'], lang)} (z = {_f(a['z'], 1, lang)} "
-                  f"over {a['n_obs']} sessions, average residual {_bp(a['mean_bp'], lang)}).")
-        paras.append(p)
+            items.append(f"Plus forte anomalie vs son historique : {_ech(a['echeance'], lang)}, z = {_f(a['z'], 1, lang)} "
+                         f"({a['n_obs']} séances, écart moyen {_bp(a['mean_bp'], lang)})"
+                         if fr else
+                         f"Largest anomaly vs its own history: {_ech(a['echeance'], lang)}, z = {_f(a['z'], 1, lang)} "
+                         f"({a['n_obs']} sessions, average residual {_bp(a['mean_bp'], lang)})")
+        secs.append({"h": (f"Rich / cheap (Nelson-Siegel, RMSE {_f(D['fit']['rmse_bp'], 1, lang)} pb)" if fr else
+                           f"Rich / cheap (Nelson-Siegel, RMSE {_f(D['fit']['rmse_bp'], 1, lang)} bp)"),
+                     "lead": None, "items": items})
 
     # International
     if D["global"]:
-        bits = []
+        items = []
         for g in D["global"]:
             name = g["fr"] if fr else g["en"]
             if g["kind"] == "rate":
-                bits.append(f"{name} {_pct(g['value'], lang, 2)} ({_bp((g['value'] - g['prev']) * 100, lang, 0)}, {_dt(g['date'], lang)})")
+                lvl = _pct(g["value"], lang, 2)
+                ch = _bp((g["value"] - g["prev"]) * 100, lang, 0)
             else:
-                ch = (g["value"] / g["prev"] - 1) * 100
-                sgn = "+" if ch >= 0.005 else ("−" if ch <= -0.005 else "")
-                pc = _f(abs(ch) if sgn else 0, 2, lang) + (" %" if fr else "%")
-                bits.append(f"{name} {_f(g['value'], 4 if g['kind'] == 'fx' else 2, lang)} ({sgn}{pc}, {_dt(g['date'], lang)})")
-        paras.append((("International : " + " ; ".join(bits)) if fr else ("International: " + "; ".join(bits))) + ".")
+                c = (g["value"] / g["prev"] - 1) * 100
+                sgn = "+" if c >= 0.005 else ("−" if c <= -0.005 else "")
+                ch = sgn + _f(abs(c) if sgn else 0, 2, lang) + (" %" if fr else "%")
+                lvl = _f(g["value"], 4 if g["kind"] == "fx" else 2, lang)
+            items.append(f"{name} : {lvl}, {_chg(ch)} ({_dt(g['date'], lang)})" if fr else
+                         f"{name}: {lvl}, {_chg(ch)} ({_dt(g['date'], lang)})")
+        secs.append({"h": "International", "lead": None, "items": items})
 
     # Agenda
     nxt = [m for m in D["meetings"] if m >= D["built"]]
     if nxt:
-        paras.append(f"Prochain Conseil de BAM : {_dt(nxt[0], lang)}." if fr else f"Next BAM Council meeting: {_dt(nxt[0], lang)}.")
-    return paras
+        secs.append({"h": "Agenda", "lead": None,
+                     "items": [f"Prochain Conseil de BAM : {_dt(nxt[0], lang)}" if fr else f"Next BAM Council meeting: {_dt(nxt[0], lang)}"]})
+    return secs
 
 
 def tenor_en(label):
