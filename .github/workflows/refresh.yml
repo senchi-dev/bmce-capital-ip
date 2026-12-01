@@ -33,6 +33,7 @@ jobs:
       - name: Build site
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+          BAM_API_KEY_ADJU: ${{ secrets.BAM_API_KEY_ADJU }}
         run: python build.py
       - name: Verify desk (blocks the deploy if any check fails)
         run: python tests/test_desk.py

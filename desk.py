@@ -159,6 +159,124 @@ def fetch_auction(d):
     return parse_auction(_checked_page(ADJ_URL, ADJ_BLOCK, d))
 
 
+# ---------------------------------------------------------------- API officielle BAM (adjudications)
+API_ADJU = "https://api.centralbankofmorocco.ma/adju/Version1/api/TELADJAdjuNormal"
+API_PAUSE = 13          # quota du portail : 5 appels par minute
+_api_last = [0.0]
+
+
+def bam_api_key():
+    k = os.environ.get("BAM_API_KEY_ADJU")
+    if k:
+        return k
+    try:
+        from config_api_bam import API_KEY_ADJU   # dev local uniquement (fichier ignore par git)
+        return API_KEY_ADJU
+    except Exception:
+        return None
+
+
+def parse_auction_api(data):
+    """Reponse JSON de TELADJAdjuNormal -> meme structure que parse_auction. L'API ecrit 0 la ou la page
+    affiche « - » (montant non adjuge, pas de soumission) : on remet None. Lignes triees par echeance,
+    comme la page. Total = somme des lignes (la page BAM l'affiche, l'API non)."""
+    if not data:
+        return None
+    rows = []
+    for r in data:
+        mat, _, cpn = r["caracteristique"].partition(",")
+        allotted = r["mntAdjuge"] or None
+        bids = r["mntPropose"] or None
+        rows.append({"tenor": r["maturite"], "maturity": mat.strip(),
+                     "coupon": float(cpn.replace("%", "").strip()) if cpn.strip() else None,
+                     "bids": bids, "min": r["tauxPrixMin"] if bids else None, "max": r["tauxPrixMax"] if bids else None,
+                     "allotted": allotted,
+                     "limit": r["tauxPrixlimite"] if allotted else None,
+                     "wavg": r["tauxPrixMoyenPondere"] if allotted else None})
+    # L'API renvoie parfois chaque ligne deux fois (02/01/2024, 26/02/2024) : doublons stricts retires.
+    uniq = []
+    for x in rows:
+        if x not in uniq:
+            uniq.append(x)
+    rows = sorted(uniq, key=lambda x: fr_date(x["maturity"]))
+    return {"rows": rows, "total": {"bids": sum(x["bids"] or 0 for x in rows) or None,
+                                    "allotted": sum(x["allotted"] or 0 for x in rows) or None}}
+
+
+def fetch_auction_api(d, key=None):
+    key = key or bam_api_key()
+    if not key:
+        raise RuntimeError("cle API BAM absente")
+    for k in range(6):
+        wait = API_PAUSE - (time.time() - _api_last[0])
+        if wait > 0:
+            time.sleep(wait)
+        _api_last[0] = time.time()
+        try:
+            r = requests.get(API_ADJU, params={"dateReglement": d.isoformat()},
+                             headers={"Ocp-Apim-Subscription-Key": key}, timeout=40)
+        except Exception:
+            continue
+        if r.status_code == 429:
+            m = re.search(r"(\d+)\s*seconds", r.text)
+            time.sleep(int(m.group(1)) + 2 if m else 30)
+            continue
+        if r.status_code == 204:
+            return None
+        if r.status_code != 200:
+            raise RuntimeError(f"API BAM : HTTP {r.status_code}")
+        return parse_auction_api(r.json())
+    raise RuntimeError("API BAM injoignable")
+
+
+API_DIFF_LOG = ROOT / "data" / "api_vs_page.log"
+
+
+def sync_auctions(today, log=print):
+    """Adjudications depuis AUCTION_ARCHIVE_START. Source de reference : la page publique de BAM (avec sa ligne
+    Total). L'API officielle n'est utilisee que si la page est injoignable (serveurs GitHub) et uniquement pour
+    les reglements manquants ; ces entrees sont marquees src='api' et remplacees par la page au prochain passage
+    du Mac, tout ecart etant journalise dans data/api_vs_page.log."""
+    cache = _load_cache()
+    store = cache.setdefault("auction", {})
+    key = bam_api_key()
+    n_req = 0
+    d = AUCTION_ARCHIVE_START
+    while d <= today:
+        iso = d.isoformat()
+        cur = store.get(iso, "absent")
+        recent = (today - d).days <= REFRESH_DAYS
+        from_api = isinstance(cur, dict) and cur.get("src") == "api"
+        if d.weekday() < 5 and (cur == "absent" or (recent and cur is None) or (from_api and not _BKAM_DOWN)):
+            v = src = None
+            if not _BKAM_DOWN:
+                try:
+                    v, src = fetch_auction(d), "page"
+                    n_req += 1
+                except RuntimeError:
+                    pass
+            if src is None and key and not from_api:
+                try:
+                    v, src = fetch_auction_api(d, key), "api"
+                    n_req += 1
+                except RuntimeError:
+                    pass
+            if src is not None:
+                if v is not None:
+                    v["src"] = src
+                if from_api and src == "page":
+                    a = {k: cur[k] for k in ("rows", "total")}
+                    b = {k: v[k] for k in ("rows", "total")} if v else None
+                    if a != b:
+                        with open(API_DIFF_LOG, "a", encoding="utf-8") as fh:
+                            fh.write(f"{today.isoformat()} reglement {iso} : API {json.dumps(a, ensure_ascii=False)} | page {json.dumps(b, ensure_ascii=False)}\n")
+                        log(f"ATTENTION : adjudication {iso}, l'API differait de la page BAM (page retenue)")
+                store[iso] = v
+        d += timedelta(days=1)
+    CACHE.write_text(json.dumps(cache, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
+    return {k: v for k, v in store.items() if v is not None}, n_req
+
+
 def parse_monia(page):
     m = re.search(r"<table[^>]*dynamic_contents.*?</table>", page, re.S)
     if not m:
@@ -197,7 +315,7 @@ def sync_bam(today=None, log=print):
     Met aussi a jour data/courbe_bam_latest.json, la courbe du pricer, au meme format que build.load_courbe_bam."""
     today = today or date.today()
     curves, n1 = _sync("curve", fetch_ref_curve, CURVE_WINDOW_DAYS, today)
-    auctions, n2 = _sync("auction", fetch_auction, (today - AUCTION_ARCHIVE_START).days, today)
+    auctions, n2 = sync_auctions(today, log)
     monia = sync_monia()
     if curves:
         last = max(curves)
@@ -522,7 +640,7 @@ def auction_metrics(settle_iso, auc, curves, reg, fs):
     bids = sum(r["bids"] or 0 for r in auc["rows"])
     allot = sum(r["allotted"] or 0 for r in auc["rows"])
     return {"settle": settle_iso, "curve_date": ref_date, "rows": out, "bids": bids, "allotted": allot,
-            "total_bam": auc["total"], "served": (allot / bids) if bids else None}
+            "total_bam": auc["total"], "served": (allot / bids) if bids else None, "src": auc.get("src", "page")}
 
 
 # ---------------------------------------------------------------- FRED (contexte international)
@@ -585,7 +703,7 @@ def build_desk(policy, today=None, fred_key=None, log=print):
     """policy = {"date": "AAAA-MM-JJ", "rate": 2.25} : derniere decision de BAM (data/Decisions_BAM.csv)."""
     today = today or date.today()
     curves, n1 = _sync("curve", fetch_ref_curve, CURVE_WINDOW_DAYS, today)
-    auctions, n2 = _sync("auction", fetch_auction, (today - AUCTION_ARCHIVE_START).days, today)
+    auctions, n2 = sync_auctions(today, log)
     log(f"{'Desk : courbes BAM':<30} {len(curves)} jours ({n1} requetes)")
     log(f"{'Desk : adjudications':<30} {len(auctions)} reglements ({n2} requetes)")
     if not curves:

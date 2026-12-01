@@ -12,3 +12,6 @@ __pycache__/
 
 # macOS
 .DS_Store
+
+# Journal local des ecarts API BAM / page BAM
+data/api_vs_page.log

@@ -175,7 +175,9 @@ function dkAuctionTab(){
   return `
     <div class="dk-pick"><label for="dk-settle">${fr?"Date de règlement":"Settlement date"}</label><select id="dk-settle">${opts}</select></div>
     <div class="dk-kpis">${kpi(fr?"Soumis":"Bids", prNum(a.bids,0)+DK_NB+(fr?"MDH":"MADm"))}${kpi(fr?"Levé":"Raised", prNum(a.allotted,0)+DK_NB+(fr?"MDH":"MADm"))}${kpi(fr?"Taux de satisfaction":"Served", a.served==null?"n.d.":prNum(a.served*100,1)+DK_NB+"%")}${kpi(fr?"Couverture globale":"Overall cover", a.allotted?prNum(a.bids/a.allotted,2)+"x":"n.d.")}</div>
-    <section class="pr-sec"><h3>${fr?"Résultats par ligne":"Results by line"}</h3>${dkTbl(head,rows,"dk-num")}</section>
+    <section class="pr-sec"><h3>${fr?"Résultats par ligne":"Results by line"}</h3>
+      <p class="dk-p">${a.src==="api"?(fr?"Source : API officielle de BAM (la page publique de BAM n'était pas joignable ; ces chiffres seront remplacés par ceux de la page au prochain rafraîchissement et tout écart sera signalé).":"Source: BAM's official API (BAM's public page was unreachable; these figures will be replaced by the page's at the next refresh and any difference will be flagged)."):(fr?"Source : page « Résultats des émissions de bons du Trésor » de BAM.":"Source: BAM's \"Treasury bond issuance results\" page.")}</p>
+      ${dkTbl(head,rows,"dk-num")}</section>
     <section class="pr-sec"><h3>${fr?`Historique (${L.length} adjudications)`:`History (${L.length} auctions)`}</h3>${dkHistSvg()}
       ${dkTbl([fr?"Règlement":"Settlement",fr?"Soumis (MDH)":"Bids (MADm)",fr?"Levé (MDH)":"Raised (MADm)",fr?"Satisfaction":"Served",fr?"Maturités servies":"Tenors served"],hRows,"dk-num")}</section>
     <section class="pr-sec"><h3>${fr?"Méthode":"Method"}</h3><ul>${(fr?[
