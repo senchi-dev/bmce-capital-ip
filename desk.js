@@ -9,6 +9,12 @@ function dkEch(s){ if(dkFr()) return s; const [d,m,y]=s.split("/").map(Number); 
 function dkSign(x,d){ const h=0.5*Math.pow(10,-d); if(x>=h) return "+"+prNum(x,d); if(x<=-h) return DK_MINUS+prNum(-x,d); return prNum(0,d); }
 function dkBp(x,d){ if(x==null||isNaN(x)) return "n.d."; return dkSign(x,d==null?1:d)+DK_NB+(dkFr()?"pb":"bp"); }
 function dkPctNum(v,d){ return v==null?"n.d.":prNum(v,d==null?3:d)+DK_NB+"%"; }   // v deja en %
+/* maturite residuelle lisible : "48 j", "8 mois", "5 ans 5 mois" (annees decimales = jours / 365) */
+function dkRes(years){ const fr=dkFr(), d=Math.round(years*365);
+  if(d<92) return d+DK_NB+(fr?"j":"d");
+  const mo=Math.round(years*12), y=Math.floor(mo/12), m=mo%12;
+  const ys=y?y+DK_NB+(fr?(y>1?"ans":"an"):(y>1?"yrs":"yr")):"", ms=m?m+DK_NB+(fr?"mois":(m>1?"mos":"mo")):"";
+  return [ys,ms].filter(Boolean).join(" "); }
 function dkCls(x){ return x==null?"":(x>0.05?"dk-up":(x<-0.05?"dk-dn":"")); }
 /* variations de la note : ⟦+x⟧ vert (hausse), ⟦−x⟧ rouge (baisse) */
 function dkMark(s){ return s.replace(/⟦([^⟧]*)⟧/g,(m,v)=>`<span class="${v[0]==="+"?"dk-up":(v[0]==="−"?"dk-dn":"")}">${v}</span>`); }
@@ -107,9 +113,9 @@ function dkCurveTab(){
   const rows=DESK.richcheap.map(r=>{
     const read = Math.abs(r.resid_bp)<1 ? (fr?"sur la courbe":"on the curve") : (r.resid_bp>0?"cheap":"rich");
     const anom = (r.z!=null && Math.abs(r.z)>=2) ? ` <span class="dk-tag">${fr?"inhabituel":"unusual"}</span>` : "";
-    return `<tr><td><b>${dkEch(r.echeance)}</b></td><td>${prNum(r.years,2)}</td><td>${dkPctNum(r.bam)}</td><td>${r.m<=365?(fr?"monétaire":"money-market"):(fr?"actuariel":"actuarial")}</td><td>${dkPctNum(r.act)}</td><td>${dkPctNum(r.fit)}</td>`
+    return `<tr><td><b>${dkEch(r.echeance)}</b></td><td>${dkRes(r.years)}</td><td>${dkPctNum(r.bam)}</td><td>${r.m<=365?(fr?"monétaire":"money-market"):(fr?"actuariel":"actuarial")}</td><td>${dkPctNum(r.act)}</td><td>${dkPctNum(r.fit)}</td>`
       +`<td><b>${dkBp(r.resid_bp)}</b></td><td>${r.mean_bp==null?"n.d.":dkBp(r.mean_bp)}</td><td>${r.z==null?(fr?`n.d. (${r.n_obs} obs.)`:`n/a (${r.n_obs} obs.)`):prNum(r.z,2).replace("-",DK_MINUS)+` <span class="dk-sub">(${r.n_obs})</span>`}</td><td>${read}${anom}</td></tr>`; });
-  const head=[fr?"Échéance":"Maturity",fr?"Années":"Years",fr?"Taux BAM":"BAM rate",fr?"Nature":"Type",fr?"Actuariel équiv.":"Actuarial equiv.",fr?"Ajusté NS":"NS fitted",fr?"Écart":"Residual",fr?"Écart moyen":"Mean residual","z-score",fr?"Lecture":"Reading"];
+  const head=[fr?"Échéance":"Maturity",fr?"Durée restante":"Time to maturity",fr?"Taux BAM":"BAM rate",fr?"Nature":"Type",fr?"Actuariel équiv.":"Actuarial equiv.",fr?"Ajusté NS":"NS fitted",fr?"Écart":"Residual",fr?"Écart moyen":"Mean residual","z-score",fr?"Lecture":"Reading"];
   const kv=[["τ",prNum(F.tau,2)+(fr?" ans":" years")],["β0",prNum(F.beta[0],3)],["β1",prNum(F.beta[1],3)],["β2",prNum(F.beta[2],3)],["RMSE",prNum(F.rmse_bp,2)+DK_NB+(fr?"pb":"bp")],[fr?"Historique":"History",`${F.n_days} ${fr?"séances depuis le":"sessions since"} ${dkDate(F.first_day)}`]];
   return `
     <section class="pr-sec"><h3>${fr?"Courbe BAM et ajustement Nelson-Siegel":"BAM curve and Nelson-Siegel fit"}</h3>
@@ -287,9 +293,9 @@ function dkCarryTab(){
     const rollPct=r.roll_bp[DKC.h]/100*D;             // gain de prix du roll-down, en %
     const tot=carryPct+rollPct;
     return Object.assign({},r,{carryPct,rollPct,tot,carryBp:carryPct/D*100,be:tot/D*100}); }).sort((a,b)=>b.tot-a.tot);
-  const rows=calc.map(r=>`<tr><td><b>${dkEch(r.echeance)}</b></td><td>${prNum(r.years,2)}</td><td>${dkPctNum(r.y_act)}</td><td>${r.coupon==null?`<span class="dk-sub">${fr?"≈ taux":"≈ yield"}</span>`:prNum(r.coupon,2)+DK_NB+"%"}</td><td>${prNum(r.dmod,2)}</td>`
+  const rows=calc.map(r=>`<tr><td><b>${dkEch(r.echeance)}</b></td><td>${dkRes(r.years)}</td><td>${dkPctNum(r.y_act)}</td><td>${r.coupon==null?`<span class="dk-sub">${fr?"≈ taux":"≈ yield"}</span>`:prNum(r.coupon,2)+DK_NB+"%"}</td><td>${prNum(r.dmod,2)}</td>`
     +`<td class="${dkCls(r.roll_bp[DKC.h])}">${dkBp(r.roll_bp[DKC.h])}</td><td class="${dkCls(r.carryBp)}">${dkBp(r.carryBp)}</td><td><b>${dkBp(r.be)}</b></td><td class="${dkCls(r.tot)}"><b>${dkSign(r.tot,2)}${DK_NB}%</b></td></tr>`);
-  const head=[fr?"Échéance":"Maturity",fr?"Années":"Years",fr?"Taux actuariel":"Actuarial yield","Coupon",fr?"Duration mod.":"Mod. duration","Roll-down",fr?"Portage":"Carry",fr?"Point mort":"Breakeven",fr?"Rendement sur l'horizon":"Horizon return"];
+  const head=[fr?"Échéance":"Maturity",fr?"Durée restante":"Time to maturity",fr?"Taux actuariel":"Actuarial yield","Coupon",fr?"Duration mod.":"Mod. duration","Roll-down",fr?"Portage":"Carry",fr?"Point mort":"Breakeven",fr?"Rendement sur l'horizon":"Horizon return"];
   return `
     <div class="dk-pick dk-carry-in"><label for="dk-h">${fr?"Horizon":"Horizon"}</label><select id="dk-h"><option value="30" ${DKC.h==="30"?"selected":""}>${fr?"1 mois (30 j)":"1 month (30 d)"}</option><option value="91" ${DKC.h==="91"?"selected":""}>${fr?"3 mois (91 j)":"3 months (91 d)"}</option></select>
       <label for="dk-fin">${fr?"Taux de financement (%)":"Funding rate (%)"}</label><input id="dk-fin" type="number" step="0.01" value="${DKC.fin.toFixed(3)}"></div>
