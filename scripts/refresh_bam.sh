@@ -9,7 +9,13 @@ cd /Users/mwn/world-data || exit 1
 LOG="$HOME/Library/Logs/bmceip-bamsync.log"
 FILES="data/desk_cache.json data/courbe_bam_latest.json data/dtfe_cache.json"
 echo "===== $(date '+%F %T')" >> "$LOG"
-git pull --rebase --autostash -q >> "$LOG" 2>&1 || { echo "git pull KO" >> "$LOG"; exit 1; }
+# Au reveil du Mac, le reseau n'est pas toujours la : on reessaie pendant 10 minutes avant d'abandonner.
+ok=""
+for k in $(seq 1 20); do
+  git pull --rebase --autostash -q >> "$LOG" 2>&1 && { ok=1; break; }
+  sleep 30
+done
+[ -n "$ok" ] || { echo "git pull KO" >> "$LOG"; exit 1; }
 /usr/bin/python3 -c "import sys,warnings; warnings.filterwarnings('ignore'); sys.path.insert(0,'.'); import dtfe; dtfe.sync_dtfe()" >> "$LOG" 2>&1 \
   || echo "sync DTFE KO (finances.gov.ma injoignable ?)" >> "$LOG"
 /usr/bin/python3 -c "import sys,warnings; warnings.filterwarnings('ignore'); sys.path.insert(0,'.'); import desk; sys.exit(0 if desk.sync_bam() else 2)" >> "$LOG" 2>&1 \
