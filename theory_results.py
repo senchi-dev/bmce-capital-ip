@@ -108,7 +108,7 @@ def _v3(lang):
                   f"En moyenne, l'inflation y pèse {f1(c[0])} points, les réserves {f1(c[2])} et l'activité {f1(c[1])}. Le FMI faisait le même constat sur le modèle officiel : BAM a été « plus prudente que sa fonction de réaction » après 2008.</li>"
                   f"<li><b>Le taux neutre a baissé.</b> La règle ramène le taux vers sa moyenne de 1998-2016, 3,5 %, alors que BAM a gravité autour de 2,3 % : un biais de {f1(s['mean_bias_bp'])} pb par trimestre.</li>"
                   "<li><b>Un modèle estimé n'est pas une règle de décision.</b> Dans le modèle, les gros écarts sont absorbés par des chocs de politique monétaire ; hors échantillon, sans ces chocs, la règle seule surréagit.</li></ul>"
-                  "<p>Ce que ça apprend : BAM bouge peu et tard, bien moins que ce qu'impliquent ses propres estimations. La prochaine étape serait de réestimer la règle sur des données récentes, en partant des prévisions d'inflation que BAM publie à chaque Conseil.</p>")
+                  "<p>Ce que ça apprend : BAM bouge peu et tard, bien moins que ce qu'impliquent ses propres estimations. C'est ce que teste v4 (13.7) : réestimer la règle sur les prévisions d'inflation que BAM publie à chaque Conseil.</p>")
     rows = [["<b>2018 rule</b>, one quarter ahead", f1(s["rmse_rule_bp"]) + " bp", f"{s['direction_hits']} / {s['direction_n']}"],
             ["Rate unchanged (random walk)", f1(s["rmse_rw_bp"]) + " bp", "&ndash;"],
             ["2018 rule left to itself from end-2016", f1(s["rmse_dynamic_bp"]) + " bp", "&ndash;"],
@@ -129,7 +129,45 @@ def _v3(lang):
               f"On average inflation weighs {f1(c[0])} points in it, reserves {f1(c[2])} and activity {f1(c[1])}. The IMF made the same point about the official model: BAM was 'more conservative than anticipated in her reaction function' after 2008.</li>"
               f"<li><b>The neutral rate fell.</b> The rule pulls the rate towards its 1998-2016 average, 3.5%, while BAM stayed around 2.3%: a bias of {f1(s['mean_bias_bp'])} bp per quarter.</li>"
               "<li><b>An estimated model is not a decision rule.</b> In the model, large gaps are absorbed by monetary policy shocks; out of sample, without those shocks, the rule alone overreacts.</li></ul>"
-              "<p>What it teaches: BAM moves little and late, far less than its own estimates imply. The next step would be to re-estimate the rule on recent data, starting from the inflation forecasts BAM publishes at each Council meeting.</p>")
+              "<p>What it teaches: BAM moves little and late, far less than its own estimates imply. That is what v4 tests (13.7): re-estimating the rule on the inflation forecasts BAM publishes at each Council meeting.</p>")
+
+
+def _v4(lang):
+    r = json.loads((RES.parent / "results_v4.json").read_text(encoding="utf-8"))
+    s, a, full = r["primary"]["scores"], r["R1_next_year"]["scores"], r["primary"]["full_sample"]
+    f1 = lambda x: _f(x, lang, 1)
+    f2 = lambda x: _f(x, lang, 2)
+    if lang == "fr":
+        rows = [["<b>Règle réestimée (v4)</b>", f1(s["rmse_rule_bp"]) + " pb", f"{s['moves_caught']} / {s['moves']}", f"{s['false_alarms']} / {s['holds']}"],
+                ["Taux inchangé", f1(s["rmse_rw_bp"]) + " pb", f"0 / {s['moves']}", f"0 / {s['holds']}"]]
+        return ("<h4>13.7 Variante v4 : la règle réestimée sur les prévisions de BAM (échec, mais instructif)</h4>"
+                "<p>Idée : puisque la règle de 2018 réagissait trop fort, réestimer la règle sur les décisions réelles de BAM, avec la <b>prévision d'inflation que BAM publie à chaque Conseil</b>. "
+                "Ces prévisions ont été relevées à la main dans 44 communiqués (septembre 2014 à septembre 2026). Règle : taux décidé = constante + ρ &times; taux précédent + b &times; prévision d'inflation à quatre trimestres, "
+                "estimée par moindres carrés, testée réunion par réunion en n'apprenant que sur le passé. Protocole figé avant le calcul (<code>model/SPEC_v4.md</code>), en reconnaissant qu'il a été conçu après l'échec de v3.</p>"
+                + tbl(["Prévision du taux décidé, juin 2019 à septembre 2026", "Erreur moyenne (RMSE)", "Mouvements annoncés dans le bon sens", "Fausses alertes"], rows)
+                + f"<p><b>Verdict : échec selon le critère fixé.</b> L'erreur est un peu plus faible que « le taux ne bouge pas » ({f1(s['rmse_rule_bp'])} contre {f1(s['rmse_rw_bp'])} pb), "
+                  f"mais la règle n'annonce qu'un mouvement sur {s['moves']} (la hausse de mars 2023). Avec la seule prévision de l'année suivante, {f1(a['rmse_rule_bp'])} pb et {a['moves_caught']} mouvements sur {a['moves']} : même verdict.</p>"
+                  "<p>Ce qui est instructif, ce sont les coefficients estimés sur toute la période :</p><ul>"
+                  f"<li><b>Inertie</b> : {f2(full['rho'])}. BAM garde à chaque Conseil environ {round(full['rho'] * 100)} % de son taux précédent, comme dans le modèle de 2018 (0,84).</li>"
+                  f"<li><b>Réaction de long terme à l'inflation prévue</b> : {f2(full['long_run_response'])}, contre 1,82 dans le modèle de 2018. Quand BAM prévoit un point d'inflation de plus, son taux finit par monter d'environ {f2(full['long_run_response'])} point. "
+                  "C'est moins d'un pour un : le taux réel baisse quand l'inflation prévue monte. Une banque centrale qui ne vise que l'inflation réagirait plus fort.</li>"
+                  "<li><b>Lecture</b> : BAM bouge rarement, par petits pas, et réagit bien moins que ce que la théorie (et ses propres estimations de 2018) suggère. Les mouvements dépendent d'autres facteurs que la prévision d'inflation : activité, chocs de 2020, prudence face à l'incertitude.</li></ul>"
+                  "<p>Prévisions relevées à la main dans les communiqués : <code>model/bam_inflation_forecasts.csv</code> (six réunions sans communiqué archivé sont exclues ; quelques valeurs viennent de formulations comme « autour de 1 % » et sont signalées).</p>")
+    rows = [["<b>Re-estimated rule (v4)</b>", f1(s["rmse_rule_bp"]) + " bp", f"{s['moves_caught']} / {s['moves']}", f"{s['false_alarms']} / {s['holds']}"],
+            ["Unchanged rate", f1(s["rmse_rw_bp"]) + " bp", f"0 / {s['moves']}", f"0 / {s['holds']}"]]
+    return ("<h4>13.7 Variant v4: the rule re-estimated on BAM's forecasts (failed, but instructive)</h4>"
+            "<p>Idea: since the 2018 rule reacted too strongly, re-estimate the rule on BAM's actual decisions, using the <b>inflation forecast BAM publishes at each Council meeting</b>. "
+            "These forecasts were read by hand from 44 press releases (September 2014 to September 2026). Rule: rate decided = constant + ρ &times; previous rate + b &times; four-quarter inflation forecast, "
+            "estimated by least squares and tested meeting by meeting, learning only from the past. Protocol frozen before running (<code>model/SPEC_v4.md</code>), acknowledging it was designed after v3 failed.</p>"
+            + tbl(["Forecast of the rate decided, June 2019 to September 2026", "Average error (RMSE)", "Moves called in the right direction", "False alarms"], rows)
+            + f"<p><b>Verdict: fails the criterion set in advance.</b> The error is slightly lower than 'the rate does not move' ({f1(s['rmse_rule_bp'])} vs {f1(s['rmse_rw_bp'])} bp), "
+              f"but the rule calls only one of {s['moves']} moves (the March 2023 hike). Using only next year's forecast: {f1(a['rmse_rule_bp'])} bp and {a['moves_caught']} of {a['moves']} moves: same verdict.</p>"
+              "<p>What is instructive is the set of coefficients estimated on the whole period:</p><ul>"
+              f"<li><b>Inertia</b>: {f2(full['rho'])}. At each meeting BAM keeps about {round(full['rho'] * 100)}% of its previous rate, as in the 2018 model (0.84).</li>"
+              f"<li><b>Long-run response to forecast inflation</b>: {f2(full['long_run_response'])}, against 1.82 in the 2018 model. When BAM forecasts one more point of inflation, its rate eventually rises by about {f2(full['long_run_response'])} point. "
+              "That is less than one for one: the real rate falls when forecast inflation rises. A central bank targeting inflation alone would react more strongly.</li>"
+              "<li><b>Reading</b>: BAM moves rarely, in small steps, and reacts far less than theory (and its own 2018 estimates) suggests. Its moves depend on more than the inflation forecast: activity, the 2020 shocks, caution under uncertainty.</li></ul>"
+              "<p>Forecasts read by hand from the press releases: <code>model/bam_inflation_forecasts.csv</code> (six meetings without an archived press release are left out; a few values come from wording such as 'around 1%' and are flagged).</p>")
 
 
 def results_section(lang):
@@ -182,7 +220,7 @@ def results_section(lang):
               "<p>Selon le critère fixé à l'avance, v1 <b>passe</b>. Honnêtement, il apprend surtout une chose : « quand l'inflation explose, BAM bouge ». "
               "Il ne voit pas les baisses, qui sont la majorité des mouvements. v1 devient la barre à battre. La piste suivante doit expliquer les baisses : "
               "l'activité (croissance, output gap) et les anticipations d'inflation de l'enquête trimestrielle de BAM, extraites des communiqués. "
-              f"Chaque nouvelle variante sera inscrite dans <code>model/VARIANTS.md</code> ({n_var} variantes testées à ce jour, voir 13.5 et 13.6).</p>"
+              f"Chaque nouvelle variante sera inscrite dans <code>model/VARIANTS.md</code> ({n_var} variantes testées à ce jour, voir 13.5 à 13.7).</p>"
             + "<h4>13.5 Variante v2 : l'écart du taux réel (échec)</h4>"
               "<p>Idée (logique de la règle de Taylor, section 2) : BAM bouge quand le <b>taux réel</b> (taux directeur moins inflation) s'éloigne trop de son niveau <b>neutre</b>, "
               "estimé à chaque réunion comme la moyenne du taux réel passé. Spécification figée avant le calcul (<code>model/SPEC_v2.md</code>), en reconnaissant qu'elle a été conçue après avoir vu les erreurs de v1.</p>"
@@ -191,6 +229,7 @@ def results_section(lang):
               "(2) Les baisses de 2014, 2016 et 2020 ont eu lieu avec un taux réel à moins d'un point du neutre, comme beaucoup de maintiens : ce chiffre seul ne les distingue pas.</p>"
               "<p>Pistes écartées faute de données : l'enquête d'anticipations d'inflation n'apparaît dans les communiqués qu'à partir de septembre 2022, et le PIB trimestriel ne commence qu'en 2014.</p>"
             + _v3("fr")
+            + _v4("fr")
         ))
 
     head = ["Forecast", "Brier (lower = better)", "Log-loss", "Moves caught (50% threshold)", "False alarms"]
@@ -222,7 +261,7 @@ def results_section(lang):
           "<p>By the criterion fixed in advance, v1 <b>passes</b>. Honestly, it mostly learned one thing: 'when inflation explodes, BAM moves'. "
           "It cannot see the cuts, which are most of the moves. v1 is now the bar to beat. The next step has to explain the cuts: "
           "activity (growth, output gap) and the inflation expectations from BAM's quarterly survey, extracted from the press releases. "
-          f"Every new variant will be logged in <code>model/VARIANTS.md</code> ({n_var} variants tested so far, see 13.5 and 13.6).</p>"
+          f"Every new variant will be logged in <code>model/VARIANTS.md</code> ({n_var} variants tested so far, see 13.5 to 13.7).</p>"
         + "<h4>13.5 Variant v2: the real-rate gap (failed)</h4>"
           "<p>Idea (Taylor-rule logic, section 2): BAM moves when the <b>real rate</b> (key rate minus inflation) drifts too far from its <b>neutral</b> level, "
           "estimated at each meeting as the average past real rate. Specification frozen before running (<code>model/SPEC_v2.md</code>), acknowledging it was designed after seeing v1's errors.</p>"
@@ -231,4 +270,5 @@ def results_section(lang):
           "(2) The cuts of 2014, 2016 and 2020 happened with the real rate less than one point from neutral, like many holds: this number alone cannot tell them apart.</p>"
           "<p>Leads dropped for lack of data: the inflation-expectations survey only appears in the press releases from September 2022, and quarterly GDP only starts in 2014.</p>"
         + _v3("en")
+        + _v4("en")
     ))
