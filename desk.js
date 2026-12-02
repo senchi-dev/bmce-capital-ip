@@ -44,7 +44,7 @@ function dkNoteTab(){
       <p class="dk-p">${fr?`Courbe de référence BAM du ${dkDate(D.asof)}, interpolée aux maturités standard avec les règles du pricer (annexe II.2.N). Taux monétaire jusqu'à 52 semaines, actuariel au-delà.`:`BAM reference curve of ${dkDate(D.asof)}, interpolated at standard tenors with the pricer's rules (annex II.2.N). Money-market rate up to 52 weeks, actuarial beyond.`}</p>
       ${dkTbl(tHead,tRows,"dk-num")}</section>
     <section class="pr-sec"><h3>${fr?"Marché monétaire : MONIA":"Money market: MONIA"}</h3>
-      <p class="dk-p">${fr?`Écart au taux directeur de ${dkPctNum(pol,2)} (dernière valeur de l'historique des décisions de BAM). Volume au jour le jour en MDH.`:`Spread to the ${dkPctNum(pol,2)} policy rate (latest value in BAM's decision history). Overnight volume in MAD millions.`}</p>
+      <p class="dk-p">${fr?`Écart au taux directeur de ${dkPctNum(pol,2)} (taux affiché par Bank Al-Maghrib). Volume au jour le jour en MDH.`:`Spread to the ${dkPctNum(pol,2)} policy rate (rate shown by Bank Al-Maghrib). Overnight volume in MAD millions.`}</p>
       ${dkTbl([fr?"Date de référence":"Reference date","MONIA",fr?"vs taux directeur":"vs policy rate",fr?"Volume (MDH)":"Volume (MADm)",fr?"Publié le":"Published"],mRows,"dk-num")}</section>
     ${D.global.length?`<section class="pr-sec"><h3>International</h3>
       <p class="dk-p">${fr?"Dernière observation disponible sur FRED et variation vs l'observation précédente (chaque série a sa propre date).":"Latest observation available on FRED and change vs the previous one (each series has its own date)."}</p>
@@ -53,14 +53,14 @@ function dkNoteTab(){
       "Courbe : taux de référence des bons du Trésor publiés par Bank Al-Maghrib (marché secondaire), un tableau par jour ouvré.",
       "Variations en points de base calculées sur des taux arrondis à 3 décimales, comme publiés : une variation de 0,1 pb peut venir de l'arrondi de l'interpolation.",
       "Direction de la courbe : « quasi inchangée » si aucune maturité ne bouge d'au moins 1 pb, « légère » hausse ou baisse sous 3 pb, « contrastés » si des maturités bougent en sens opposés de plus de 0,5 pb.",
-      "MONIA : page Indice MONIA de BAM (10 dernières séances publiées). Taux directeur : dernière décision du Conseil de BAM. Date du prochain Conseil : calendrier 2026 arrêté par le Conseil le 16/12/2025.",
+      "MONIA : page Indice MONIA de BAM (10 dernières séances publiées). Taux directeur : série quotidienne affichée sur le site de BAM. Date du prochain Conseil : annonce de BAM sur son site (calendrier 2026 arrêté le 16/12/2025).",
       "International : FRED (Federal Reserve Bank of St. Louis), séries DGS2, DGS10, ECBDFR, DEXUSEU, DCOILBRENTEU.",
       "Note générée automatiquement à partir des données, sans saisie manuelle. Pas une publication officielle de BMCE Capital."
     ]:[
       "Curve: Treasury bond reference rates published by Bank Al-Maghrib (secondary market), one table per business day.",
       "Changes in basis points are computed on rates rounded to 3 decimals, as published: a 0.1 bp change can come from interpolation rounding.",
       "Curve direction: \"broadly unchanged\" if no tenor moves by 1 bp or more, \"slightly\" higher or lower under 3 bp, \"mixed\" if tenors move in opposite directions by more than 0.5 bp.",
-      "MONIA: BAM's MONIA index page (last 10 published sessions). Policy rate: latest decision of BAM's Council. Next Council date: 2026 calendar set by the Council on 16/12/2025.",
+      "MONIA: BAM's MONIA index page (last 10 published sessions). Policy rate: daily series shown on BAM's website. Next Council date: BAM's announcement on its website (2026 calendar set on 16/12/2025).",
       "International: FRED (Federal Reserve Bank of St. Louis), series DGS2, DGS10, ECBDFR, DEXUSEU, DCOILBRENTEU.",
       "Note generated automatically from the data, with no manual input. Not an official BMCE Capital publication."
     ]).map(x=>`<li>${x}</li>`).join("")}</ul></section>`;
@@ -106,7 +106,7 @@ function dkCurveTab(){
   const fr=dkFr(), F=DESK.fit;
   const rows=DESK.richcheap.map(r=>{
     const read = Math.abs(r.resid_bp)<1 ? (fr?"sur la courbe":"on the curve") : (r.resid_bp>0?"cheap":"rich");
-    const anom = (r.z!=null && Math.abs(r.z)>=2) ? ` <span class="dk-tag">${fr?"anomalie":"anomaly"}</span>` : "";
+    const anom = (r.z!=null && Math.abs(r.z)>=2) ? ` <span class="dk-tag">${fr?"inhabituel":"unusual"}</span>` : "";
     return `<tr><td><b>${dkEch(r.echeance)}</b></td><td>${prNum(r.years,2)}</td><td>${dkPctNum(r.bam)}</td><td>${r.m<=365?(fr?"monétaire":"money-market"):(fr?"actuariel":"actuarial")}</td><td>${dkPctNum(r.act)}</td><td>${dkPctNum(r.fit)}</td>`
       +`<td><b>${dkBp(r.resid_bp)}</b></td><td>${r.mean_bp==null?"n.d.":dkBp(r.mean_bp)}</td><td>${r.z==null?(fr?`n.d. (${r.n_obs} obs.)`:`n/a (${r.n_obs} obs.)`):prNum(r.z,2).replace("-",DK_MINUS)+` <span class="dk-sub">(${r.n_obs})</span>`}</td><td>${read}${anom}</td></tr>`; });
   const head=[fr?"Échéance":"Maturity",fr?"Années":"Years",fr?"Taux BAM":"BAM rate",fr?"Nature":"Type",fr?"Actuariel équiv.":"Actuarial equiv.",fr?"Ajusté NS":"NS fitted",fr?"Écart":"Residual",fr?"Écart moyen":"Mean residual","z-score",fr?"Lecture":"Reading"];
@@ -125,7 +125,8 @@ function dkCurveTab(){
       "Ajustement Nelson-Siegel : y(t) = β0 + β1·(1 − e<sup>−t/τ</sup>)/(t/τ) + β2·[(1 − e<sup>−t/τ</sup>)/(t/τ) − e<sup>−t/τ</sup>]. τ est cherché sur une grille de 600 valeurs entre 0,1 et 10 ans, les β par moindres carrés ordinaires pour chaque τ ; on retient la combinaison qui minimise la somme des carrés des écarts.",
       "τ est borné à 10 ans : sur l'historique, la qualité d'ajustement est la même qu'avec 30 ans (RMSE moyen 4,98 contre 4,91 pb), mais le niveau de long terme β0 reste cohérent (entre 4,4 et 5,2 %) au lieu de partir entre −7 et +5 %.",
       "Écart (pb) = taux observé − taux ajusté. Positif : la ligne rapporte plus que la courbe, elle est cheap. Négatif : elle est rich. Sous 1 pb en valeur absolue, l'écart est trop faible pour être interprété : la ligne est lue « sur la courbe ».",
-      "z-score = (écart du jour − écart moyen de la ligne) / écart-type de ses écarts, sur toutes les séances où la ligne figure dans la courbe BAM (minimum 20). Il dit si l'écart du jour est inhabituel pour cette ligne ; « anomalie » si |z| ≥ 2.",
+      "z-score = (écart du jour − écart moyen de la ligne) / écart-type de ses écarts, sur toutes les séances où la ligne figure dans la courbe BAM (minimum 20). Il dit si l'écart du jour est inhabituel pour cette ligne ; « inhabituel » si |z| ≥ 2.",
+      "Ce que vaut le signal : testé sur 124 séances (25/05 au 30/11/2026, lignes de plus d'un an), les écarts se referment très peu (environ 14 % en 20 séances) et sont surtout propres à chaque ligne. Un z-score élevé n'a pas prédit de retour fiable. C'est une carte de la courbe, pas un signal de trading.",
       "Vérifications automatiques : paramètres retrouvés exactement sur une courbe synthétique, et une ligne choquée de +10 pb ressort bien comme la plus cheap."
     ]:[
       "Data: Treasury bond reference rates published by BAM. These are reference rates, not executable prices: a residual flags a line that is out of line with the rest of the curve, not a guaranteed opportunity.",
@@ -133,7 +134,8 @@ function dkCurveTab(){
       "Nelson-Siegel fit: y(t) = β0 + β1·(1 − e<sup>−t/τ</sup>)/(t/τ) + β2·[(1 − e<sup>−t/τ</sup>)/(t/τ) − e<sup>−t/τ</sup>]. τ is searched on a grid of 600 values between 0.1 and 10 years, the βs by ordinary least squares for each τ; the combination with the lowest sum of squared residuals is kept.",
       "τ is capped at 10 years: over the history the fit is as good as with 30 years (mean RMSE 4.98 vs 4.91 bp), but the long-run level β0 stays sensible (between 4.4% and 5.2%) instead of ranging from −7% to +5%.",
       "Residual (bp) = observed yield − fitted yield. Positive: the line yields more than the curve, it is cheap. Negative: it is rich. Under 1 bp in absolute value the residual is too small to interpret: the line reads \"on the curve\".",
-      "z-score = (today's residual − the line's mean residual) / standard deviation of its residuals, over every session where the line appears in BAM's curve (minimum 20). It says whether today's residual is unusual for that line; \"anomaly\" if |z| ≥ 2.",
+      "z-score = (today's residual − the line's mean residual) / standard deviation of its residuals, over every session where the line appears in BAM's curve (minimum 20). It says whether today's residual is unusual for that line; \"unusual\" if |z| ≥ 2.",
+      "What the signal is worth: tested over 124 sessions (25 May to 30 Nov 2026, lines beyond one year), residuals close very little (about 14% over 20 sessions) and are mostly specific to each line. A high z-score did not reliably predict a reversal. It is a map of the curve, not a trading signal.",
       "Automatic checks: parameters recovered exactly on a synthetic curve, and a line shocked by +10 bp comes out as the cheapest."
     ]).map(x=>`<li>${x}</li>`).join("")}</ul></section>`;
 }
@@ -212,6 +214,12 @@ function dkAuctionTab(){
 }
 
 /* ---------- rendu ---------- */
+/* avertissement visible si la courbe n'a pas bouge depuis plus de 6 jours (week-end et jour ferie compris) */
+function dkStale(){
+  const age=Math.floor((Date.now()-new Date(DESK.asof+"T00:00:00").getTime())/864e5);
+  if(!(age>6)) return "";
+  return `<div class="dk-stale" role="alert">${dkFr()?`Attention : données en retard. La dernière courbe BAM date du ${dkDate(DESK.asof)} (il y a ${age} jours).`:`Warning: data is late. The latest BAM curve is dated ${dkDate(DESK.asof)} (${age} days ago).`}</div>`;
+}
 function renderDesk(){
   const fr=dkFr(), el=document.getElementById("desk");
   if(typeof DESK==="undefined" || !DESK){ el.innerHTML=pageShell(fr?"Outil":"Tool", fr?"Desk taux MAD":"MAD rates desk", "", `<p>${fr?"Données indisponibles.":"Data unavailable."}</p>`); return; }
@@ -220,7 +228,7 @@ function renderDesk(){
   el.innerHTML=pageShell(fr?"Outils pour le desk taux":"Tools for the rates desk", TT[DKS.tab]||TT.note,
     fr?`Recalculé automatiquement à partir des publications de Bank Al-Maghrib. Courbe BAM au ${dkDate(DESK.asof)}, page générée le ${dkDate(DESK.built)}. Méthode et sources détaillées sur la page Méthodologie.`
       :`Recomputed automatically from Bank Al-Maghrib's publications. BAM curve as of ${dkDate(DESK.asof)}, page generated on ${dkDate(DESK.built)}. Method and sources in detail on the Methodology page.`,
-    `<div id="dk-body">${body}</div>`);
+    `${dkStale()}<div id="dk-body">${body}</div>`);
   const c=document.getElementById("dk-copy"); if(c) c.addEventListener("click",dkCopy);
   const s=document.getElementById("dk-settle"); if(s) s.addEventListener("change",()=>{ DKS.settle=s.value; renderDesk(); });
   const hz=document.getElementById("dk-h"); if(hz) hz.addEventListener("change",()=>{ DKC.h=hz.value; renderDesk(); });
@@ -241,10 +249,15 @@ function dkPreAuction(){
       +`<td>${l.curve==null?"n.d.":prPct(l.curve)}<br><span class="dk-sub">${l.curve_kind==="mon"?(fr?"monétaire":"money-market"):(fr?"actuariel":"actuarial")}</span></td>`
       +`<td>${ls?dkPctNum(ls.tmp)+`<br><span class="dk-sub">${dkDate(ls.auction)}</span>`:"n.d."}</td><td class="dk-hist">${hist||"n.d."}</td></tr>`; });
   const head=[fr?"Maturité":"Tenor",fr?"Ligne":"Line",fr?"Coupon couru (DH / 100 000)":"Accrued (MAD / 100,000)",fr?"E-Bond vente / achat":"E-Bond offer / bid",fr?"Courbe BAM":"BAM curve",fr?"Dernier TMP de la ligne":"Line's last TMP",fr?"Dernières séances (retenu / soumis, MDH)":"Recent sessions (allotted / bids, MADm)"];
-  const status=P.result_published?(fr?"Résultat publié : voir le tableau des résultats ci-dessous.":"Result published: see the results table below."):(fr?"Résultat pas encore publié.":"Result not yet published.");
+  const status=P.pending?(fr?"Résultat publié par la DTFE (ci-dessous) ; Bank Al-Maghrib le publiera au règlement.":"Result published by the DTFE (below); Bank Al-Maghrib will publish it on settlement."):(P.result_published?(fr?"Résultat publié : voir le tableau des résultats ci-dessous.":"Result published: see the results table below."):(fr?"Résultat pas encore publié.":"Result not yet published."));
+  let pend="";
+  if(P.pending){
+    const pr=P.pending.rows.map(r=>`<tr><td><b>${dkIso2Ech(r.maturity)}</b><br><span class="dk-sub">coupon ${prNum(r.coupon,2)}${DK_NB}%</span></td><td>${r.bids==null?"0":prNum(r.bids,0)}</td><td>${r.allotted?prNum(r.allotted,0):`<span class="dk-sub">${fr?"non servi":"not served"}</span>`}</td><td>${r.allotted&&r.pmp!=null?prNum(r.pmp,2)+DK_NB+"%":"n.d."}</td><td><b>${r.tmp==null?"n.d.":dkPctNum(r.tmp)}</b></td><td class="${dkCls(r.chg_bp)}">${r.chg_bp==null?"n.d.":dkBp(r.chg_bp)}</td></tr>`);
+    pend=`<p class="dk-p"><b>${fr?"Résultat (lignes à coupon)":"Result (coupon lines)"}</b> : <a href="${P.pending.url}" target="_blank" rel="noopener">${fr?"communiqué de la DTFE":"DTFE notice"}</a></p>`+dkTbl([fr?"Ligne":"Line",fr?"Soumis (MDH)":"Bids (MADm)",fr?"Retenu (MDH)":"Allotted (MADm)",fr?"Prix moyen":"Average price",fr?"TMP officiel":"Official TMP",fr?"vs dernier TMP":"vs previous TMP"],pr,"dk-num");
+  }
   return `<section class="pr-sec"><h3>${fr?`Séance du ${dkDate(P.seance)}`:`Session of ${dkDate(P.seance)}`}</h3>
     <p class="dk-p">${fr?`Maturités annoncées par la DTFE : ${P.tenors}. Règlement le ${dkDate(P.settle)}. ${status} Courbe BAM du ${dkDate(P.curve_date)}, interpolée à la maturité résiduelle au règlement.`:`Settlement on ${dkDate(P.settle)}. ${status} BAM curve of ${dkDate(P.curve_date)}, interpolated at the residual maturity on settlement.`} <a href="${P.url}" target="_blank" rel="noopener">${fr?"Communiqué de la DTFE":"DTFE notice"}</a></p>
-    ${dkTbl(head,rows,"dk-num")}</section>`;
+    ${dkTbl(head,rows,"dk-num")}${pend}</section>`;
 }
 function dkSupply(){
   const fr=dkFr(), S=DESK.supply; if(!S||!S.length) return "";

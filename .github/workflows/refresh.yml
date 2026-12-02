@@ -55,3 +55,8 @@ jobs:
           path: public
       - id: deploy
         uses: actions/deploy-pages@v4
+      # Apres le deploiement (qui n'est donc jamais bloque) : le build quotidien echoue si une source est en retard,
+      # GitHub envoie alors un mail au proprietaire du depot.
+      - name: Check data freshness
+        if: github.event_name == 'schedule'
+        run: python freshness.py

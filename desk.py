@@ -28,6 +28,7 @@ from pathlib import Path
 import numpy as np
 import requests
 
+import bam_series as _bam
 import dtfe as _dtfe
 
 ROOT = Path(__file__).resolve().parent
@@ -724,8 +725,11 @@ def preauction(dc, auctions, curves):
                     ebond=dict(q, date=eb["date"]) if q else None, history=h[:6],
                     last_served=served[0] if served else None)
     lines = [enrich(ln, ln["isin"]) for ln in sea["lines"]] + [enrich(dict(ln, cc=None, first_coupon=None), None) for ln in sea["new"]]
+    pending = None            # resultat publie par la DTFE mais pas encore par BAM (qui publie au reglement)
+    if done and not auctions.get(done["settle"]):
+        pending = {"settle": done["settle"], "url": done["url"], "rows": done["rows"]}
     return {"seance": sea["seance"], "settle": sea["settle"], "tenors": sea["tenors"], "url": sea["url"],
-            "result_published": bool(done), "curve_date": cdate, "lines": lines}
+            "result_published": bool(done), "pending": pending, "curve_date": cdate, "lines": lines}
 
 
 def supply(dc, auctions, today):
@@ -990,7 +994,7 @@ def build_desk(policy, today=None, fred_key=None, log=print):
             "fit": {"tau": fits[last]["fit"]["tau"], "beta": fits[last]["fit"]["beta"],
                     "rmse_bp": fits[last]["fit"]["rmse_bp"], "n_days": len(dates), "first_day": dates[0]},
             "richcheap": rc, "chart": chart, "auctions": auc[::-1], "monia": monia[-10:], "global": glob,
-            "meetings": BAM_MEETINGS, "policy": policy, "api_status": api_status}
+            "meetings": sorted(set(BAM_MEETINGS) | set(_bam.load().get("meetings") or [])), "policy": policy, "api_status": api_status}
     eb = ebond_view(dc, curves)
     desk.update(preauction=preauction(dc, auctions, curves), supply=supply(dc, auctions, today), ebond=eb,
                 carry=carry_rolldown(curves, eb, monia), liquidity=liquidity(dc, monia[-60:], policy))
@@ -1092,8 +1096,22 @@ def build_note(D, lang):
         secs.append({"h": (f"Adjudication réglée le {_dt(a['settle'], lang)}" if fr else f"Auction settled on {_dt(a['settle'], lang)}"),
                      "lead": None, "items": items})
 
-    # Prochaine adjudication (communique de seance de la DTFE, tant que le resultat n'est pas publie)
+    # Resultat deja publie par la DTFE, pas encore par BAM
     pa = D.get("preauction")
+    if pa and pa["pending"]:
+        items = []
+        for r in pa["pending"]["rows"]:
+            lab = f"{_ech(_dmy(r['maturity']), lang)} ({_pct(r['coupon'], lang, 2)})"
+            if r["allotted"]:
+                chg = f" ({_bp(r['chg_bp'], lang)} vs {'dernier TMP' if fr else 'previous TMP'})" if r["chg_bp"] is not None else ""
+                items.append((f"{lab} : {_f(r['allotted'], 0, lang)} MDH retenus sur {_f(r['bids'], 0, lang)}, TMP {_pct(r['tmp'], lang)}{chg}"
+                              if fr else f"{lab}: MAD {_f(r['allotted'], 0, lang)}m allotted of {_f(r['bids'], 0, lang)}m, TMP {_pct(r['tmp'], lang)}{chg}"))
+            else:
+                items.append(f"{lab} : non servi" if fr else f"{lab}: not allotted")
+        secs.append({"h": (f"Résultat de la séance du {_dt(pa['seance'], lang)} (DTFE)" if fr else f"Result of the {_dt(pa['seance'], lang)} session (DTFE)"),
+                     "lead": ("Lignes à coupon ; le détail complet arrivera avec la publication de BAM au règlement." if fr
+                              else "Coupon lines; full detail follows BAM's publication on settlement."), "items": items})
+    # Prochaine adjudication (communique de seance de la DTFE, tant que le resultat n'est pas publie)
     if pa and not pa["result_published"]:
         items = []
         for ln in pa["lines"]:
@@ -1127,10 +1145,10 @@ def build_note(D, lang):
         zs = [r for r in rc if r["z"] is not None]
         if zs:
             a = max(zs, key=lambda r: abs(r["z"]))
-            items.append(f"Plus forte anomalie vs son historique : {_ech(a['echeance'], lang)}, z = {_f(a['z'], 1, lang)} "
+            items.append(f"Écart le plus inhabituel vs son historique : {_ech(a['echeance'], lang)}, z = {_f(a['z'], 1, lang)} "
                          f"({a['n_obs']} séances, écart moyen {_bp(a['mean_bp'], lang)})"
                          if fr else
-                         f"Largest anomaly vs its own history: {_ech(a['echeance'], lang)}, z = {_f(a['z'], 1, lang)} "
+                         f"Most unusual residual vs its own history: {_ech(a['echeance'], lang)}, z = {_f(a['z'], 1, lang)} "
                          f"({a['n_obs']} sessions, average residual {_bp(a['mean_bp'], lang)})")
         secs.append({"h": (f"Rich / cheap (Nelson-Siegel, RMSE {_f(D['fit']['rmse_bp'], 1, lang)} pb)" if fr else
                            f"Rich / cheap (Nelson-Siegel, RMSE {_f(D['fit']['rmse_bp'], 1, lang)} bp)"),

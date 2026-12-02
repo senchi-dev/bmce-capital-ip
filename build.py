@@ -15,6 +15,7 @@ import numpy as np
 import pandas as pd
 import requests
 
+import bam_series
 from stats import compute_stats
 from theory import build_theory
 from narratives import NARRATIVES
@@ -105,9 +106,12 @@ def stitch(ids, units, agg):
 def load_monia():
     """MONIA quotidien (fichier BAM) -> moyenne mensuelle, en %. Cle 'YYYY-MM'."""
     df = pd.read_excel(MONIA_FILE)[["Date", "MONIA"]].dropna()
-    df["ym"] = pd.to_datetime(df["Date"]).dt.strftime("%Y-%m")
-    moy = df.groupby("ym")["MONIA"].mean() * 100        # fraction -> pourcentage
-    return {k: round(float(v), 6) for k, v in moy.items()}
+    jours = {pd.to_datetime(r.Date).strftime("%Y-%m-%d"): float(r.MONIA) * 100 for r in df.itertuples()}  # fraction -> %
+    jours.update({d: v[0] for d, v in (bam_series.load().get("monia") or {}).items()})                    # BAM auto
+    mois = {}
+    for d, v in jours.items():
+        mois.setdefault(d[:7], []).append(v)
+    return {k: round(sum(v) / len(v), 6) for k, v in sorted(mois.items())}
 
 
 def _num_fr(v):
@@ -219,7 +223,12 @@ def load_inflation_bam():
             glob[r.ym] = round(g, 3)
         if c is not None:
             core[r.ym] = round(c, 3)
-    return glob, core
+    for ym, (g, c) in (bam_series.load().get("inflation") or {}).items():   # fichier BAM lu automatiquement
+        if g is not None:
+            glob[ym] = round(g, 3)
+        if c is not None:
+            core[ym] = round(c, 3)
+    return dict(sorted(glob.items())), dict(sorted(core.items()))
 
 
 _MOIS_FR = {"janvier": "01", "février": "02", "fevrier": "02", "mars": "03", "avril": "04",
@@ -356,9 +365,8 @@ def load_directeur():
     import csv
     from datetime import datetime
     dec_by_ym = {}
-    with open(DECISIONS_FILE, encoding="utf-8") as f:
-        for r in csv.DictReader(f):
-            dec_by_ym[r["date"][:7]] = float(r["taux"])   # derniere decision du mois si plusieurs
+    for d, v in bam_series.decisions():
+        dec_by_ym[d[:7]] = v                              # derniere decision du mois si plusieurs
     first = min(dec_by_ym)
     now = datetime.now()
     y, m = int(first[:4]), int(first[5:7])
@@ -1226,6 +1234,7 @@ HTML = r"""<!doctype html>
   .dk-num tr.on td{ background:var(--accent-soft); }
   .dk-up{ color:#15803D; } .dk-dn{ color:#DC2626; }
   .dk-p a, .pr-sec .dk-p a{ color:var(--accent); text-decoration:underline; text-underline-offset:2px; }
+  .dk-stale{ border:1px solid var(--hike); border-radius:14px; padding:12px 16px; margin:0 0 22px; font-size:14.5px; font-weight:650; color:var(--ink); }
   .dk-h2{ font-family:var(--display); font-size:clamp(24px,2.6vw,34px); font-weight:740; letter-spacing:-.03em; margin:46px 0 14px; }
   .dk-hist{ font-size:12.5px; line-height:1.5; color:var(--muted); white-space:nowrap; }
   .dk-sq{ display:inline-block; width:11px; height:11px; border-radius:3px; margin-right:6px; vertical-align:-1px; }
@@ -2118,7 +2127,7 @@ function renderMission(){
     factsH:"À savoir",
     facts:[
       ["Sources","Publications officielles : Bank Al-Maghrib, Direction du Trésor, et FRED pour l'international."],
-      ["Mise à jour","Automatique. Chaque page affiche la date de ses données."],
+      ["Mise à jour","Automatique pour les outils du desk. Certains indicateurs du modèle sont encore saisis à la main."],
       ["Limites","Les taux de la courbe sont des taux de référence, pas des prix exécutables. Ce n'est pas une publication officielle de BMCE Capital."],
       ["Auteur","Marwane Benaddi (EDHEC, BBA3), pendant son stage, avec l'aide de Claude (IA) pour le code."]]
   } : {
@@ -2139,7 +2148,7 @@ function renderMission(){
     factsH:"Good to know",
     facts:[
       ["Sources","Official publications: Bank Al-Maghrib, the Moroccan Treasury, and FRED for international data."],
-      ["Updates","Automatic. Every page shows the date of its data."],
+      ["Updates","Automatic for the desk tools. Some model indicators are still entered by hand."],
       ["Limits","Curve rates are reference rates, not executable prices. This is not an official BMCE Capital publication."],
       ["Author","Marwane Benaddi (EDHEC, BBA3), during his internship, with Claude (AI) helping on the code."]]
   };
@@ -2198,16 +2207,16 @@ function renderMethod(){
       "Le résumé de la journée pour le desk : mouvements de la courbe BAM, MONIA, dernière adjudication, lignes rich/cheap, marchés internationaux et prochain Conseil de BAM.",
       ["Courbe BAM interpolée aux maturités standard (13, 26 et 52 semaines, 2, 5, 10, 15 et 20 ans) avec les règles du pricer, puis variations en points de base sur 1 jour, 1 semaine et 1 mois.",
        "Direction de la courbe : « quasi inchangée » si aucune maturité ne bouge d'au moins 1 pb, « légère » hausse ou baisse sous 3 pb, « contrastés » si des maturités bougent en sens opposés.",
-       "MONIA comparé au dernier taux directeur de l'historique des décisions de BAM.",
+       "MONIA comparé au taux directeur affiché par Bank Al-Maghrib.",
        "Texte généré à partir des données, sans saisie manuelle. Hausses en vert, baisses en rouge."],
-      [a("BAM : taux de référence des bons du Trésor",U.ref), a("BAM : indice MONIA",U.monia), a("BAM : résultats des émissions de bons du Trésor",U.adj), "FRED (Federal Reserve Bank of St. Louis) : "+fredL, "Calendrier 2026 des Conseils : communiqué de BAM du 16/12/2025."],
+      [a("BAM : taux de référence des bons du Trésor",U.ref), a("BAM : indice MONIA",U.monia), a("BAM : résultats des émissions de bons du Trésor",U.adj), "FRED (Federal Reserve Bank of St. Louis) : "+fredL, "Taux directeur et prochain Conseil : site de Bank Al-Maghrib (calendrier 2026 : communiqué du 16/12/2025)."],
       [], upd),
     tool("02","Courbe et rich/cheap","selectDesk('curve')",open,
       "Repère les lignes de la courbe BAM qui s'écartent du reste de la courbe : au-dessus (cheap) ou en dessous (rich).",
       ["Chaque point de la courbe est ramené en taux actuariel base 365 (les points à moins d'un an, monétaires base 360, sont convertis comme dans le pricer).",
        "Ajustement de Nelson-Siegel : τ cherché sur une grille de 600 valeurs entre 0,1 et 10 ans, les β par moindres carrés ordinaires.",
        "Écart = taux observé − taux ajusté, en pb. Positif : cheap. Négatif : rich. Sous 1 pb : « sur la courbe ».",
-       "z-score de chaque ligne contre son propre historique d'écarts (minimum 20 séances) ; « anomalie » si |z| ≥ 2."],
+       "z-score de chaque ligne contre son propre historique d'écarts (minimum 20 séances) ; « inhabituel » si |z| ≥ 2."],
       [a("BAM : taux de référence des bons du Trésor",U.ref)],
       ["Paramètres retrouvés exactement sur une courbe synthétique.","Une ligne choquée de +10 pb ressort bien comme la plus cheap."], upd),
     tool("03","Adjudications du Trésor","selectDesk('auctions')",open,
@@ -2264,16 +2273,16 @@ function renderMethod(){
       "The desk's daily summary: BAM curve moves, MONIA, latest auction, rich/cheap lines, international markets and the next BAM Council.",
       ["BAM curve interpolated at standard tenors (13, 26 and 52 weeks, 2, 5, 10, 15 and 20 years) with the pricer's rules, then changes in basis points over 1 day, 1 week and 1 month.",
        "Curve direction: \"broadly unchanged\" if no tenor moves by 1 bp or more, \"slightly\" higher or lower under 3 bp, \"mixed\" if tenors move in opposite directions.",
-       "MONIA compared with the latest policy rate in BAM's decision history.",
+       "MONIA compared with the policy rate shown by Bank Al-Maghrib.",
        "Text generated from the data, with no manual input. Rises in green, falls in red."],
-      [a("BAM: Treasury bond reference rates",U.ref), a("BAM: MONIA index",U.monia), a("BAM: Treasury bond issuance results",U.adj), "FRED (Federal Reserve Bank of St. Louis): "+fredL, "2026 Council calendar: BAM press release of 16/12/2025."],
+      [a("BAM: Treasury bond reference rates",U.ref), a("BAM: MONIA index",U.monia), a("BAM: Treasury bond issuance results",U.adj), "FRED (Federal Reserve Bank of St. Louis): "+fredL, "Policy rate and next Council: Bank Al-Maghrib's website (2026 calendar: press release of 16/12/2025)."],
       [], upd),
     tool("02","Curve and rich/cheap","selectDesk('curve')",open,
       "Flags BAM curve lines that stand out from the rest of the curve: above it (cheap) or below it (rich).",
       ["Each curve point is converted to a 365-day actuarial rate (points under one year, money-market on a 360-day basis, are converted as in the pricer).",
        "Nelson-Siegel fit: τ searched on a grid of 600 values between 0.1 and 10 years, the βs by ordinary least squares.",
        "Residual = observed yield − fitted yield, in bp. Positive: cheap. Negative: rich. Under 1 bp: \"on the curve\".",
-       "z-score of each line against its own residual history (minimum 20 sessions); \"anomaly\" if |z| ≥ 2."],
+       "z-score of each line against its own residual history (minimum 20 sessions); \"unusual\" if |z| ≥ 2."],
       [a("BAM: Treasury bond reference rates",U.ref)],
       ["Parameters recovered exactly on a synthetic curve.","A line shocked by +10 bp comes out as the cheapest."], upd),
     tool("03","Treasury auctions","selectDesk('auctions')",open,
@@ -2344,13 +2353,17 @@ function renderMethod(){
     "<b>Calcul et publication.</b> À chaque envoi, et chaque matin vers 7h30, GitHub Actions recalcule tous les outils et publie le site.",
     "<b>Tests bloquants.</b> Avant chaque publication, une série de tests vérifie les calculs (interpolation, coupons courus, formules AMMC, totaux d'adjudication, Nelson-Siegel). Si un seul test échoue, le site n'est pas mis à jour.",
     "<b>Pages BAM contrôlées.</b> Une page de BAM n'est acceptée que si elle correspond bien à la date demandée : une page d'erreur ne peut pas être prise pour un jour sans adjudication.",
-    "<b>Limites connues.</b> La courbe et le MONIA dépendent du Mac (l'API courbe de BAM est figée depuis février 2025, et il n'existe pas d'API MONIA). Une nouvelle ligne émise par le Trésor doit être ajoutée au registre des communiqués pour que son taux d'adjudication soit calculé."
+    "<b>Séries BAM.</b> Le MONIA (export officiel), l'inflation (fichier de BAM), le taux directeur et la date du prochain Conseil sont lus automatiquement sur le site de Bank Al-Maghrib. Après un Conseil, la décision s'ajoute seule à l'historique.",
+    "<b>Alertes.</b> Si une source est en retard, le Mac affiche une notification, le contrôle quotidien sur GitHub envoie un mail, et les pages d'outils affichent un avertissement quand la courbe a plus de 6 jours.",
+    "<b>Limites connues.</b> La courbe et le MONIA dépendent du Mac (l'API courbe de BAM est figée depuis février 2025, et il n'existe pas d'API MONIA). Une partie des indicateurs du modèle est encore saisie à la main à partir de fichiers : immobilier, dépôts à terme, taux débiteurs, conjoncture, confiance des ménages, production, finances publiques, agrégats et output gap annuel."
   ] : [
     "<b>Collection.</b> Bank Al-Maghrib's website refuses GitHub's servers. A Mac therefore fetches the curve, auctions and MONIA three times a day (7:00, 12:00 and 18:30) and sends them to GitHub. It also reads the DTFE's PDF notices (the DTFE has no API): every PDF is checked before being kept.",
     "<b>Computation and publishing.</b> On every upload, and every morning around 7:30, GitHub Actions recomputes every tool and publishes the site.",
     "<b>Blocking tests.</b> Before every publication, a test suite checks the calculations (interpolation, accrued coupons, AMMC formulas, auction totals, Nelson-Siegel). If a single test fails, the site is not updated.",
     "<b>Checked BAM pages.</b> A BAM page is only accepted if it matches the requested date: an error page cannot be mistaken for a day without an auction.",
-    "<b>Known limits.</b> The curve and MONIA depend on the Mac (BAM's curve API has been frozen since February 2025, and there is no MONIA API). A new line issued by the Treasury must be added to the notice registry for its auction yield to be computed."
+    "<b>BAM series.</b> MONIA (official export), inflation (BAM file), the policy rate and the next Council date are read automatically from Bank Al-Maghrib's website. After a Council, the decision is added to the history on its own.",
+    "<b>Alerts.</b> If a source is late, the Mac shows a notification, the daily check on GitHub sends an e-mail, and tool pages show a warning when the curve is more than 6 days old.",
+    "<b>Known limits.</b> The curve and MONIA depend on the Mac (BAM's curve API has been frozen since February 2025, and there is no MONIA API). Some model indicators are still entered by hand from files: property prices, term deposits, lending rates, business surveys, household confidence, production, public finances, monetary aggregates and the annual output gap."
   ];
   document.getElementById("method").innerHTML = pageShell(
     fr?"Méthodologie":"Methodology",
@@ -2364,102 +2377,61 @@ function renderMethod(){
 
 function renderSupervisor(){
   const fr = LANG!=="en";
-  const body = fr ? `
-      <div class="m-source">
-        <div class="m-source-hd">Le contexte</div>
-        <p>BMCE Capital Markets IP contient le livrable de l'exercice que vous m'avez confié sur le desk Rates de BMCE Capital Markets : « choisir les inputs de la décision de politique monétaire de Bank Al-Maghrib ». Il documente chaque étape, de la donnée brute jusqu'à l'analyse, pour que le raisonnement soit vérifiable de bout en bout.</p>
-        <p><b>À savoir avant de le lire :</b> ce site est construit avec l'aide de Claude (IA), utilisé comme coach et facilitateur technique, pour le sourcing des données et le code du site. Je n'aurais pas pu construire seul cette partie technique. C'est un projet où j'apprends activement, pas une démonstration de compétences techniques que je maîtriserais déjà seul.</p>
-      </div>
-      <div class="m-steps">
-        <div class="m-step"><span class="m-num">1</span><b>Ce qu'on m'a demandé</b><p>Choisir les inputs, aller chercher la donnée à la source, puis analyser les mouvements avec des statistiques descriptives et le contexte macro.</p></div>
-        <div class="m-step"><span class="m-num">2</span><b>Comment j'ai procédé</b><p>Le périmètre suit le Dispositif informationnel de BAM ligne par ligne. Chaque série est sourcée directement (HCP, BAM, Office des Changes, TGR, FRED, FMI), jamais via un agrégateur. Le choix des inputs et leur justification sont miens ; l'IA m'a aidé à trouver, extraire et coder les données.</p></div>
-        <div class="m-step"><span class="m-num">3</span><b>Ce qui reste ouvert</b><p>Trois points sont signalés explicitement sur la page « Modèle de prévision » : la reconstruction de l'output gap, le choix des inputs encore à consolider, et le sourcing primaire. Je veux en discuter avec vous.</p></div>
-      </div>
-      <a class="m-cta" href="#" onclick="selectModel();return false;">Ouvrir la page « Modèle de prévision »</a>
-      <div class="m-notes">
-        <div class="m-notes-hd">Ce que je cherche comme retour</div>
-        <ul>
-          <li><b>Sur les inputs.</b> Est-ce que la logique de sélection tient ? Y a-t-il un input que BAM utilise en interne et que je n'ai pas identifié ?</li>
-          <li><b>Sur les données manquantes.</b> Certaines rubriques du Dispositif informationnel restent sans donnée (anticipations d'inflation, conditions d'octroi du crédit) : avez-vous accès à ces séries ?</li>
-          <li><b>Sur la suite.</b> La prochaine étape est de construire le modèle d'anticipation proprement dit sur cette base de données. Je suis preneur d'un cadrage sur la priorité entre rigueur statistique et lisibilité opérationnelle.</li>
-        </ul>
-      </div>
-      <p class="m-hint">Toutes les séries, définitions et sources sont accessibles depuis l'onglet « Indicateurs » de la page Modèle de prévision.</p>` : `
-      <div class="m-source">
-        <div class="m-source-hd">Context</div>
-        <p>BMCE Capital Markets IP holds the deliverable for the exercise assigned to me on the Rates desk at BMCE Capital Markets: "choose the inputs behind Bank Al-Maghrib's monetary policy decision." It documents every step, from raw data to analysis, so the reasoning can be checked end to end.</p>
-        <p><b>Worth knowing before reading on:</b> this site is built with the help of Claude (AI), used as a coach and technical facilitator, for data sourcing and the site's code. I could not have built this technical side on my own. This is a project I am actively learning from, not a showcase of technical skills I already master solo.</p>
-      </div>
-      <div class="m-steps">
-        <div class="m-step"><span class="m-num">1</span><b>What I was asked</b><p>Choose the inputs, source the data directly, then analyse the moves with descriptive statistics and macro context.</p></div>
-        <div class="m-step"><span class="m-num">2</span><b>How I went about it</b><p>The scope follows BAM's Information Framework line by line. Every series is sourced directly (HCP, BAM, Office des Changes, TGR, FRED, IMF), never through an aggregator. The choice of inputs and their justification are mine; the AI helped me find, extract and code the data.</p></div>
-        <div class="m-step"><span class="m-num">3</span><b>What is still open</b><p>Three points are flagged explicitly on the "Forecast model" page: the output-gap reconstruction, the input selection still being consolidated, and primary sourcing. I want to discuss these with you.</p></div>
-      </div>
-      <a class="m-cta" href="#" onclick="selectModel();return false;">Open the "Forecast model" page</a>
-      <div class="m-notes">
-        <div class="m-notes-hd">The feedback I am looking for</div>
-        <ul>
-          <li><b>On the inputs.</b> Does the selection logic hold up? Is there an input BAM uses internally that I have not identified?</li>
-          <li><b>On missing data.</b> A few sections of the Information Framework still have no data attached (inflation expectations, credit-granting conditions): do you have access to those series?</li>
-          <li><b>On next steps.</b> The next stage is building the actual anticipation model on top of this database. I would welcome guidance on prioritising statistical rigour versus operational readability.</li>
-        </ul>
-      </div>
-      <p class="m-hint">Every series, definition and source is available from the "Indicators" tab of the Forecast model page.</p>`;
-  document.getElementById("supervisor").innerHTML = pageShell(
-    fr?"POUR MON MAÎTRE DE STAGE":"FOR MY SUPERVISOR",
-    fr?"Le livrable de l'exercice « inputs de la décision BAM »":"The deliverable for the “BAM decision inputs” exercise",
-    fr?"Préparé pendant mon stage sur le desk Rates de BMCE Capital Markets.":"Prepared during my internship on the Rates desk at BMCE Capital Markets.",
-    body);
+  const T = fr ? {
+    kick:"Pour mon maître de stage", title:"Ce que j'ai construit pendant le stage",
+    lead:"Des outils quotidiens pour le desk taux et une recherche sur les décisions de Bank Al-Maghrib.",
+    steps:[["Les outils","Note du matin, adjudications, courbe et cotations, portage et roll-down, liquidité, pricer obligataire. Ils se mettent à jour à partir des publications de Bank Al-Maghrib et de la Direction du Trésor."],
+      ["Le modèle","Une base d'indicateurs sourcés, une analyse de corrélation, la théorie, et un premier modèle « mouvement ou maintien » testé sur le passé uniquement. Il passe le critère fixé à l'avance mais reste fragile : 2 mouvements repérés sur 11."],
+      ["La méthode","Chaque chiffre a une source, des tests automatiques bloquent la mise en ligne en cas d'écart, et les limites sont écrites. Le code a été écrit avec l'aide de Claude (IA)."]],
+    openH:"Questions ouvertes, où votre avis m'aiderait",
+    open:["Quelle convention la DTFE utilise-t-elle pour le TMP des lignes à premier coupon long ? Mon recalcul AMMC s'en écarte jusqu'à 29 pb.",
+      "Quel coût de repo retenir pour le calcul du portage ?",
+      "Qu'est-ce que le desk fait encore à la main chaque matin ?",
+      "Le site peut-il rester public sous ce nom, et qui doit le reprendre après le stage ?"],
+    cta:"Voir les outils"
+  } : {
+    kick:"For my supervisor", title:"What I built during the internship",
+    lead:"Daily tools for the rates desk and research on Bank Al-Maghrib's decisions.",
+    steps:[["The tools","Morning note, auctions, curve and quotes, carry and roll-down, liquidity, bond pricer. They update from Bank Al-Maghrib and Moroccan Treasury publications."],
+      ["The model","A base of sourced indicators, a correlation analysis, the theory, and a first \"move or hold\" model tested on past data only. It passes the criterion set in advance but is still fragile: 2 moves caught out of 11."],
+      ["The method","Every number has a source, automatic tests block publication on any mismatch, and the limits are written down. The code was written with the help of Claude (AI)."]],
+    openH:"Open questions where your view would help",
+    open:["Which convention does the Treasury use for the weighted average yield of long-first-coupon lines? My AMMC recalculation differs by up to 29 bp.",
+      "Which repo cost should the carry calculation use?",
+      "What does the desk still do by hand every morning?",
+      "Can the site stay public under this name, and who should take it over after the internship?"],
+    cta:"See the tools"
+  };
+  document.getElementById("supervisor").innerHTML = pageShell(T.kick, T.title, T.lead,
+    `<div class="m-steps">${T.steps.map(([a,b],i)=>`<div class="m-step"><span class="m-num">${i+1}</span><b>${a}</b><p>${b}</p></div>`).join("")}</div>
+     <a class="m-cta" href="#" onclick="selectDesk('note');return false;">${T.cta}</a>
+     <div class="m-notes"><div class="m-notes-hd">${T.openH}</div><ul>${T.open.map(x=>`<li>${x}</li>`).join("")}</ul></div>`);
 }
 function renderRecruiters(){
   const fr = LANG!=="en";
-  const badgesFr = ["Claude (IA, coach technique)","Python","pandas / NumPy","APIs HCP, BAM, FRED, FMI, TGR","GitHub Actions (refresh quotidien)","GitHub Pages"];
-  const badgesEn = ["Claude (AI, technical coach)","Python","pandas / NumPy","HCP, BAM, FRED, IMF, TGR APIs","GitHub Actions (daily refresh)","GitHub Pages"];
-  const badges = (fr?badgesFr:badgesEn).map(b=>`<span class="m-badge">${b}</span>`).join("");
-  const body = fr ? `
-      <div class="m-source">
-        <div class="m-source-hd">À lire avant tout : comment c'est fait</div>
-        <p>Ce site est construit avec l'aide de Claude (Anthropic), utilisé comme <b>coach et facilitateur technique</b> : recherche des sources, écriture du code du site, mise en forme des données. Je n'aurais pas pu construire seul la partie technique (le code, le pipeline de données). C'est un <b>projet où j'apprends</b>, pas une démonstration de maîtrise technique solo.</p>
-        <p>Ce que je fais moi-même : cadrer le problème, choisir et justifier les inputs, décider quelles sources aller chercher, vérifier chaque donnée et chaque affirmation, et diriger l'outil IA avec exigence plutôt que de lui laisser décider à ma place.</p>
-      </div>
-      <div class="m-steps">
-        <div class="m-step"><span class="m-num">1</span><b>Un vrai sujet macro</b><p>Anticiper les décisions de taux de Bank Al-Maghrib : un problème avec une vraie littérature (fonction de réaction, output gap) et de vraies contraintes de données, pas un exercice jouet.</p></div>
-        <div class="m-step"><span class="m-num">2</span><b>Sourcing exigeant</b><p>Plus de 25 séries récupérées sur des sources primaires (API HCP, fichiers BAM, FRED, TGR, annuaires), jamais via des agrégateurs, avec vérification systématique.</p></div>
-        <div class="m-step"><span class="m-num">3</span><b>Honnêteté sur les limites</b><p>Chaque série a une définition complète et, quand c'est pertinent, ses limites explicitement signalées. Idem pour la méthode : ce qui est solide, ce qui reste à consolider.</p></div>
-      </div>
-      <div class="m-badges">${badges}</div>
-      <a class="m-cta" href="#" onclick="selectModel();return false;">Explorer les données</a>
-      <div class="m-notes">
-        <div class="m-notes-hd">À propos</div>
-        <ul>
-          <li>Marwane Benaddi, étudiant à l'EDHEC Business School (BBA3), pendant un stage de finance de marché sur le desk Rates de BMCE Capital Markets.</li>
-          <li>La suite envisagée : explorer, toujours avec l'IA en coach, un modèle d'anticipation des décisions BAM. Ce n'est pas encore construit, et je serai transparent sur ce qui est de moi et ce qui vient de l'outil.</li>
-        </ul>
-      </div>` : `
-      <div class="m-source">
-        <div class="m-source-hd">Read this first: how it was made</div>
-        <p>This site is built with the help of Claude (Anthropic), used as a <b>coach and technical facilitator</b>: sourcing the data, writing the site's code, formatting the data. I could not have built the technical side (the code, the data pipeline) on my own. This is a <b>project I am learning from</b>, not a solo technical-mastery showcase.</p>
-        <p>What I do myself: frame the problem, choose and justify the inputs, decide which sources to go find, verify every data point and every claim, and direct the AI tool with rigour rather than let it decide for me.</p>
-      </div>
-      <div class="m-steps">
-        <div class="m-step"><span class="m-num">1</span><b>A real macro subject</b><p>Anticipating Bank Al-Maghrib's rate decisions: a problem with a real literature (reaction function, output gap) and real data constraints, not a toy exercise.</p></div>
-        <div class="m-step"><span class="m-num">2</span><b>Demanding sourcing</b><p>25+ series pulled from primary sources (HCP API, BAM files, FRED, TGR, yearbooks), never through aggregators, with systematic verification.</p></div>
-        <div class="m-step"><span class="m-num">3</span><b>Honesty about limits</b><p>Every series carries a complete definition and, where relevant, its limitations flagged explicitly. Same for the method: what is solid, what is still a work in progress.</p></div>
-      </div>
-      <div class="m-badges">${badges}</div>
-      <a class="m-cta" href="#" onclick="selectModel();return false;">Explore the data</a>
-      <div class="m-notes">
-        <div class="m-notes-hd">About</div>
-        <ul>
-          <li>Marwane Benaddi, EDHEC Business School student (BBA3), during a financial markets internship on the Rates desk at BMCE Capital Markets.</li>
-          <li>Possible next step: exploring, still with AI as a coach, a model to anticipate BAM's decisions. It is not built yet, and I will be transparent about what is mine and what comes from the tool.</li>
-        </ul>
-      </div>`;
-  document.getElementById("recruiters").innerHTML = pageShell(
-    fr?"RECRUTEMENT":"RECRUITING",
-    fr?"Un projet d'apprentissage en macro appliquée, construit avec l'IA":"A learning project in applied macro, built with AI",
-    fr?"Ce que ce projet montre, et comment il a vraiment été fait.":"What this project shows, and how it was actually made.",
-    body);
+  const badges=(fr?["Taux marocains","Bons du Trésor","Python","Lecture de PDF officiels","Tests automatiques","GitHub Actions","Claude (IA, pour le code)"]
+    :["Moroccan rates","Treasury bonds","Python","Official PDF parsing","Automated tests","GitHub Actions","Claude (AI, for the code)"]).map(b=>`<span class="m-badge">${b}</span>`).join("");
+  const T = fr ? {
+    kick:"Recrutement", title:"Un projet de stage en taux, construit avec l'IA", lead:"Ce que le projet montre, et comment il a été fait.",
+    how:"Comment c'est fait", howP:"Le code est écrit avec l'aide de Claude (Anthropic). Mon rôle : cadrer les besoins d'un desk taux, choisir les sources, vérifier les chiffres et apprendre chaque méthode. Ce n'est pas une démonstration de programmation en solo.",
+    steps:[["Un besoin de desk","Rassembler courbe, adjudications, cotations et liquidité du marché marocain, aujourd'hui dispersées entre plusieurs publications."],
+      ["Des sources primaires","Bank Al-Maghrib, Direction du Trésor, HCP, FRED. Les écarts entre sources sont contrôlés automatiquement."],
+      ["Des limites assumées","Le signal rich/cheap a été testé et ne prédit pas grand-chose ; le modèle de décision est fragile. Les deux sont écrits sur le site."]],
+    cta:"Voir le projet", who:"Marwane Benaddi, EDHEC Business School (BBA3), stage sur le desk taux de BMCE Capital Markets. Pas une publication officielle de BMCE Capital."
+  } : {
+    kick:"Recruiting", title:"A rates internship project, built with AI", lead:"What the project shows, and how it was made.",
+    how:"How it was made", howP:"The code is written with the help of Claude (Anthropic). My role: frame what a rates desk needs, choose the sources, check the numbers and learn each method. This is not a solo programming showcase.",
+    steps:[["A desk need","Bring together the Moroccan curve, auctions, quotes and liquidity, today spread across several publications."],
+      ["Primary sources","Bank Al-Maghrib, the Moroccan Treasury, HCP, FRED. Mismatches between sources are checked automatically."],
+      ["Stated limits","The rich/cheap signal was tested and predicts little; the decision model is fragile. Both are written on the site."]],
+    cta:"See the project", who:"Marwane Benaddi, EDHEC Business School (BBA3), internship on the rates desk at BMCE Capital Markets. Not an official BMCE Capital publication."
+  };
+  document.getElementById("recruiters").innerHTML = pageShell(T.kick, T.title, T.lead,
+    `<div class="m-source"><div class="m-source-hd">${T.how}</div><p>${T.howP}</p></div>
+     <div class="m-steps">${T.steps.map(([a,b],i)=>`<div class="m-step"><span class="m-num">${i+1}</span><b>${a}</b><p>${b}</p></div>`).join("")}</div>
+     <div class="m-badges">${badges}</div>
+     <a class="m-cta" href="#" onclick="selectMission();return false;">${T.cta}</a>
+     <div class="m-notes"><p class="m-hint">${T.who}</p></div>`);
 }
 
 /* ---------- page correlation : classement Pearson + nuage de points ---------- */
@@ -2676,8 +2648,7 @@ def analyze_correlations(data):
     aussi les points bruts (x=input, y=variation en pb) pour le nuage de points cote client."""
     import csv as _csv
     import math
-    rows = [(r["date"], float(r["taux"])) for r in _csv.DictReader(open(DECISIONS_FILE, encoding="utf-8"))]
-    rows.sort()
+    rows = sorted(bam_series.decisions())
     # (mois de la reunion, variation du taux directeur en points de base a cette reunion)
     meetings = [(rows[i][0][:7], round((rows[i][1] - rows[i - 1][1]) * 100)) for i in range(1, len(rows))]
     ys_bps = [d for _, d in meetings]
@@ -2825,13 +2796,12 @@ def _b64(path):
 
 
 def _last_decision_date():
-    import csv as _c
-    return [r["date"] for r in _c.DictReader(open(DECISIONS_FILE, encoding="utf-8"))][-1]
+    return bam_series.decisions()[-1][0]
 
 
 def decision_counts():
     import csv as _c
-    rows = [(r["date"], float(r["taux"])) for r in _c.DictReader(open(DECISIONS_FILE, encoding="utf-8"))]
+    rows = bam_series.decisions()
     d = [rows[i][1] - rows[i - 1][1] for i in range(1, len(rows))]
     hikes = sum(1 for x in d if x > 0)
     cuts = sum(1 for x in d if x < 0)
@@ -2855,12 +2825,15 @@ def tresor_notices():
 
 
 def build_desk_data():
-    """Desk taux (desk.py). Taux directeur = derniere decision de data/Decisions_BAM.csv. Ne casse jamais le build."""
-    import csv as _c
+    """Desk taux (desk.py). Taux directeur = dernier taux quotidien affiche par BAM (bam_series), a defaut la
+    derniere decision connue. Ne casse jamais le build."""
     from desk import build_desk
     try:
-        last = list(_c.DictReader(open(DECISIONS_FILE, encoding="utf-8")))[-1]
-        return build_desk({"date": last["date"], "rate": float(last["taux"])}, fred_key=API_KEY)
+        d, v = bam_series.decisions(log=print)[-1]
+        serie = bam_series.load().get("policy") or {}
+        if serie and max(serie) >= d:
+            d, v = max(serie), serie[max(serie)]
+        return build_desk({"date": d, "rate": v}, fred_key=API_KEY)
     except Exception as e:
         print(f"Desk : ECHEC ({e!r}), section desactivee")
         return None

@@ -273,6 +273,24 @@ for mat, cpn, y in ((date(2035, 6, 18), 3.55, 0.0358), (date(2055, 4, 19), 4.50,
 check(worst < 1e-5, f"duration modifiee : ecart {worst}")
 print(f"   ecart max {worst:.1e} an")
 
+# ------------------------------------------------------------------ 10. series BAM automatiques
+print("10. series BAM : decisions ajoutees automatiquement, sans doublon")
+import bam_series as bs  # noqa: E402
+base = [("2026-06-23", 2.25), ("2026-09-22", 2.25)]
+cache = {"meetings": ["2026-09-22", "2026-12-15"], "policy": {"2026-12-16": 2.25, "2026-12-18": 2.0, "2026-12-21": 2.0}}
+check(bs.merge_decisions(base, cache, today=date(2026, 12, 16)) == base, "decision ajoutee avant d'etre effective")
+m = bs.merge_decisions(base, cache, today=date(2026, 12, 21))
+check(m == base + [("2026-12-15", 2.0)], f"decision du 15/12 simulee : {m}")
+cache["history"] = {"2026-09-24": 2.25, "2026-12-17": 2.0}
+m = bs.merge_decisions(base, cache, today=date(2027, 1, 20))
+check(m == base + [("2026-12-17", 2.0)], f"table officielle : doublon ou oubli : {m}")
+real = bs.decisions()
+check(all(abs((date.fromisoformat(b[0]) - date.fromisoformat(a[0])).days) > 4 for a, b in zip(real, real[1:])), "decisions en double")
+sc = bs.load()
+check(all(0 < v[0] < 10 for v in sc.get("monia", {}).values()) and len(sc.get("monia", {})) > 900, "MONIA automatique")
+check(len(sc.get("inflation", {})) > 100, "inflation automatique")
+print(f"   {len(real)} decisions, {len(sc.get('monia', {}))} seances MONIA, {len(sc.get('inflation', {}))} mois d'inflation")
+
 print()
 if FAIL:
     print(f"{len(FAIL)} ECHEC(S)")
