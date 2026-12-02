@@ -232,9 +232,9 @@ function renderDesk(){
   const body = DKS.tab==="curve" ? dkCurveTab()+dkEbond() : (DKS.tab==="auctions" ? dkAuctionTab() : (DKS.tab==="carry" ? dkCarryTab() : (DKS.tab==="liq" ? dkLiqTab() : dkNoteTab())));
   const TT={note:fr?"Note du matin":"Morning note",curve:fr?"Courbe et rich/cheap":"Curve and rich/cheap",auctions:fr?"Adjudications du Trésor":"Treasury auctions",carry:fr?"Portage et roll-down":"Carry and roll-down",liq:fr?"Liquidité du marché monétaire":"Money-market liquidity"};
   el.innerHTML=pageShell(fr?"Outils pour le desk taux":"Tools for the rates desk", TT[DKS.tab]||TT.note,
-    fr?`Recalculé automatiquement à partir des publications de Bank Al-Maghrib. Courbe BAM au ${dkDate(DESK.asof)}, page générée le ${dkDate(DESK.built)}. Méthode et sources détaillées sur la page Méthodologie.`
-      :`Recomputed automatically from Bank Al-Maghrib's publications. BAM curve as of ${dkDate(DESK.asof)}, page generated on ${dkDate(DESK.built)}. Method and sources in detail on the Methodology page.`,
-    `${dkStale()}<div id="dk-body">${body}</div>`);
+    fr?`Recalculé automatiquement à partir des publications de Bank Al-Maghrib et de la Direction du Trésor. Courbe BAM au ${dkDate(DESK.asof)}, page générée le ${dkDate(DESK.built)}. Méthode et sources détaillées sur la page Méthodologie.`
+      :`Recomputed automatically from Bank Al-Maghrib's and the Treasury's publications. BAM curve as of ${dkDate(DESK.asof)}, page generated on ${dkDate(DESK.built)}. Method and sources in detail on the Methodology page.`,
+    `${dkStale()}${dkIntro(DK_INTRO[DKS.tab]?DKS.tab:"note")}<div id="dk-body">${body}</div>`);
   const c=document.getElementById("dk-copy"); if(c) c.addEventListener("click",dkCopy);
   const s=document.getElementById("dk-settle"); if(s) s.addEventListener("change",()=>{ DKS.settle=s.value; renderDesk(); });
   const hz=document.getElementById("dk-h"); if(hz) hz.addEventListener("change",()=>{ DKC.h=hz.value; renderDesk(); });
@@ -352,4 +352,70 @@ function dkLiqTab(){
       "Daily weighted rate = average of the rates of the operations settled that day, weighted by amount.",
       "Bank Al-Maghrib's own operations (7-day advances, repos, secured loans) are not integrated yet: its official API returns an empty answer for that service."
     ]).map(x=>`<li>${x}</li>`).join("")}</ul></section>`;
+}
+
+/* ---------- presentation de chaque outil : utilite, lecture, limite ---------- */
+const DK_INTRO={
+ note:{
+  fr:["Savoir en une minute ce qui a bougé et ce qui arrive, avant d'ouvrir les marchés.",
+      ["Gagner le temps passé à rassembler courbe, MONIA, adjudications et marchés internationaux","Préparer le point du matin : le bouton « Copier la note » donne un texte prêt à envoyer"],
+      ["Lire d'abord la tendance de la courbe, puis la prochaine adjudication","Vert : hausse. Rouge : baisse. 1 pb = 0,01 point de taux"],
+      "La note décrit les chiffres, elle ne donne pas d'avis. L'interprétation reste au trader. Chaque donnée porte sa date : certaines séries internationales ont quelques jours de retard."],
+  en:["Know in one minute what moved and what is coming, before the market opens.",
+      ["Saves the time spent gathering the curve, MONIA, auctions and international markets","Prepares the morning briefing: \"Copy note\" gives a text ready to send"],
+      ["Read the curve trend first, then the next auction","Green: up. Red: down. 1 bp = 0.01 point of yield"],
+      "The note describes the figures, it gives no view. Interpretation stays with the trader. Every figure carries its date: some international series lag by a few days."]},
+ auctions:{
+  fr:["Préparer sa soumission avant la séance, puis juger le résultat.",
+      ["Réunir sur une page les lignes offertes, les cotations, le niveau de la courbe et l'historique de chaque ligne","Voir l'appétit du marché : montants demandés contre montants servis"],
+      ["TMP : taux moyen pondéré retenu par le Trésor (chiffre officiel de la DTFE)","Couverture : demande divisée par montant servi. Plus elle est haute, plus la demande dépasse ce que le Trésor a pris","Queue : écart entre le dernier taux servi et le taux moyen"],
+      "Le besoin mensuel annoncé est une prévision du Trésor, le montant réellement levé peut s'en écarter. Le taux recalculé (AMMC) diffère du TMP officiel sur les lignes à premier coupon long."],
+  en:["Prepare the bid before the session, then judge the result.",
+      ["Puts on one page the lines offered, the quotes, the curve level and each line's history","Shows market appetite: amounts bid against amounts allotted"],
+      ["TMP: weighted average yield accepted by the Treasury (official DTFE figure)","Cover: bids divided by allotted amount. The higher it is, the more demand exceeds what the Treasury took","Tail: gap between the last accepted yield and the average"],
+      "The announced monthly need is a Treasury forecast, the amount actually raised can differ. The recomputed (AMMC) yield differs from the official TMP on long-first-coupon lines."]},
+ curve:{
+  fr:["Voir quelle ligne rapporte plus ou moins que ses voisines, et ce qu'il en coûte de la traiter.",
+      ["Choisir la ligne à acheter quand plusieurs maturités proches conviennent","Situer une ligne avant de la coter ou avant sa réémission","Mesurer la liquidité avec les fourchettes E-Bond"],
+      ["Cheap (écart positif) : la ligne rapporte plus que la courbe lissée. Rich (négatif) : moins","Comparer l'écart à la fourchette achat/vente : un écart plus petit que la fourchette ne couvre pas un aller-retour"],
+      "Ce n'est pas un signal de trading : sur 6 mois d'historique, les écarts persistent et se résorbent très lentement, et l'étiquette « anomalie » n'a pas prédit de retour vers la courbe. Les taux BAM sont des références, pas des prix garantis."],
+  en:["See which line yields more or less than its neighbours, and what it costs to trade it.",
+      ["Pick the line to buy when several nearby maturities would do","Place a line before quoting it or before it is reopened","Measure liquidity with the E-Bond spreads"],
+      ["Cheap (positive residual): the line yields more than the smoothed curve. Rich (negative): less","Compare the residual with the bid/offer spread: a residual smaller than the spread does not pay for a round trip"],
+      "Not a trading signal: over 6 months of history, residuals persist and close very slowly, and the \"anomaly\" flag did not predict a return to the curve. BAM rates are references, not guaranteed prices."]},
+ carry:{
+  fr:["Comparer ce que rapporte chaque ligne si la courbe ne bouge pas, financement compris.",
+      ["Classer les lignes avant de prendre une position","Comparer directement le repo proposé par une contrepartie au « repo maximal » de la ligne"],
+      ["Portage : rendement de la ligne moins coût du financement","Roll-down : gain de prix quand la ligne vieillit et descend le long de la courbe","Point mort : hausse de taux que la position supporte avant de perdre de l'argent"],
+      "Suppose une courbe inchangée et un financement au même taux sur tout l'horizon. Un repo plus court que l'horizon doit être renouvelé, à un taux inconnu. Le meilleur rendement va souvent avec le plus grand risque de taux : lire le point mort."],
+  en:["Compare what each line earns if the curve does not move, funding included.",
+      ["Rank the lines before taking a position","Compare the repo a counterparty quotes directly with the line's \"max repo rate\""],
+      ["Carry: the line's yield minus the funding cost","Roll-down: price gain as the line ages and slides down the curve","Breakeven: yield rise the position can take before losing money"],
+      "Assumes an unchanged curve and the same funding rate over the whole horizon. A repo shorter than the horizon has to be rolled, at an unknown rate. The highest return often comes with the most rate risk: read the breakeven."]},
+ liq:{
+  fr:["Suivre la liquidité à très court terme, qui pèse sur le début de la courbe.",
+      ["Voir chaque jour combien le Trésor prête aux banques, et à quel taux","Comparer ces taux au MONIA et au taux directeur"],
+      ["Montant placé : trésorerie que le Trésor met à disposition des banques ce jour-là","En pension : prêt garanti par des titres. En blanc : sans garantie"],
+      "Vue partielle : les opérations de Bank Al-Maghrib, principale source de liquidité, ne sont pas encore intégrées. Les montants du Trésor seuls ne mesurent pas le déficit de liquidité."],
+  en:["Follow very short-term liquidity, which weighs on the front end of the curve.",
+      ["See every day how much the Treasury lends to banks, and at what rate","Compare those rates with MONIA and the policy rate"],
+      ["Amount placed: cash the Treasury makes available to banks that day","Repo: loan secured by securities. Unsecured: no collateral"],
+      "Partial view: Bank Al-Maghrib's operations, the main source of liquidity, are not integrated yet. Treasury amounts alone do not measure the liquidity deficit."]},
+ pricer:{
+  fr:["Calculer le prix d'un titre à taux fixe selon les formules officielles de l'AMMC.",
+      ["Vérifier un prix avant ou après une opération","Mesurer l'effet d'un mouvement de taux sur le prix","Valoriser un titre privé avec une prime de risque"],
+      ["Saisir les caractéristiques du titre : le taux d'actualisation vient de la courbe BAM ou se saisit à la main","La formule appliquée est affichée avec l'échéancier actualisé","Sensibilité : variation du prix, en %, pour 1 point de taux"],
+      "Titres à taux fixe, remboursés à l'échéance, à coupons annuels uniquement. Outil de contrôle, pas une valorisation officielle."],
+  en:["Price a fixed-rate security with the AMMC's official formulas.",
+      ["Check a price before or after a trade","Measure the effect of a rate move on the price","Value a private issuer's security with a risk premium"],
+      ["Enter the security's terms: the discount rate comes from the BAM curve or is typed in","The formula applied is shown with the discounted cash flows","Sensitivity: price change, in %, for a 1-point move in yield"],
+      "Fixed-rate bullet securities with annual coupons only. A checking tool, not an official valuation."]}
+};
+function dkIntro(k){
+  const fr=LANG!=="en", d=DK_INTRO[k]; if(!d) return "";
+  const [goal,uses,read,limit]=d[fr?"fr":"en"], ul=x=>`<ul>${x.map(i=>`<li>${i}</li>`).join("")}</ul>`;
+  return `<section class="dk-intro"><p class="dk-goal">${goal}</p><div class="dk-intro-g">
+    <div><div class="dk-intro-l">${fr?"Utilité pour le desk":"Use for the desk"}</div>${ul(uses)}</div>
+    <div><div class="dk-intro-l">${fr?"Comment le lire":"How to read it"}</div>${ul(read)}</div>
+    <div><div class="dk-intro-l">${fr?"Limites":"Limits"}</div><p>${limit}</p></div></div></section>`;
 }

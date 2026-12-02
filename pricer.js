@@ -254,7 +254,7 @@ function renderPricer(){
     </section>`;
   el.innerHTML=pageShell(fr?"Outils pour le desk taux":"Tools for the rates desk", fr?"Pricer obligataire marocain":"Moroccan bond pricer",
     fr?"Valorisation des titres de créance à taux fixe selon les modalités pratiques de l'AMMC (annexe II.2.N de la circulaire), avec un taux d'actualisation tiré de la dernière courbe de référence de Bank Al-Maghrib.":"Valuation of fixed-rate debt securities following the AMMC's practical rules (annex II.2.N of the circular), with a discount rate taken from Bank Al-Maghrib's latest reference curve.",
-    body);
+    dkIntro("pricer")+body);
   el.dataset.ready="1";
   const syncVis=()=>{
     el.querySelector(".pr-man").hidden = PRS.src==="curve" && prCurve().length>=2;

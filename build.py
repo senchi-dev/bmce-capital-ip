@@ -1235,6 +1235,12 @@ HTML = r"""<!doctype html>
   .dk-up{ color:#15803D; } .dk-dn{ color:#DC2626; }
   .dk-p a, .pr-sec .dk-p a{ color:var(--accent); text-decoration:underline; text-underline-offset:2px; }
   .dk-stale{ border:1px solid var(--hike); border-radius:14px; padding:12px 16px; margin:0 0 22px; font-size:14.5px; font-weight:650; color:var(--ink); }
+  .dk-intro{ border-top:2px solid var(--ink); padding:18px 0 0; margin:0 0 38px; }
+  .dk-goal{ font-family:var(--display); font-size:clamp(19px,2vw,24px); font-weight:700; letter-spacing:-.02em; line-height:1.35; margin:0 0 18px; max-width:56ch; }
+  .dk-intro-g{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:26px; }
+  .dk-intro-l{ font-size:12.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin:0 0 8px; }
+  .dk-intro ul{ margin:0; padding-left:18px; } .dk-intro li, .dk-intro-g p{ font-size:14.5px; line-height:1.6; margin:0 0 6px; }
+  @media (max-width:820px){ .dk-intro-g{ grid-template-columns:1fr; gap:16px; } }
   .dk-h2{ font-family:var(--display); font-size:clamp(24px,2.6vw,34px); font-weight:740; letter-spacing:-.03em; margin:46px 0 14px; }
   .dk-hist{ font-size:12.5px; line-height:1.5; color:var(--muted); white-space:nowrap; }
   .dk-sq{ display:inline-block; width:11px; height:11px; border-radius:3px; margin-right:6px; vertical-align:-1px; }
