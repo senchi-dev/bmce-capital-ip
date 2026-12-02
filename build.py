@@ -1237,10 +1237,15 @@ HTML = r"""<!doctype html>
   .dk-stale{ border:1px solid var(--hike); border-radius:14px; padding:12px 16px; margin:0 0 22px; font-size:14.5px; font-weight:650; color:var(--ink); }
   .dk-intro{ border-top:2px solid var(--ink); padding:18px 0 0; margin:0 0 38px; }
   .dk-goal{ font-family:var(--display); font-size:clamp(19px,2vw,24px); font-weight:700; letter-spacing:-.02em; line-height:1.35; margin:0 0 18px; max-width:56ch; }
-  .dk-intro-g{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:26px; }
+  .dk-intro-g{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:26px; }
   .dk-intro-l{ font-size:12.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin:0 0 8px; }
   .dk-intro ul{ margin:0; padding-left:18px; } .dk-intro li, .dk-intro-g p{ font-size:14.5px; line-height:1.6; margin:0 0 6px; }
   @media (max-width:820px){ .dk-intro-g{ grid-template-columns:1fr; gap:16px; } }
+  .dk-intro-more{ display:inline-block; margin-top:10px; font-size:13.5px; font-weight:700; color:var(--accent); text-decoration:none; }
+  .lq-sec{ margin-top:48px; }
+  .lq-lim{ border-top:1px solid var(--line); padding:14px 0; display:grid; grid-template-columns:240px 1fr; gap:6px 24px; }
+  .lq-lim b{ font-size:15px; } .lq-lim p{ margin:0; font-size:14.5px; line-height:1.65; }
+  @media (max-width:720px){ .lq-lim{ grid-template-columns:1fr; } }
   .dk-h2{ font-family:var(--display); font-size:clamp(24px,2.6vw,34px); font-weight:740; letter-spacing:-.03em; margin:46px 0 14px; }
   .dk-hist{ font-size:12.5px; line-height:1.5; color:var(--muted); white-space:nowrap; }
   .dk-sq{ display:inline-block; width:11px; height:11px; border-radius:3px; margin-right:6px; vertical-align:-1px; }
@@ -1365,6 +1370,7 @@ HTML = r"""<!doctype html>
     <section id="mission" class="page"></section>
     <section id="model" class="page"></section>
     <section id="method" class="page"></section>
+    <section id="limits" class="page"></section>
     <section id="supervisor" class="page"></section>
     <section id="recruiters" class="page"></section>
     <section id="correlation" class="page"></section>
@@ -1438,6 +1444,7 @@ const UI = {
   navTools: {fr:"Outils", en:"Tools"},
   navModel: {fr:"Modèle de prévision", en:"Forecast model"},
   navMethod: {fr:"Méthodologie", en:"Methodology"},
+  navLimits: {fr:"Limites & questions", en:"Open questions"},
   navSupervisor: {fr:"Stage", en:"Internship"},
   navRecruiters: {fr:"Recrutement", en:"Recruiting"},
   navCorrelation: {fr:"Analyse de corrélation", en:"Correlation analysis"},
@@ -1769,6 +1776,7 @@ function buildNav(){
   add("nav-tools","",t("navTools"),()=>selectDesk("note"));
   add("nav-model","",t("navModel"),()=>selectModel());
   add("nav-method","",t("navMethod"),()=>selectMethod());
+  add("nav-limits","",t("navLimits"),()=>selectLimits());
   add("nav-supervisor","",t("navSupervisor"),()=>selectSupervisor());
   add("nav-recruiters","",t("navRecruiters"),()=>selectRecruiters());
   const body=document.getElementById("ix-body"); body.innerHTML=""; IX_ORDER.length=0; let n=0;
@@ -1821,7 +1829,7 @@ function syncNav(){
 function showView(view){   // "mission" | "supervisor" | "recruiters" | "correlation" | "theory" | "series"
   closeIndex();
   document.body.dataset.view=view;
-  for(const p of ["mission","model","method","supervisor","recruiters","correlation","theory","pricer","desk"])
+  for(const p of ["mission","model","method","limits","supervisor","recruiters","correlation","theory","pricer","desk"])
     document.getElementById(p).style.display = view===p?"block":"none";
   for(const el of ["head","definition","controls","cmpbar","card","stats-hd","stats","statstable","ana-hd","analysis","foot"])
     document.getElementById(el).style.display = view==="series"?"":"none";
@@ -2075,7 +2083,7 @@ function renderModel(){
   initHero();
 }
 /* ---------- navigation : 4 espaces (accueil, outils, modele, methodologie) + sous-navigation ---------- */
-const NAV_GROUP={mission:"nav-home", desk:"nav-tools", pricer:"nav-tools", model:"nav-model", series:"nav-model", correlation:"nav-model", theory:"nav-model", method:"nav-method", supervisor:"nav-supervisor", recruiters:"nav-recruiters"};
+const NAV_GROUP={mission:"nav-home", desk:"nav-tools", pricer:"nav-tools", model:"nav-model", series:"nav-model", correlation:"nav-model", theory:"nav-model", method:"nav-method", limits:"nav-limits", supervisor:"nav-supervisor", recruiters:"nav-recruiters"};
 function subnavItems(){
   const fr=LANG!=="en", g=NAV_GROUP[state.view];
   if(g==="nav-tools") return [["note",fr?"Note du matin":"Morning note"],["auctions",fr?"Adjudications":"Auctions"],["curve",fr?"Courbe, rich/cheap & E-Bond":"Curve, rich/cheap & E-Bond"],["carry",fr?"Portage & roll-down":"Carry & roll-down"],["liq",fr?"Liquidité":"Liquidity"],["pricer",fr?"Pricer obligataire":"Bond pricer"]]
@@ -2360,16 +2368,14 @@ function renderMethod(){
     "<b>Tests bloquants.</b> Avant chaque publication, une série de tests vérifie les calculs (interpolation, coupons courus, formules AMMC, totaux d'adjudication, Nelson-Siegel). Si un seul test échoue, le site n'est pas mis à jour.",
     "<b>Pages BAM contrôlées.</b> Une page de BAM n'est acceptée que si elle correspond bien à la date demandée : une page d'erreur ne peut pas être prise pour un jour sans adjudication.",
     "<b>Séries BAM.</b> Le MONIA (export officiel), l'inflation (fichier de BAM), le taux directeur et la date du prochain Conseil sont lus automatiquement sur le site de Bank Al-Maghrib. Après un Conseil, la décision s'ajoute seule à l'historique.",
-    "<b>Alertes.</b> Si une source est en retard, le Mac affiche une notification, le contrôle quotidien sur GitHub envoie un mail, et les pages d'outils affichent un avertissement quand la courbe a plus de 6 jours.",
-    "<b>Limites connues.</b> La courbe et le MONIA dépendent du Mac (l'API courbe de BAM est figée depuis février 2025, et il n'existe pas d'API MONIA). Une partie des indicateurs du modèle est encore saisie à la main à partir de fichiers : immobilier, dépôts à terme, taux débiteurs, conjoncture, confiance des ménages, production, finances publiques, agrégats et output gap annuel."
+    "<b>Alertes.</b> Si une source est en retard, le Mac affiche une notification, le contrôle quotidien sur GitHub envoie un mail, et les pages d'outils affichent un avertissement quand la courbe a plus de 6 jours."
   ] : [
     "<b>Collection.</b> Bank Al-Maghrib's website refuses GitHub's servers. A Mac therefore fetches the curve, auctions and MONIA three times a day (7:00, 12:00 and 18:30) and sends them to GitHub. It also reads the DTFE's PDF notices (the DTFE has no API): every PDF is checked before being kept.",
     "<b>Computation and publishing.</b> On every upload, and every morning around 7:30, GitHub Actions recomputes every tool and publishes the site.",
     "<b>Blocking tests.</b> Before every publication, a test suite checks the calculations (interpolation, accrued coupons, AMMC formulas, auction totals, Nelson-Siegel). If a single test fails, the site is not updated.",
     "<b>Checked BAM pages.</b> A BAM page is only accepted if it matches the requested date: an error page cannot be mistaken for a day without an auction.",
     "<b>BAM series.</b> MONIA (official export), inflation (BAM file), the policy rate and the next Council date are read automatically from Bank Al-Maghrib's website. After a Council, the decision is added to the history on its own.",
-    "<b>Alerts.</b> If a source is late, the Mac shows a notification, the daily check on GitHub sends an e-mail, and tool pages show a warning when the curve is more than 6 days old.",
-    "<b>Known limits.</b> The curve and MONIA depend on the Mac (BAM's curve API has been frozen since February 2025, and there is no MONIA API). Some model indicators are still entered by hand from files: property prices, term deposits, lending rates, business surveys, household confidence, production, public finances, monetary aggregates and the annual output gap."
+    "<b>Alerts.</b> If a source is late, the Mac shows a notification, the daily check on GitHub sends an e-mail, and tool pages show a warning when the curve is more than 6 days old."
   ];
   document.getElementById("method").innerHTML = pageShell(
     fr?"Méthodologie":"Methodology",
@@ -2561,6 +2567,7 @@ function setLang(lang){
   if(state.view==="mission") renderMission();
   else if(state.view==="model") renderModel();
   else if(state.view==="method") renderMethod();
+  else if(state.view==="limits") renderLimits();
   else if(state.view==="supervisor") renderSupervisor();
   else if(state.view==="recruiters") renderRecruiters();
   else if(state.view==="correlation") renderCorrelation();

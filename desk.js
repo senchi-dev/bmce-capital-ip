@@ -343,14 +343,12 @@ function dkLiqTab(){
       ${dkTbl([fr?"Règlement":"Settlement",fr?"Total placé (MDH)":"Total placed (MADm)",fr?"En pension":"Repo",fr?"En blanc":"Unsecured",fr?"Opérations":"Operations",fr?"Taux moyen pondéré":"Weighted rate","MONIA",fr?"Taux moyen − directeur":"Rate − policy"],rows,"dk-num")}</section>
     <section class="pr-sec"><h3>${fr?"Dernières opérations":"Latest operations"}</h3>
       ${dkTbl([fr?"Règlement":"Settlement",fr?"Nature":"Type",fr?"Durée":"Term",fr?"Montant (MDH)":"Amount (MADm)",fr?"Taux":"Rate"],ops,"dk-num")}</section>
-    <section class="pr-sec"><h3>${fr?"Méthode et limites":"Method and limits"}</h3><ul>${(fr?[
+    <section class="pr-sec"><h3>${fr?"Méthode":"Method"}</h3><ul>${(fr?[
       "Chaque communiqué de placement est lu et contrôlé : la durée doit correspondre à l'écart entre les dates de règlement et d'échéance. Un communiqué incohérent n'est pas retenu (cas du 30/10/2026, échéance publiée « 02 octobre » pour un placement de 3 jours).",
-      "Taux moyen pondéré du jour = moyenne des taux des opérations réglées ce jour-là, pondérée par les montants.",
-      "Les opérations de Bank Al-Maghrib (avances à 7 jours, pensions, prêts garantis) ne sont pas encore intégrées : son API officielle renvoie une réponse vide pour ce service."
+      "Taux moyen pondéré du jour = moyenne des taux des opérations réglées ce jour-là, pondérée par les montants."
     ]:[
       "Each placement notice is read and checked: the term must match the gap between settlement and maturity dates. An inconsistent notice is not kept (case of 30/10/2026, maturity published as \"02 October\" for a 3-day placement).",
-      "Daily weighted rate = average of the rates of the operations settled that day, weighted by amount.",
-      "Bank Al-Maghrib's own operations (7-day advances, repos, secured loans) are not integrated yet: its official API returns an empty answer for that service."
+      "Daily weighted rate = average of the rates of the operations settled that day, weighted by amount."
     ]).map(x=>`<li>${x}</li>`).join("")}</ul></section>`;
 }
 
@@ -413,9 +411,45 @@ const DK_INTRO={
 };
 function dkIntro(k){
   const fr=LANG!=="en", d=DK_INTRO[k]; if(!d) return "";
-  const [goal,uses,read,limit]=d[fr?"fr":"en"], ul=x=>`<ul>${x.map(i=>`<li>${i}</li>`).join("")}</ul>`;
+  const [goal,uses,read]=d[fr?"fr":"en"], ul=x=>`<ul>${x.map(i=>`<li>${i}</li>`).join("")}</ul>`;
   return `<section class="dk-intro"><p class="dk-goal">${goal}</p><div class="dk-intro-g">
     <div><div class="dk-intro-l">${fr?"Utilité pour le desk":"Use for the desk"}</div>${ul(uses)}</div>
-    <div><div class="dk-intro-l">${fr?"Comment le lire":"How to read it"}</div>${ul(read)}</div>
-    <div><div class="dk-intro-l">${fr?"Limites":"Limits"}</div><p>${limit}</p></div></div></section>`;
+    <div><div class="dk-intro-l">${fr?"Comment le lire":"How to read it"}</div>${ul(read)}</div></div>
+    <a class="dk-intro-more" href="#" onclick="selectLimits();return false;">${fr?"Limites et questions ouvertes":"Limits and open questions"} \u2192</a></section>`;
 }
+
+/* ---------- page Limites et questions ouvertes ---------- */
+function renderLimits(){
+  const fr=LANG!=="en";
+  const Q = fr ? [
+    ["Convention du TMP de la DTFE","Sur les lignes émises avec un premier coupon long, le TMP officiel s'écarte de 5 à 29 pb du taux recalculé avec les formules AMMC. Aucune variante testée ne le reproduit.","La formule ou la convention utilisée par le Trésor pour ces lignes."],
+    ["Taux et durée du repo","Le taux de repo varie selon la contrepartie, et sa durée peut différer de l'horizon de détention. L'outil affiche un repo maximal par ligne et suppose un taux constant.","Les fourchettes de taux et les durées pratiquées, et si les positions sont refinancées en roulant des repos courts."],
+    ["Offre du Trésor","Le besoin mensuel annoncé et le montant levé ne coïncident pas toujours, que l'on compte par date de séance ou de règlement.","La manière dont le desk rapproche l'annonce des montants levés, et s'il calcule un reste à lever."],
+    ["Opérations de Bank Al-Maghrib","Avances à 7 jours, pensions et prêts garantis manquent à l'onglet Liquidité : l'API officielle renvoie une réponse vide pour ce service.","Une source exploitable, ou un contact pour l'accès à l'API."],
+    ["Dates d'émission des anciennes lignes","Sans date d'émission officielle, le taux de certaines lignes adjugées depuis 2023 n'est pas recalculé (affiché « n.d. »).","Un référentiel des lignes (code ISIN, date d'émission, premier coupon)."],
+    ["Prix de marché réels","Les taux utilisés sont des références (BAM) et des cotations de clôture (E-Bond), pas des prix auxquels le desk a traité.","Savoir si un accès aux données Bloomberg est possible pour contrôler les chiffres, et dans quel cadre de licence."],
+    ["Collecte des données","Le site de BAM refuse les serveurs de GitHub, l'API de la courbe est figée depuis février 2025 et il n'existe pas d'API MONIA. La courbe et le MONIA dépendent d'un Mac allumé.","Une machine ou un accès fourni par la banque, si l'outil doit être utilisé au quotidien."],
+    ["Mise en ligne publique","Le site et son code sont publics et portent le nom et le logo BMCE Capital.","Une confirmation que cela ne pose pas de problème, ou les conditions à respecter."],
+    ["Données du modèle de prévision","Certaines rubriques du dispositif de BAM n'ont pas de série (anticipations d'inflation, conditions d'octroi du crédit), et les mouvements de taux directeur sont trop peu nombreux pour une estimation solide.","L'accès à ces séries, et un avis sur la méthode."]
+  ] : [
+    ["The DTFE's TMP convention","On lines issued with a long first coupon, the official TMP differs by 5 to 29 bp from the yield recomputed with the AMMC formulas. No tested variant reproduces it.","The formula or convention the Treasury uses for these lines."],
+    ["Repo rate and term","The repo rate varies by counterparty, and its term may differ from the holding horizon. The tool shows a max repo rate per line and assumes a constant rate.","The rate ranges and terms used, and whether positions are funded by rolling short repos."],
+    ["Treasury supply","The announced monthly need and the amount raised do not always match, whether counted by session or settlement date.","How the desk reconciles the announcement with amounts raised, and whether it computes an amount left to raise."],
+    ["Bank Al-Maghrib operations","7-day advances, repos and secured loans are missing from the Liquidity tab: the official API returns an empty answer for that service.","A usable source, or a contact for API access."],
+    ["Issue dates of older lines","Without an official issue date, the yield of some lines auctioned since 2023 is not recomputed (shown as \"n/a\").","A reference list of lines (ISIN, issue date, first coupon)."],
+    ["Real market prices","The yields used are references (BAM) and closing quotes (E-Bond), not prices the desk traded at.","Whether Bloomberg data access is possible to check the figures, and under which licence terms."],
+    ["Data collection","BAM's website refuses GitHub's servers, the curve API has been frozen since February 2025 and there is no MONIA API. The curve and MONIA depend on a Mac being on.","A machine or access provided by the bank, if the tool is to be used daily."],
+    ["Public hosting","The site and its code are public and carry the BMCE Capital name and logo.","Confirmation that this is not a problem, or the conditions to respect."],
+    ["Forecast model data","Some items of BAM's framework have no series (inflation expectations, credit conditions), and there are too few policy rate moves for a solid estimate.","Access to those series, and a view on the method."]
+  ];
+  const names = fr ? {note:"Note du matin",auctions:"Adjudications",curve:"Courbe, rich/cheap et E-Bond",carry:"Portage et roll-down",liq:"Liquidité",pricer:"Pricer obligataire"}
+                   : {note:"Morning note",auctions:"Auctions",curve:"Curve, rich/cheap and E-Bond",carry:"Carry and roll-down",liq:"Liquidity",pricer:"Bond pricer"};
+  const lim=Object.keys(names).map(k=>`<div class="lq-lim"><b>${names[k]}</b><p>${DK_INTRO[k][fr?"fr":"en"][3]}</p></div>`).join("");
+  const cards=Q.map((q,i)=>`<section class="mt-card"><div class="mt-hd"><span class="land-num">${String(i+1).padStart(2,"0")}</span><h3>${q[0]}</h3></div><div class="mt-grid"><div><div class="mt-lab">${fr?"Constat":"What happens"}</div><p class="mt-up">${q[1]}</p></div><div><div class="mt-lab">${fr?"Ce qu'il me faut":"What I need"}</div><p class="mt-up">${q[2]}</p></div></div></section>`).join("");
+  document.getElementById("limits").innerHTML=pageShell(
+    fr?"Limites et questions ouvertes":"Limits and open questions",
+    fr?"Là où j'ai besoin de précisions ou d'aide":"Where I need clarification or help",
+    fr?"Les problèmes qui restent à régler, avec ce qu'il me faudrait pour avancer, puis les limites de chaque outil.":"The problems still to solve, with what I would need to move forward, then the limits of each tool.",
+    `<div class="mt-list">${cards}</div><section class="pr-sec lq-sec"><h3>${fr?"Limites de chaque outil":"Limits of each tool"}</h3>${lim}</section>`);
+}
+function selectLimits(){ state.view="limits"; syncNav(); clearHead(); renderLimits(); showView("limits"); }
