@@ -1077,13 +1077,27 @@ HTML = r"""<!doctype html>
   .land-kick{ font-size:14px; font-weight:650; color:rgba(255,255,255,.7); margin:0 0 18px; }
   .land-h{ max-width:12ch; }
   .land-lead{ font-size:clamp(18px,2vw,24px); line-height:1.45; letter-spacing:-.012em; max-width:44ch; margin:0 0 36px; color:rgba(255,255,255,.88); }
-  .land-live{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin:0 0 34px; }
+  .land-live{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin:0; }
   .land-stat{ border-top:1px solid rgba(255,255,255,.22); padding-top:12px; display:flex; flex-direction:column; gap:4px; }
   .land-stat span{ font-size:13px; color:rgba(255,255,255,.66); }
   .land-stat b{ font-family:var(--display); font-size:clamp(24px,2.6vw,34px); font-weight:740; letter-spacing:-.03em; font-variant-numeric:tabular-nums; }
   .land-stat small{ font-size:12.5px; color:rgba(255,255,255,.55); }
   .hero .land-cta{ background:#FFFFFF; color:#00294D; margin:0; }
-  .land-cards{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin:0 0 48px; }
+  .land-ctas{ display:flex; flex-wrap:wrap; gap:14px 22px; align-items:center; margin:0 0 40px; }
+  .land-cta2{ background:none; border:0; padding:6px 0; font:inherit; font-size:15px; font-weight:650; color:#FFFFFF; text-decoration:underline; text-underline-offset:4px; cursor:pointer; }
+  #land-tools{ scroll-margin-top:24px; margin:0 0 18px; }
+  .land-h2{ font-family:var(--display); font-size:clamp(28px,3.6vw,46px); font-weight:750; letter-spacing:-.035em; margin:0 0 8px; color:var(--ink); }
+  .land-sub{ font-size:16px; color:var(--muted); margin:0 0 24px; }
+  .land-tools{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+  .land-tool{ display:block; background:var(--panel); border:1px solid var(--line); border-radius:20px; padding:20px 22px; color:var(--ink); text-decoration:none; transition:border-color .2s, transform .25s; }
+  .land-tool:hover{ border-color:var(--ink); transform:translateY(-2px); }
+  .land-tool b{ font-family:var(--display); font-size:19px; font-weight:730; letter-spacing:-.025em; }
+  .land-tool b::after{ content:" \2192"; color:var(--accent); }
+  .land-tool p{ margin:8px 0 0; font-size:14.5px; line-height:1.55; color:var(--muted); }
+  .land-cards{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin:0 0 48px; }
+  .land-facts{ margin:14px 0 0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 30px; }
+  .land-facts dt{ font-size:13px; font-weight:700; color:var(--ink); margin:0 0 4px; }
+  .land-facts dd{ margin:0; font-size:14.5px; line-height:1.6; color:var(--muted); }
   .land-card{ display:flex; flex-direction:column; gap:10px; background:var(--panel); border:1px solid var(--line); border-radius:26px; padding:26px 26px 22px; color:var(--ink); text-decoration:none; transition:border-color .2s, transform .25s; }
   .land-card:hover{ border-color:var(--ink); transform:translateY(-2px); }
   .land-num{ font-size:13px; font-weight:700; color:var(--muted); font-variant-numeric:tabular-nums; }
@@ -1092,7 +1106,8 @@ HTML = r"""<!doctype html>
   .land-card ul{ margin:4px 0 6px; padding-left:18px; font-size:14.5px; line-height:1.7; }
   .land-go{ margin-top:auto; font-weight:700; font-size:14.5px; color:var(--accent); }
   .land-go::after{ content:" \2192"; }
-  @media (max-width:900px){ .land-cards{ grid-template-columns:1fr; } .land-live{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media (max-width:900px){ .land-tools{ grid-template-columns:repeat(2,minmax(0,1fr)); } .land-cards{ grid-template-columns:1fr; } .land-live{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media (max-width:620px){ .land-tools, .land-facts{ grid-template-columns:1fr; } }
   /* Methodologie */
   .mt-list{ display:flex; flex-direction:column; gap:18px; margin:0 0 18px; }
   .mt-card{ background:var(--panel); border:1px solid var(--line); border-radius:26px; padding:26px 30px; }
@@ -2085,41 +2100,64 @@ function renderMission(){
       +(nx?cell(fr?"Prochain Conseil":"Next Council", dkDate(nx), "Bank Al-Maghrib"):"")
       +`</div>`;
   }
-  const card=(num,title,desc,items,fn,cta)=>`<a class="land-card" href="#" onclick="${fn};return false;"><span class="land-num">${num}</span><b>${title}</b><p>${desc}</p><ul>${items.map(i=>`<li>${i}</li>`).join("")}</ul><span class="land-go">${cta}</span></a>`;
-  const cards = fr ? [
-    card("01","Outils pour le desk taux","Recalculés automatiquement chaque matin à partir des publications de Bank Al-Maghrib.",
-      ["Note du matin","Adjudications : séance à venir et TMP officiels","Courbe, rich/cheap et cotations E-Bond","Portage et roll-down, liquidité","Pricer obligataire (formules AMMC)"],"selectDesk('note')","Ouvrir les outils"),
-    card("02","Modèle de prévision","Anticiper les décisions de taux de Bank Al-Maghrib : hausse, baisse ou statu quo.",
-      ["Les indicateurs (inputs) et leurs sources","L'analyse de corrélation avec les décisions passées","La théorie du modèle, expliquée depuis zéro"],"selectModel()","Ouvrir le modèle"),
-    card("03","Méthodologie","Comment chaque outil est construit, d'où vient chaque chiffre et comment il est vérifié.",
-      ["Le catalogue des outils","Les documents sources à télécharger","Les liens vers chaque publication utilisée"],"selectMethod()","Lire la méthodologie")
-  ] : [
-    card("01","Tools for the rates desk","Recomputed automatically every morning from Bank Al-Maghrib's publications.",
-      ["Morning note","Auctions: upcoming session and official TMPs","Curve, rich/cheap and E-Bond quotes","Carry and roll-down, liquidity","Bond pricer (AMMC formulas)"],"selectDesk('note')","Open the tools"),
-    card("02","Forecast model","Anticipating Bank Al-Maghrib's rate decisions: hike, cut or hold.",
-      ["The indicators (inputs) and their sources","Correlation analysis against past decisions","The model's theory, explained from scratch"],"selectModel()","Open the model"),
-    card("03","Methodology","How each tool is built, where every number comes from and how it is checked.",
-      ["The tool catalogue","Source documents to download","Links to every publication used"],"selectMethod()","Read the methodology")
-  ];
+  const T = fr ? {
+    kick:"Projet de stage, desk taux de BMCE Capital Markets",
+    lead:"Les publications de Bank Al-Maghrib et du Trésor, rassemblées et transformées en outils prêts à l'emploi pour le desk taux marocain.",
+    cta:"Lire la note du matin", cta2:"Voir les outils",
+    toolsH:"Les outils", toolsP:"Chacun répond à une question que le desk se pose. Cliquez pour l'ouvrir.",
+    tools:[
+      ["note","Note du matin","Qu'est-ce qui a bougé ? Courbe, MONIA, adjudications et agenda, en une page à copier."],
+      ["auctions","Adjudications","Que propose le Trésor à la prochaine séance, et comment s'est passée la dernière ?"],
+      ["curve","Courbe et cotations","Quelles lignes sont chères ou bon marché par rapport à la courbe, et à quel prix cotent-elles ?"],
+      ["carry","Portage et roll-down","Quelle ligne rapporte le plus à détenir si la courbe ne bouge pas ?"],
+      ["liq","Liquidité","Combien le Trésor place-t-il sur le marché monétaire, et à quel taux ?"],
+      ["pricer","Pricer obligataire","Quel est le prix et la sensibilité d'un titre, selon les formules de l'AMMC ?"]],
+    more:[
+      ["selectModel()","Modèle de prévision","Bank Al-Maghrib va-t-elle bouger son taux ? Les indicateurs, la théorie et un premier modèle, encore fragile : une recherche en cours, pas un signal.","Ouvrir le modèle"],
+      ["selectMethod()","Méthodologie","D'où vient chaque chiffre, comment il est calculé et vérifié. Sources et documents à télécharger.","Lire la méthodologie"]],
+    factsH:"À savoir",
+    facts:[
+      ["Sources","Publications officielles : Bank Al-Maghrib, Direction du Trésor, et FRED pour l'international."],
+      ["Mise à jour","Automatique. Chaque page affiche la date de ses données."],
+      ["Limites","Les taux de la courbe sont des taux de référence, pas des prix exécutables. Ce n'est pas une publication officielle de BMCE Capital."],
+      ["Auteur","Marwane Benaddi (EDHEC, BBA3), pendant son stage, avec l'aide de Claude (IA) pour le code."]]
+  } : {
+    kick:"Internship project, rates desk at BMCE Capital Markets",
+    lead:"Bank Al-Maghrib and Treasury publications, gathered and turned into ready-to-use tools for the Moroccan rates desk.",
+    cta:"Read the morning note", cta2:"See the tools",
+    toolsH:"The tools", toolsP:"Each one answers a question the desk asks. Click to open it.",
+    tools:[
+      ["note","Morning note","What moved? Curve, MONIA, auctions and calendar, on one page you can copy."],
+      ["auctions","Auctions","What is the Treasury offering at the next session, and how did the last one go?"],
+      ["curve","Curve and quotes","Which lines are rich or cheap against the curve, and where are they quoted?"],
+      ["carry","Carry and roll-down","Which line earns the most if the curve does not move?"],
+      ["liq","Liquidity","How much is the Treasury placing in the money market, and at what rate?"],
+      ["pricer","Bond pricer","What are a security's price and sensitivity under the AMMC formulas?"]],
+    more:[
+      ["selectModel()","Forecast model","Will Bank Al-Maghrib move its rate? The indicators, the theory and a first model, still fragile: research in progress, not a signal.","Open the model"],
+      ["selectMethod()","Methodology","Where every number comes from, how it is computed and checked. Sources and documents to download.","Read the methodology"]],
+    factsH:"Good to know",
+    facts:[
+      ["Sources","Official publications: Bank Al-Maghrib, the Moroccan Treasury, and FRED for international data."],
+      ["Updates","Automatic. Every page shows the date of its data."],
+      ["Limits","Curve rates are reference rates, not executable prices. This is not an official BMCE Capital publication."],
+      ["Author","Marwane Benaddi (EDHEC, BBA3), during his internship, with Claude (AI) helping on the code."]]
+  };
+  const tool=([k,title,q])=>`<a class="land-tool" href="#" onclick="goSub('${k}');return false;"><b>${title}</b><p>${q}</p></a>`;
+  const more=([fn,title,desc,go])=>`<a class="land-card" href="#" onclick="${fn};return false;"><b>${title}</b><p>${desc}</p><span class="land-go">${go}</span></a>`;
   document.getElementById("mission").innerHTML = `<section class="hero land"><div class="hero-in">
-      <div class="land-kick">${fr?"Projet de stage, desk taux de BMCE Capital Markets":"Internship project, rates desk at BMCE Capital Markets"}</div>
+      <div class="land-kick">${T.kick}</div>
       <h1 class="hero-h land-h">BMCE Capital Markets IP</h1>
-      <p class="land-lead">${fr?"Des outils exacts et automatiques pour aider le desk taux au quotidien, et un modèle pour anticiper les décisions de Bank Al-Maghrib.":"Exact, automatic tools to help the rates desk day to day, and a model to anticipate Bank Al-Maghrib's decisions."}</p>
+      <p class="land-lead">${T.lead}</p>
+      <div class="land-ctas"><button class="m-cta land-cta" onclick="selectDesk('note')">${T.cta}</button>
+        <button class="land-cta2" onclick="document.getElementById('land-tools').scrollIntoView({behavior:'smooth'})">${T.cta2}</button></div>
       ${live}
-      <button class="m-cta land-cta" onclick="selectDesk('note')">${fr?"Lire la note du matin":"Read the morning note"}</button>
-      <p class="hero-disc">${fr?"Projet réalisé dans le cadre d'un stage chez BMCE Capital Markets. Ce n'est pas une publication officielle de BMCE Capital ; les analyses engagent leur seul auteur.":"Project carried out during an internship at BMCE Capital Markets. This is not an official BMCE Capital publication; the analysis is the author's own."}</p>
     </div></section>
     <div class="m-rest page-in">
-      <div class="land-cards">${cards.join("")}</div>
-      <div class="m-notes"><div class="m-notes-hd">${fr?"Le projet":"The project"}</div><ul>${(fr?[
-        "Réalisé par Marwane Benaddi (EDHEC Business School, BBA3) pendant son stage sur le desk taux de BMCE Capital Markets.",
-        "Objectif : aider le desk au maximum, avec des chiffres exacts, vérifiés automatiquement et mis à jour sans saisie manuelle.",
-        "Construit avec l'aide de Claude (IA), utilisé comme coach et facilitateur technique. Les choix de fond, la vérification des chiffres et l'usage sur le desk restent les miens."
-      ]:[
-        "Built by Marwane Benaddi (EDHEC Business School, BBA3) during his internship on the rates desk at BMCE Capital Markets.",
-        "Goal: help the desk as much as possible, with exact numbers, checked automatically and updated with no manual input.",
-        "Built with the help of Claude (AI), used as a coach and technical facilitator. The substantive choices, checking the numbers and using it on the desk remain mine."
-      ]).map(x=>`<li>${x}</li>`).join("")}</ul></div>
+      <section id="land-tools"><h2 class="land-h2">${T.toolsH}</h2><p class="land-sub">${T.toolsP}</p>
+        <div class="land-tools">${T.tools.map(tool).join("")}</div></section>
+      <div class="land-cards">${T.more.map(more).join("")}</div>
+      <div class="m-notes"><div class="m-notes-hd">${T.factsH}</div><dl class="land-facts">${T.facts.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl></div>
     </div>`;
 }
 

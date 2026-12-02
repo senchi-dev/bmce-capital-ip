@@ -213,6 +213,8 @@ import dtfe  # noqa: E402
 dc = dtfe.load_cache()
 n_ok = 0
 for st, res in sorted((dc.get("results") or {}).items()):
+    if st > max(auctions):
+        continue                      # la DTFE publie le jour de la seance, BAM seulement a la date de reglement
     a = auctions.get(st)
     check(a is not None, f"resultat DTFE {st} sans adjudication BAM au meme reglement")
     if not a:
