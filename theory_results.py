@@ -52,6 +52,86 @@ def _chart(preds, lang):
             f'<polyline points="{line}" fill="none" stroke="#0092EF" stroke-width="2.2"/>{dots}</svg>{legend}</div>')
 
 
+def _chart_v3(path, lang):
+    """Inline SVG: actual interbank rate vs the 2018 rule (one step ahead and dynamic), 2017-2026, in %."""
+    W, H, L, R, T, B = 760, 250, 40, 12, 14, 30
+    n = len(path)
+    xs = [L + i * (W - L - R) / (n - 1) for i in range(n)]
+    lo, hi = -1.0, 9.0
+    Y = lambda v: T + (hi - max(lo, min(hi, v * 100))) / (hi - lo) * (H - T - B)
+    grid = ""
+    for v in range(0, 10, 2):
+        gy = Y(v / 100)
+        grid += (f'<line x1="{L}" x2="{W - R}" y1="{gy:.1f}" y2="{gy:.1f}" stroke="currentColor" stroke-opacity=".15"/>'
+                 f'<text x="{L - 6}" y="{gy + 4:.1f}" text-anchor="end" font-size="11" fill="currentColor" fill-opacity=".6">{v}%</text>')
+    years = "".join(f'<text x="{x:.1f}" y="{H - 10}" text-anchor="middle" font-size="11" fill="currentColor" fill-opacity=".6">{p["q"][:4]}</text>'
+                    for x, p in zip(xs, path) if p["q"].endswith("Q1") and int(p["q"][:4]) % 2 == 1)
+    line = lambda k: " ".join(f"{x:.1f},{Y(p[k]):.1f}" for x, p in zip(xs, path))
+    lab = {"fr": ("Taux interbancaire observé", "Règle 2018, un trimestre à l'avance", "Règle 2018 livrée à elle-même (plafonnée à 9 % sur le graphique)"),
+           "en": ("Actual interbank rate", "2018 rule, one quarter ahead", "2018 rule left to itself (capped at 9% on the chart)")}[lang]
+    legend = (f'<div style="display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;opacity:.8;margin:6px 4px 0">'
+              f'<span><span style="display:inline-block;width:18px;height:3px;background:currentColor;vertical-align:middle"></span> {lab[0]}</span>'
+              f'<span><span style="display:inline-block;width:18px;height:3px;background:#0092EF;vertical-align:middle"></span> {lab[1]}</span>'
+              f'<span><span style="display:inline-block;width:18px;border-top:2px dashed #E5484D;vertical-align:middle"></span> {lab[2]}</span></div>')
+    return (f'<div class="pr-curve"><svg viewBox="0 0 {W} {H}" role="img" aria-label="{lab[0]}">{grid}{years}'
+            f'<polyline points="{line("dynamic")}" fill="none" stroke="#E5484D" stroke-dasharray="5 4" stroke-width="1.8"/>'
+            f'<polyline points="{line("one_step")}" fill="none" stroke="#0092EF" stroke-width="2.2"/>'
+            f'<polyline points="{line("actual")}" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>{legend}</div>')
+
+
+def _v3(lang):
+    r = json.loads((RES.parent / "results_v3.json").read_text(encoding="utf-8"))
+    s, a, b = r["primary"]["scores"], r["R1_naive"]["scores"], r["R2_expanding"]["scores"]
+    path = r["primary"]["path"]
+    c = [sum(abs(p["c_" + k]) for p in path) / len(path) * 100 for k in ("inflation", "output", "reserves")]
+    tmin, tmax = min(p["target"] for p in path) * 100, max(p["target"] for p in path) * 100
+    hits = sum(1 for m in r["moves"] if m["same_sign"])
+    f1 = lambda x: _f(x, lang, 1)
+    if lang == "fr":
+        rows = [["<b>Règle 2018</b>, un trimestre à l'avance", f1(s["rmse_rule_bp"]) + " pb", f"{s['direction_hits']} / {s['direction_n']}"],
+                ["Taux inchangé (marche aléatoire)", f1(s["rmse_rw_bp"]) + " pb", "&ndash;"],
+                ["Règle 2018 livrée à elle-même depuis fin 2016", f1(s["rmse_dynamic_bp"]) + " pb", "&ndash;"],
+                ["Taux figé à son niveau de fin 2016", f1(s["rmse_flat_bp"]) + " pb", "&ndash;"]]
+        return ("<h4>13.6 Variante v3 : la règle de taux estimée par BAM en 2018 (échec)</h4>"
+                "<p>Idée : au lieu d'inventer une règle, reprendre celle que le département de la recherche de BAM a estimée dans un modèle néo-keynésien "
+                "(El Othmani, 2018, document de travail, données trimestrielles 1998-2016), et regarder si elle décrit ce que BAM a fait <b>après</b> : 2017-2026. "
+                "Le taux interbancaire y suit son niveau passé à 84 %, et pour les 16 % restants une cible qui monte avec l'inflation attendue (coefficient 1,82) et l'activité (0,57), "
+                "et baisse quand les réserves de change sont au-dessus de leur tendance (0,72). Protocole figé avant le calcul (<code>model/SPEC_v3.md</code>). "
+                "Ce n'est pas le modèle officiel de BAM (MQPM), dont les coefficients ne sont pas publics.</p>"
+                + tbl(["Prévision du taux interbancaire, 2017-2026", "Erreur moyenne (RMSE)", "Bon sens quand le taux a bougé d'au moins 10 pb"], rows)
+                + _chart_v3(path, "fr")
+                + f"<p><b>Verdict : la règle ne décrit pas 2017-2026.</b> Prévoir « le taux ne bouge pas » se trompe de {f1(s['rmse_rw_bp'])} pb en moyenne, la règle de {f1(s['rmse_rule_bp'])} pb. "
+                  f"Elle trouve le bon sens dans {s['direction_hits']} trimestres de mouvement sur {s['direction_n']} (intervalle à 95 % : {_pct(s['direction_ci95'][0], 'fr')} à {_pct(s['direction_ci95'][1], 'fr')}) : "
+                  f"juste pour les baisses de 2020 et les hausses de 2022-2023, faux pour les baisses de 2024-2025. Les variantes prévues (attentes naïves, taux neutre recalculé au fil de l'eau) donnent {f1(a['rmse_rule_bp'])} et {f1(b['rmse_rule_bp'])} pb : même verdict.</p>"
+                  "<p>Pourquoi, d'après un diagnostic fait après coup :</p><ul>"
+                  f"<li><b>La règle réagit beaucoup trop fort.</b> Sa cible varie de {f1(tmin)} % à {f1(tmax)} % sur la période, quand le taux observé est resté entre 1,5 et 3 %. "
+                  f"En moyenne, l'inflation y pèse {f1(c[0])} points, les réserves {f1(c[2])} et l'activité {f1(c[1])}. Le FMI faisait le même constat sur le modèle officiel : BAM a été « plus prudente que sa fonction de réaction » après 2008.</li>"
+                  f"<li><b>Le taux neutre a baissé.</b> La règle ramène le taux vers sa moyenne de 1998-2016, 3,5 %, alors que BAM a gravité autour de 2,3 % : un biais de {f1(s['mean_bias_bp'])} pb par trimestre.</li>"
+                  "<li><b>Un modèle estimé n'est pas une règle de décision.</b> Dans le modèle, les gros écarts sont absorbés par des chocs de politique monétaire ; hors échantillon, sans ces chocs, la règle seule surréagit.</li></ul>"
+                  "<p>Ce que ça apprend : BAM bouge peu et tard, bien moins que ce qu'impliquent ses propres estimations. La prochaine étape serait de réestimer la règle sur des données récentes, en partant des prévisions d'inflation que BAM publie à chaque Conseil.</p>")
+    rows = [["<b>2018 rule</b>, one quarter ahead", f1(s["rmse_rule_bp"]) + " bp", f"{s['direction_hits']} / {s['direction_n']}"],
+            ["Rate unchanged (random walk)", f1(s["rmse_rw_bp"]) + " bp", "&ndash;"],
+            ["2018 rule left to itself from end-2016", f1(s["rmse_dynamic_bp"]) + " bp", "&ndash;"],
+            ["Rate frozen at its end-2016 level", f1(s["rmse_flat_bp"]) + " bp", "&ndash;"]]
+    return ("<h4>13.6 Variant v3: the policy rule BAM estimated in 2018 (failed)</h4>"
+            "<p>Idea: instead of inventing a rule, take the one BAM's research department estimated in a New Keynesian model "
+            "(El Othmani, 2018, working paper, quarterly data 1998-2016), and check whether it describes what BAM did <b>afterwards</b>: 2017-2026. "
+            "The interbank rate follows its past level at 84%, and for the remaining 16% a target that rises with expected inflation (coefficient 1.82) and activity (0.57), "
+            "and falls when foreign reserves are above trend (0.72). Protocol frozen before running (<code>model/SPEC_v3.md</code>). "
+            "This is not BAM's official model (MQPM), whose coefficients are not public.</p>"
+            + tbl(["Interbank rate forecast, 2017-2026", "Average error (RMSE)", "Right direction when the rate moved by 10 bp or more"], rows)
+            + _chart_v3(path, "en")
+            + f"<p><b>Verdict: the rule does not describe 2017-2026.</b> Forecasting 'the rate does not move' is off by {f1(s['rmse_rw_bp'])} bp on average, the rule by {f1(s['rmse_rule_bp'])} bp. "
+              f"It gets the direction right in {s['direction_hits']} of {s['direction_n']} moving quarters (95% interval: {_pct(s['direction_ci95'][0], 'en')} to {_pct(s['direction_ci95'][1], 'en')}): "
+              f"right for the 2020 cuts and the 2022-2023 hikes, wrong for the 2024-2025 cuts. The planned variants (naive expectations, neutral rate updated over time) give {f1(a['rmse_rule_bp'])} and {f1(b['rmse_rule_bp'])} bp: same verdict.</p>"
+              "<p>Why, from a diagnosis made afterwards:</p><ul>"
+              f"<li><b>The rule reacts far too strongly.</b> Its target ranges from {f1(tmin)}% to {f1(tmax)}% over the period, while the actual rate stayed between 1.5 and 3%. "
+              f"On average inflation weighs {f1(c[0])} points in it, reserves {f1(c[2])} and activity {f1(c[1])}. The IMF made the same point about the official model: BAM was 'more conservative than anticipated in her reaction function' after 2008.</li>"
+              f"<li><b>The neutral rate fell.</b> The rule pulls the rate towards its 1998-2016 average, 3.5%, while BAM stayed around 2.3%: a bias of {f1(s['mean_bias_bp'])} bp per quarter.</li>"
+              "<li><b>An estimated model is not a decision rule.</b> In the model, large gaps are absorbed by monetary policy shocks; out of sample, without those shocks, the rule alone overreacts.</li></ul>"
+              "<p>What it teaches: BAM moves little and late, far less than its own estimates imply. The next step would be to re-estimate the rule on recent data, starting from the inflation forecasts BAM publishes at each Council meeting.</p>")
+
+
 def results_section(lang):
     r = json.loads(RES.read_text(encoding="utf-8"))
     s, te, pm, dr = r["scores"], r["test"], r["permutation"], r["direction_rule"]
@@ -102,7 +182,7 @@ def results_section(lang):
               "<p>Selon le critère fixé à l'avance, v1 <b>passe</b>. Honnêtement, il apprend surtout une chose : « quand l'inflation explose, BAM bouge ». "
               "Il ne voit pas les baisses, qui sont la majorité des mouvements. v1 devient la barre à battre. La piste suivante doit expliquer les baisses : "
               "l'activité (croissance, output gap) et les anticipations d'inflation de l'enquête trimestrielle de BAM, extraites des communiqués. "
-              f"Chaque nouvelle variante sera inscrite dans <code>model/VARIANTS.md</code> ({n_var} variantes testées à ce jour, voir 13.5).</p>"
+              f"Chaque nouvelle variante sera inscrite dans <code>model/VARIANTS.md</code> ({n_var} variantes testées à ce jour, voir 13.5 et 13.6).</p>"
             + "<h4>13.5 Variante v2 : l'écart du taux réel (échec)</h4>"
               "<p>Idée (logique de la règle de Taylor, section 2) : BAM bouge quand le <b>taux réel</b> (taux directeur moins inflation) s'éloigne trop de son niveau <b>neutre</b>, "
               "estimé à chaque réunion comme la moyenne du taux réel passé. Spécification figée avant le calcul (<code>model/SPEC_v2.md</code>), en reconnaissant qu'elle a été conçue après avoir vu les erreurs de v1.</p>"
@@ -110,6 +190,7 @@ def results_section(lang):
               f"Deux leçons. (1) Avant septembre 2022, le modèle n'avait jamais vu un taux réel aussi éloigné du neutre ; il a extrapolé à l'envers et donné {_pct(sep22['p_model'], 'fr')} à la hausse de septembre 2022. "
               "(2) Les baisses de 2014, 2016 et 2020 ont eu lieu avec un taux réel à moins d'un point du neutre, comme beaucoup de maintiens : ce chiffre seul ne les distingue pas.</p>"
               "<p>Pistes écartées faute de données : l'enquête d'anticipations d'inflation n'apparaît dans les communiqués qu'à partir de septembre 2022, et le PIB trimestriel ne commence qu'en 2014.</p>"
+            + _v3("fr")
         ))
 
     head = ["Forecast", "Brier (lower = better)", "Log-loss", "Moves caught (50% threshold)", "False alarms"]
@@ -141,7 +222,7 @@ def results_section(lang):
           "<p>By the criterion fixed in advance, v1 <b>passes</b>. Honestly, it mostly learned one thing: 'when inflation explodes, BAM moves'. "
           "It cannot see the cuts, which are most of the moves. v1 is now the bar to beat. The next step has to explain the cuts: "
           "activity (growth, output gap) and the inflation expectations from BAM's quarterly survey, extracted from the press releases. "
-          f"Every new variant will be logged in <code>model/VARIANTS.md</code> ({n_var} variants tested so far, see 13.5).</p>"
+          f"Every new variant will be logged in <code>model/VARIANTS.md</code> ({n_var} variants tested so far, see 13.5 and 13.6).</p>"
         + "<h4>13.5 Variant v2: the real-rate gap (failed)</h4>"
           "<p>Idea (Taylor-rule logic, section 2): BAM moves when the <b>real rate</b> (key rate minus inflation) drifts too far from its <b>neutral</b> level, "
           "estimated at each meeting as the average past real rate. Specification frozen before running (<code>model/SPEC_v2.md</code>), acknowledging it was designed after seeing v1's errors.</p>"
@@ -149,4 +230,5 @@ def results_section(lang):
           f"Two lessons. (1) Before September 2022 the model had never seen a real rate that far from neutral; it extrapolated the wrong way and gave the September 2022 hike {_pct(sep22['p_model'], 'en')}. "
           "(2) The cuts of 2014, 2016 and 2020 happened with the real rate less than one point from neutral, like many holds: this number alone cannot tell them apart.</p>"
           "<p>Leads dropped for lack of data: the inflation-expectations survey only appears in the press releases from September 2022, and quarterly GDP only starts in 2014.</p>"
+        + _v3("en")
     ))
