@@ -10607,6 +10607,92 @@
 }
 ],
 "url": "https://www.finances.gov.ma/CommuniquesEtAnnonces/dtfe/2026/communiqu%C3%A9%20de%20cotation%20des%20BDT%2003-12-2026.pdf"
+},
+"2026-12-04": {
+"date": "2026-12-04",
+"rows": [
+{
+"buy": 2.19,
+"coupon": 2.16,
+"isin": "MA0002019539",
+"maturity": "2027-01-18",
+"min_mdh": 30,
+"sell": 2.15
+},
+{
+"buy": 2.22,
+"coupon": 2.65,
+"isin": "MA0002018820",
+"maturity": "2027-03-15",
+"min_mdh": 30,
+"sell": 2.18
+},
+{
+"buy": 2.28,
+"coupon": 2.25,
+"isin": "MA0002019182",
+"maturity": "2027-08-16",
+"min_mdh": 30,
+"sell": 2.24
+},
+{
+"buy": 2.49,
+"coupon": 2.3,
+"isin": "MA0002019562",
+"maturity": "2028-02-14",
+"min_mdh": 30,
+"sell": 2.45
+},
+{
+"buy": 2.88,
+"coupon": 3.3,
+"isin": "MA0002018622",
+"maturity": "2030-04-15",
+"min_mdh": 20,
+"sell": 2.8
+},
+{
+"buy": 3.18,
+"coupon": 2.8,
+"isin": "MA0002019497",
+"maturity": "2032-04-19",
+"min_mdh": 20,
+"sell": 3.1
+},
+{
+"buy": 3.6,
+"coupon": 3.55,
+"isin": "MA0002018655",
+"maturity": "2035-06-18",
+"min_mdh": 20,
+"sell": 3.52
+},
+{
+"buy": 4.13,
+"coupon": 4.25,
+"isin": "MA0002018416",
+"maturity": "2039-07-18",
+"min_mdh": 10,
+"sell": 4.03
+},
+{
+"buy": 4.4,
+"coupon": 4.0,
+"isin": "MA0002018721",
+"maturity": "2045-08-14",
+"min_mdh": 10,
+"sell": 4.3
+},
+{
+"buy": 4.66,
+"coupon": 4.5,
+"isin": "MA0002018739",
+"maturity": "2055-04-19",
+"min_mdh": 10,
+"sell": 4.56
+}
+],
+"url": "https://www.finances.gov.ma/CommuniquesEtAnnonces/dtfe/2026/communiqu%C3%A9%20de%20cotation%20des%20BDT%2004-12-2026.pdf"
 }
 },
 "files": {
@@ -10862,6 +10948,16 @@
 },
 "https://www.finances.gov.ma/CommuniquesEtAnnonces/dtfe/2026/R%C3%A9sultat%20du%20placement%20avec%20prise%20en%20pension%20du%2004-11-2026.1j%207200MDH.pdf": {
 "at": "2026-12-01",
+"kind": "placement",
+"status": "ok"
+},
+"https://www.finances.gov.ma/CommuniquesEtAnnonces/dtfe/2026/R%C3%A9sultat%20du%20placement%20avec%20prise%20en%20pension%20du%2004-12-2026.3j-2200MDH.pdf": {
+"at": "2026-12-06",
+"kind": "placement",
+"status": "ok"
+},
+"https://www.finances.gov.ma/CommuniquesEtAnnonces/dtfe/2026/R%C3%A9sultat%20du%20placement%20avec%20prise%20en%20pension%20du%2004-12-2026.6j%20500MDH.pdf": {
+"at": "2026-12-06",
 "kind": "placement",
 "status": "ok"
 },
@@ -11123,6 +11219,11 @@
 },
 "https://www.finances.gov.ma/CommuniquesEtAnnonces/dtfe/2026/communiqu%C3%A9%20de%20cotation%20des%20BDT%2004-11-2026.pdf": {
 "at": "2026-12-01",
+"kind": "ebond",
+"status": "ok"
+},
+"https://www.finances.gov.ma/CommuniquesEtAnnonces/dtfe/2026/communiqu%C3%A9%20de%20cotation%20des%20BDT%2004-12-2026.pdf": {
+"at": "2026-12-06",
 "kind": "ebond",
 "status": "ok"
 },
@@ -11894,6 +11995,22 @@
 "maturity": "2026-11-05",
 "rate": 1.59,
 "settle": "2026-11-04"
+},
+"https://www.finances.gov.ma/CommuniquesEtAnnonces/dtfe/2026/R%C3%A9sultat%20du%20placement%20avec%20prise%20en%20pension%20du%2004-12-2026.3j-2200MDH.pdf": {
+"amount": 2200.0,
+"days": 3,
+"kind": "pension",
+"maturity": "2026-12-07",
+"rate": 1.5,
+"settle": "2026-12-04"
+},
+"https://www.finances.gov.ma/CommuniquesEtAnnonces/dtfe/2026/R%C3%A9sultat%20du%20placement%20avec%20prise%20en%20pension%20du%2004-12-2026.6j%20500MDH.pdf": {
+"amount": 500.0,
+"days": 6,
+"kind": "pension",
+"maturity": "2026-12-10",
+"rate": 1.7,
+"settle": "2026-12-04"
 },
 "https://www.finances.gov.ma/CommuniquesEtAnnonces/dtfe/2026/R%C3%A9sultat%20du%20placement%20avec%20prise%20en%20pension%20du%2005-11-2026.4j%20800MDH.pdf": {
 "amount": 800.0,
