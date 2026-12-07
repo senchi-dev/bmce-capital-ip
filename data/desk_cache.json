@@ -9285,7 +9285,49 @@
 "2026-12-01": null,
 "2026-12-02": null,
 "2026-12-03": null,
-"2026-12-04": null
+"2026-12-04": null,
+"2026-12-07": {
+"rows": [
+{
+"allotted": null,
+"bids": 850.0,
+"coupon": null,
+"limit": null,
+"maturity": "08/03/2027",
+"max": 2.27,
+"min": 2.18,
+"tenor": "13 semaines",
+"wavg": null
+},
+{
+"allotted": 500.0,
+"bids": 2350.0,
+"coupon": 2.3,
+"limit": 99.92,
+"maturity": "22/11/2027",
+"max": 99.94,
+"min": 99.82,
+"tenor": "52 semaines",
+"wavg": 99.93
+},
+{
+"allotted": 500.0,
+"bids": 1790.0,
+"coupon": 2.55,
+"limit": 99.64,
+"maturity": "19/03/2029",
+"max": 99.7,
+"min": 99.38,
+"tenor": "2 ans",
+"wavg": 99.66
+}
+],
+"src": "page",
+"total": {
+"allotted": 1000.0,
+"bids": 4990.0
+}
+}
 },
 "curve": {
 "2026-06-01": [
@@ -15878,7 +15920,8 @@
 "echeance": "19/04/2055",
 "taux": 4.6
 }
-]
+],
+"2026-12-07": null
 },
 "monia": [
 {
@@ -15964,6 +16007,12 @@
 "monia": 2.226,
 "published": "2026-12-04",
 "volume": 10339.0
+},
+{
+"date": "2026-12-04",
+"monia": 2.201,
+"published": "2026-12-07",
+"volume": 14110.0
 }
 ]
 }
