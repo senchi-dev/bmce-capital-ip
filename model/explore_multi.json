@@ -1,0 +1,267 @@
+{
+ "meetings": 74,
+ "test_meetings": 54,
+ "moves_all": 14,
+ "full_sample_ranking": [
+  [
+   "Inflation zone euro",
+   0.592
+  ],
+  [
+   "Taux réel (directeur - inflation)",
+   -0.569
+  ],
+  [
+   "Inflation Maroc",
+   0.553
+  ],
+  [
+   "Inflation US",
+   0.46
+  ],
+  [
+   "Fed, variation sur 1 an",
+   0.393
+  ],
+  [
+   "Prix alimentaires mondiaux",
+   0.274
+  ],
+  [
+   "BCE, variation sur 1 an",
+   0.248
+  ],
+  [
+   "Brent, variation sur 1 an (%)",
+   0.242
+  ],
+  [
+   "Chômage Maroc, var. 1 an",
+   -0.129
+  ],
+  [
+   "Incertitude mondiale, var. 1 an",
+   0.083
+  ],
+  [
+   "EUR/USD",
+   -0.035
+  ]
+ ],
+ "no_change": {
+  "rmse": 16.3,
+  "caught": 0,
+  "moves": 11,
+  "false_alarms": 0,
+  "holds": 43
+ },
+ "runs": [
+  {
+   "rmse": 13.5,
+   "caught": 2,
+   "moves": 11,
+   "false_alarms": 2,
+   "holds": 43,
+   "label": "A. top 1, classement sur toute la periode (triche)",
+   "in_sample_r2": 0.15
+  },
+  {
+   "rmse": 13.3,
+   "caught": 2,
+   "moves": 11,
+   "false_alarms": 2,
+   "holds": 43,
+   "label": "A. top 2, classement sur toute la periode (triche)",
+   "in_sample_r2": 0.17
+  },
+  {
+   "rmse": 13.7,
+   "caught": 2,
+   "moves": 11,
+   "false_alarms": 2,
+   "holds": 43,
+   "label": "A. top 3, classement sur toute la periode (triche)",
+   "in_sample_r2": 0.18
+  },
+  {
+   "rmse": 13.8,
+   "caught": 2,
+   "moves": 11,
+   "false_alarms": 3,
+   "holds": 43,
+   "label": "A. top 4, classement sur toute la periode (triche)",
+   "in_sample_r2": 0.2
+  },
+  {
+   "rmse": 14.8,
+   "caught": 3,
+   "moves": 11,
+   "false_alarms": 5,
+   "holds": 43,
+   "label": "A. top 5, classement sur toute la periode (triche)",
+   "in_sample_r2": 0.24
+  },
+  {
+   "rmse": 15.1,
+   "caught": 3,
+   "moves": 11,
+   "false_alarms": 4,
+   "holds": 43,
+   "label": "A. top 6, classement sur toute la periode (triche)",
+   "in_sample_r2": 0.26
+  },
+  {
+   "rmse": 15.7,
+   "caught": 3,
+   "moves": 11,
+   "false_alarms": 6,
+   "holds": 43,
+   "label": "A. top 7, classement sur toute la periode (triche)",
+   "in_sample_r2": 0.28
+  },
+  {
+   "rmse": 15.5,
+   "caught": 2,
+   "moves": 11,
+   "false_alarms": 6,
+   "holds": 43,
+   "label": "A. top 8, classement sur toute la periode (triche)",
+   "in_sample_r2": 0.44
+  },
+  {
+   "rmse": 14.2,
+   "caught": 2,
+   "moves": 11,
+   "false_alarms": 4,
+   "holds": 43,
+   "label": "B. top 1, classement sur le passe seulement",
+   "in_sample_r2": 0.2
+  },
+  {
+   "rmse": 14.3,
+   "caught": 2,
+   "moves": 11,
+   "false_alarms": 4,
+   "holds": 43,
+   "label": "B. top 2, classement sur le passe seulement",
+   "in_sample_r2": 0.21
+  },
+  {
+   "rmse": 14.5,
+   "caught": 2,
+   "moves": 11,
+   "false_alarms": 4,
+   "holds": 43,
+   "label": "B. top 3, classement sur le passe seulement",
+   "in_sample_r2": 0.23
+  },
+  {
+   "rmse": 14.5,
+   "caught": 3,
+   "moves": 11,
+   "false_alarms": 5,
+   "holds": 43,
+   "label": "B. top 4, classement sur le passe seulement",
+   "in_sample_r2": 0.25
+  },
+  {
+   "rmse": 15.2,
+   "caught": 3,
+   "moves": 11,
+   "false_alarms": 5,
+   "holds": 43,
+   "label": "B. top 5, classement sur le passe seulement",
+   "in_sample_r2": 0.29
+  },
+  {
+   "rmse": 15.2,
+   "caught": 3,
+   "moves": 11,
+   "false_alarms": 7,
+   "holds": 43,
+   "label": "B. top 6, classement sur le passe seulement",
+   "in_sample_r2": 0.31
+  },
+  {
+   "rmse": 15.0,
+   "caught": 3,
+   "moves": 11,
+   "false_alarms": 7,
+   "holds": 43,
+   "label": "B. top 7, classement sur le passe seulement",
+   "in_sample_r2": 0.35
+  },
+  {
+   "rmse": 14.2,
+   "caught": 3,
+   "moves": 11,
+   "false_alarms": 5,
+   "holds": 43,
+   "label": "B. top 8, classement sur le passe seulement",
+   "in_sample_r2": 0.41
+  },
+  {
+   "rmse": 14.8,
+   "caught": 7,
+   "moves": 11,
+   "false_alarms": 7,
+   "holds": 43,
+   "label": "C. les 11 inputs, coefficients retrecis (lambda 0)",
+   "in_sample_r2": 0.55
+  },
+  {
+   "rmse": 14.0,
+   "caught": 8,
+   "moves": 11,
+   "false_alarms": 7,
+   "holds": 43,
+   "label": "C. les 11 inputs, coefficients retrecis (lambda 1)",
+   "in_sample_r2": 0.44
+  },
+  {
+   "rmse": 13.9,
+   "caught": 3,
+   "moves": 11,
+   "false_alarms": 6,
+   "holds": 43,
+   "label": "C. les 11 inputs, coefficients retrecis (lambda 5)",
+   "in_sample_r2": 0.36
+  },
+  {
+   "rmse": 13.9,
+   "caught": 2,
+   "moves": 11,
+   "false_alarms": 2,
+   "holds": 43,
+   "label": "C. les 11 inputs, coefficients retrecis (lambda 20)",
+   "in_sample_r2": 0.28
+  },
+  {
+   "rmse": 14.2,
+   "caught": 2,
+   "moves": 11,
+   "false_alarms": 2,
+   "holds": 43,
+   "label": "C. les 11 inputs, coefficients retrecis (lambda 100)",
+   "in_sample_r2": 0.2
+  },
+  {
+   "rmse": 14.3,
+   "caught": 2,
+   "moves": 11,
+   "false_alarms": 1,
+   "holds": 43,
+   "label": "D. inflation Maroc + taux reel (theorie de Taylor)",
+   "in_sample_r2": 0.13
+  },
+  {
+   "rmse": 13.7,
+   "caught": 3,
+   "moves": 11,
+   "false_alarms": 4,
+   "holds": 43,
+   "label": "E. inflation Maroc + inflation zone euro + Fed",
+   "in_sample_r2": 0.18
+  }
+ ]
+}
