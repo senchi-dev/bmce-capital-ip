@@ -1,53 +1,61 @@
-# v5: Bayesian logistic regression, move vs hold — frozen specification
+# v5: Bayesian ordered logit (cut / hold / hike) — frozen specification
 
-Written and committed on 2026-12-08, **before the model was run on any data**.
+Written and committed on 2026-12-08, **before the model was estimated on any data**.
 Changing anything below after seeing results counts as a new variant and must be logged in `VARIANTS.md`.
 Built by Marwane Benaddi with Claude (AI) as coach and coder. This is a learning project.
 
 ## Honest disclosure
-- v5 is written after v1 to v4 and after the exploration batch (VARIANTS.md rows 1 to 5). The test period is the same
-  as v1's, so it is not fresh: this is the 28th look at it.
-- The second input (previous meeting was a move) is a well-known feature of central banks (rate moves come in series,
-  "gradualism"), but its usefulness here was already visible in v1's "repeat last decision" benchmark
-  (5 of 11 moves caught, 6 false alarms). This is a choice informed by the test period and is stated as such.
-- Note: v1's Firth regression is itself a Bayesian logistic regression with Jeffreys' prior. v5 changes the prior
-  and adds an input that the prior keeps under control.
+v5 comes after v1 (passes, fragile), v2, v3, v4 (fail) and an exploration batch of 23 configurations on the same
+test period. The test period has therefore been looked at many times. The only fully clean test of v5 is the
+Council meetings after 2026-12-08, which will be scored as they happen.
 
 ## Question
-Same as v1: at each Council meeting, does BAM **move** its key rate (1) or **hold** (0)?
+At each Bank Al-Maghrib Council meeting: does BAM **cut** (−1), **hold** (0) or **hike** (+1)?
+Unlike v1, v5 gives the direction as well as the probability of a move.
 
 ## Data
-Same as v1 (`model/SPEC_v1.md`): `data/Decisions_BAM.csv`, meetings from 2008-01-01 (74 meetings, 14 moves),
-IMF CPI for Morocco, inflation of month M−2 for a meeting in month M.
+- Decisions: `data/Decisions_BAM.csv` (same file as v1). Sample: every meeting from 2008-01-01 (74 meetings, 14 moves).
+- Inflation: same series and same point-in-time rule as v1 (IMF CPI for Morocco, year-on-year, month M−2 for a
+  meeting in month M).
 
-## Inputs
-1. `gap = |inflation(M−2) − 2|` (v1's input).
-2. `prev_move = 1` if the previous Council meeting changed the rate, else 0.
+## Inputs (two)
+1. `gap = inflation(M−2) − 2`, signed (not absolute as in v1). Positive pushes towards a hike, negative towards a cut.
+2. `last = sign of the most recent rate change before the meeting` (+1 last move was a hike, −1 a cut), over the
+   whole decision history. BAM moves in cycles (2014, 2020, 2022-23, 2024-25).
 
-## Model and prior
-Logistic regression with the default weakly informative prior of Gelman, Jakulin, Pittau and Su (2008),
-"A weakly informative default prior distribution for logistic and other regression models":
-- the continuous input is centred and scaled to standard deviation 0.5; the binary input is centred
-  (both using the training meetings only);
-- each coefficient: Cauchy(0, 2.5); intercept: Cauchy(0, 10).
-The prior says only that a coefficient is very unlikely to be enormous. It does not use any BAM data.
+## Model
+Ordered logit: latent pressure z = b_gap · gap + b_last · last, with two thresholds c1 < c2:
+P(cut) = σ(c1 − z), P(hold) = σ(c2 − z) − σ(c1 − z), P(hike) = 1 − σ(c2 − z), σ the logistic function.
 
-Posterior: random-walk Metropolis (numpy), seed 42, proposal covariance from the posterior mode's inverse Hessian
-scaled by 2.4²/3, 1,000 burn-in then 5,000 kept draws per fit.
-Prediction: posterior mean probability (the average of the predicted probability over the draws).
+## Priors (set from theory and outside knowledge, not from the test period)
+| Parameter | Prior | Reason |
+|---|---|---|
+| b_gap | Normal(0.5, 0.5²) | Every policy rule (BAM's 2018 paper: 1.82; v4 on BAM's forecasts: 0.65) says higher inflation raises the rate: positive sign. Size: a 4-point gap, as in 2022, shifts the log-odds by about 2. |
+| b_last | Normal(1, 1²) | BAM smooths its rate (estimated inertia 0.84 in the 2018 paper, 0.87 in v4): moves come in series. |
+| c1 | Normal(−2.5, 1²) | With no pressure, about 8% chance of a cut and 8% of a hike, i.e. a move at about 1 meeting in 6, |
+| c2 | Normal(+2.5, 1²) | close to 2008–2012 (3 moves in 20 meetings, training only). |
+
+Estimation: posterior mode (maximum a posteriori), numerical optimisation (`scipy.optimize.minimize`, BFGS).
 
 ## Walk-forward test
-Identical to v1: expanding window, first prediction the first meeting of 2013, last the most recent meeting
-(54 meetings, 11 moves). Each fit uses the meetings before the predicted one only.
+Same as v1: expanding window, to predict meeting t fit on meetings before t only. Test: every meeting from
+2013-01-01 to the latest (54 meetings, 11 moves).
 
-## Scores and benchmarks
-As v1: Brier (main), log-loss, moves caught / false alarms at 50%, permutation test (10,000, seed 42).
-Benchmarks: always hold, repeat last decision, base-rate coin, **and v1** (Brier 0.1523).
-Also reported: Brier without the 2022-09 to 2023-03 meetings, and the posterior of the coefficients on all data.
+## Benchmarks (three-way probabilities)
+- **Always hold**: P(hold) = 1.
+- **Repeat last decision**: probability 1 on the previous meeting's outcome.
+- **Base-rate coin**: shares of cuts, holds and hikes among the training meetings so far.
+
+## Scores
+- **Three-way Brier** (main): mean over meetings of the sum over the three outcomes of (p − outcome)². Lower is better.
+- **Move/hold Brier**: P(move) = P(cut) + P(hike), compared with v1 on the same meetings (v1: 0.1523).
+- Permutation test on the three-way Brier: shuffle outcomes over the test meetings 10,000 times (seed 42).
+- Direction: on test moves, how often P(actual direction) > P(opposite direction), with an exact 95% interval.
 
 ## Robustness (reported, not used for the verdict)
-- R1: same prior, `gap` only (isolates the effect of changing Firth's prior to Gelman's).
+- R1: flat priors (plain maximum likelihood), to show what the priors add.
+- R2: gap only (no `last`).
 
 ## Success criterion
-v5 "works" only if its Brier score is lower than all four benchmarks (including v1) **and** the permutation p-value
-is below 0.05. Otherwise the report says so and v1 stays the live model.
+v5 "works" only if **all three**: its three-way Brier is lower than all three benchmarks; the permutation p-value is
+below 0.05; its move/hold Brier is lower than v1's 0.1523. Otherwise the report says so.
