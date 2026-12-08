@@ -11057,6 +11057,16 @@
 "kind": "placement",
 "status": "ok"
 },
+"https://www.finances.gov.ma/CommuniquesEtAnnonces/dtfe/2026/R%C3%A9sultat%20du%20placement%20avec%20prise%20en%20pension%20du%2007-12-2026.1j-1000MDH.pdf": {
+"at": "2026-12-08",
+"kind": "placement",
+"status": "ok"
+},
+"https://www.finances.gov.ma/CommuniquesEtAnnonces/dtfe/2026/R%C3%A9sultat%20du%20placement%20avec%20prise%20en%20pension%20du%2007-12-2026.3j%201100MDH.pdf": {
+"at": "2026-12-08",
+"kind": "placement",
+"status": "ok"
+},
 "https://www.finances.gov.ma/CommuniquesEtAnnonces/dtfe/2026/R%C3%A9sultat%20du%20placement%20avec%20prise%20en%20pension%20du%2009-11-2026.1j-2000MDH.pdf": {
 "at": "2026-12-01",
 "kind": "placement",
@@ -12118,6 +12128,22 @@
 "maturity": "2026-11-12",
 "rate": 2.25,
 "settle": "2026-11-05"
+},
+"https://www.finances.gov.ma/CommuniquesEtAnnonces/dtfe/2026/R%C3%A9sultat%20du%20placement%20avec%20prise%20en%20pension%20du%2007-12-2026.1j-1000MDH.pdf": {
+"amount": 1000.0,
+"days": 1,
+"kind": "pension",
+"maturity": "2026-12-08",
+"rate": 1.5,
+"settle": "2026-12-07"
+},
+"https://www.finances.gov.ma/CommuniquesEtAnnonces/dtfe/2026/R%C3%A9sultat%20du%20placement%20avec%20prise%20en%20pension%20du%2007-12-2026.3j%201100MDH.pdf": {
+"amount": 1100.0,
+"days": 3,
+"kind": "pension",
+"maturity": "2026-12-10",
+"rate": 1.5,
+"settle": "2026-12-07"
 },
 "https://www.finances.gov.ma/CommuniquesEtAnnonces/dtfe/2026/R%C3%A9sultat%20du%20placement%20avec%20prise%20en%20pension%20du%2009-11-2026.1j-2000MDH.pdf": {
 "amount": 2000.0,
