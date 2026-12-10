@@ -1,55 +1,55 @@
 {
- "date": "2026-12-09",
+ "date": "2026-12-10",
  "points": [
   {
-   "date_valeur": "09/12/2026",
    "echeance": "18/01/2027",
-   "taux": 2.17
+   "taux": 2.17,
+   "date_valeur": "10/12/2026"
   },
   {
-   "date_valeur": "09/12/2026",
    "echeance": "15/03/2027",
-   "taux": 2.21
+   "taux": 2.22,
+   "date_valeur": "10/12/2026"
   },
   {
-   "date_valeur": "14/12/2026",
-   "echeance": "22/11/2027",
-   "taux": 2.37
+   "echeance": "16/08/2027",
+   "taux": 2.31,
+   "date_valeur": "10/12/2026"
   },
   {
-   "date_valeur": "09/12/2026",
    "echeance": "14/02/2028",
-   "taux": 2.49
+   "taux": 2.49,
+   "date_valeur": "10/12/2026"
   },
   {
-   "date_valeur": "09/12/2026",
    "echeance": "15/04/2030",
-   "taux": 2.91
+   "taux": 2.91,
+   "date_valeur": "10/12/2026"
   },
   {
-   "date_valeur": "09/12/2026",
    "echeance": "19/04/2032",
-   "taux": 3.21
+   "taux": 3.21,
+   "date_valeur": "10/12/2026"
   },
   {
-   "date_valeur": "09/12/2026",
    "echeance": "18/06/2035",
-   "taux": 3.6
+   "taux": 3.6,
+   "date_valeur": "10/12/2026"
   },
   {
-   "date_valeur": "09/12/2026",
    "echeance": "18/07/2039",
-   "taux": 4.16
+   "taux": 4.16,
+   "date_valeur": "10/12/2026"
   },
   {
-   "date_valeur": "09/12/2026",
    "echeance": "14/08/2045",
-   "taux": 4.35
+   "taux": 4.35,
+   "date_valeur": "10/12/2026"
   },
   {
-   "date_valeur": "09/12/2026",
    "echeance": "19/04/2055",
-   "taux": 4.6
+   "taux": 4.6,
+   "date_valeur": "10/12/2026"
   }
  ]
 }
