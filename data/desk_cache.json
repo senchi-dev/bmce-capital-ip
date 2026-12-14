@@ -9331,7 +9331,60 @@
 "2026-12-08": null,
 "2026-12-09": null,
 "2026-12-10": null,
-"2026-12-11": null
+"2026-12-11": null,
+"2026-12-14": {
+"rows": [
+{
+"allotted": null,
+"bids": 450.0,
+"coupon": null,
+"limit": null,
+"maturity": "14/06/2027",
+"max": 2.35,
+"min": 2.22,
+"tenor": "26 semaines",
+"wavg": null
+},
+{
+"allotted": 1100.0,
+"bids": 1930.0,
+"coupon": 2.3,
+"limit": 99.93,
+"maturity": "22/11/2027",
+"max": 99.94,
+"min": 99.8,
+"tenor": "52 semaines",
+"wavg": 99.93
+},
+{
+"allotted": null,
+"bids": 750.0,
+"coupon": 2.9,
+"limit": null,
+"maturity": "11/10/2032",
+"max": 97.89,
+"min": 97.56,
+"tenor": "5 ans",
+"wavg": null
+},
+{
+"allotted": null,
+"bids": null,
+"coupon": 3.05,
+"limit": null,
+"maturity": "16/07/2040",
+"max": null,
+"min": null,
+"tenor": "15 ans",
+"wavg": null
+}
+],
+"src": "page",
+"total": {
+"allotted": 1100.0,
+"bids": 3130.0
+}
+}
 },
 "curve": {
 "2026-06-08": [
@@ -15924,7 +15977,8 @@
 "echeance": "19/04/2055",
 "taux": 4.6
 }
-]
+],
+"2026-12-14": null
 },
 "monia": [
 {
