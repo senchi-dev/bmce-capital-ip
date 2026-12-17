@@ -11295,6 +11295,92 @@
 }
 ],
 "url": "https://www.finances.gov.ma/CommuniquesEtAnnonces/dtfe/2026/communiqu%C3%A9%20de%20cotation%20des%20BDT%2015-12-2026.pdf"
+},
+"2026-12-16": {
+"date": "2026-12-16",
+"rows": [
+{
+"buy": 2.19,
+"coupon": 2.16,
+"isin": "MA0002019539",
+"maturity": "2027-01-18",
+"min_mdh": 30,
+"sell": 2.15
+},
+{
+"buy": 2.26,
+"coupon": 2.65,
+"isin": "MA0002018820",
+"maturity": "2027-03-15",
+"min_mdh": 30,
+"sell": 2.22
+},
+{
+"buy": 2.35,
+"coupon": 2.25,
+"isin": "MA0002019182",
+"maturity": "2027-08-16",
+"min_mdh": 30,
+"sell": 2.31
+},
+{
+"buy": 2.51,
+"coupon": 2.3,
+"isin": "MA0002019562",
+"maturity": "2028-02-14",
+"min_mdh": 30,
+"sell": 2.47
+},
+{
+"buy": 2.94,
+"coupon": 3.3,
+"isin": "MA0002018622",
+"maturity": "2030-04-15",
+"min_mdh": 20,
+"sell": 2.86
+},
+{
+"buy": 3.24,
+"coupon": 2.8,
+"isin": "MA0002019497",
+"maturity": "2032-04-19",
+"min_mdh": 20,
+"sell": 3.16
+},
+{
+"buy": 3.63,
+"coupon": 3.55,
+"isin": "MA0002018655",
+"maturity": "2035-06-18",
+"min_mdh": 20,
+"sell": 3.55
+},
+{
+"buy": 4.24,
+"coupon": 4.25,
+"isin": "MA0002018416",
+"maturity": "2039-07-18",
+"min_mdh": 10,
+"sell": 4.14
+},
+{
+"buy": 4.4,
+"coupon": 4.0,
+"isin": "MA0002018721",
+"maturity": "2045-08-14",
+"min_mdh": 10,
+"sell": 4.3
+},
+{
+"buy": 4.69,
+"coupon": 4.5,
+"isin": "MA0002018739",
+"maturity": "2055-04-19",
+"min_mdh": 10,
+"sell": 4.59
+}
+],
+"url": "https://www.finances.gov.ma/CommuniquesEtAnnonces/dtfe/2026/communiqu%C3%A9%20de%20cotation%20des%20BDT%2016-12-2026.pdf"
 }
 },
 "files": {
@@ -11425,6 +11511,11 @@
 },
 "https://www.finances.gov.ma/CommuniquesEtAnnonces/dtfe/2026/Communiqu%C3%A9%20de%20la%20s%C3%A9ance%20d%27adjudication%20du%2010%20novembre%202026%20-%20p.pdf": {
 "at": "2026-12-01",
+"kind": "seance",
+"status": "ok"
+},
+"https://www.finances.gov.ma/CommuniquesEtAnnonces/dtfe/2026/Communiqu%C3%A9%20de%20la%20s%C3%A9ance%20d%27adjudication%20du%2016%20d%C3%A9cembre%202026%20-%20p.pdf": {
+"at": "2026-12-17",
 "kind": "seance",
 "status": "ok"
 },
@@ -11680,6 +11771,11 @@
 },
 "https://www.finances.gov.ma/CommuniquesEtAnnonces/dtfe/2026/R%C3%A9sultat%20du%20placement%20avec%20prise%20en%20pension%20du%2016-11-2026.1j-800MDH.pdf": {
 "at": "2026-12-01",
+"kind": "placement",
+"status": "ok"
+},
+"https://www.finances.gov.ma/CommuniquesEtAnnonces/dtfe/2026/R%C3%A9sultat%20du%20placement%20avec%20prise%20en%20pension%20du%2016-12-2026.1j-6900MDH.pdf": {
+"at": "2026-12-17",
 "kind": "placement",
 "status": "ok"
 },
@@ -12164,6 +12260,11 @@
 "kind": "ebond",
 "status": "ok"
 },
+"https://www.finances.gov.ma/CommuniquesEtAnnonces/dtfe/2026/communiqu%C3%A9%20de%20cotation%20des%20BDT%2016-12-2026.pdf": {
+"at": "2026-12-17",
+"kind": "ebond",
+"status": "ok"
+},
 "https://www.finances.gov.ma/CommuniquesEtAnnonces/dtfe/2026/communiqu%C3%A9%20de%20cotation%20des%20BDT%2017-07-2026.pdf": {
 "at": "2026-12-01",
 "kind": "ebond",
@@ -12511,6 +12612,11 @@
 },
 "https://www.finances.gov.ma/CommuniquesEtAnnonces/dtfe/2026/communiqu%C3%A9%20du%20r%C3%A9sultat%20de%20l%27adjudication%2016-06-26.pdf": {
 "at": "2026-12-01",
+"kind": "result",
+"status": "ok"
+},
+"https://www.finances.gov.ma/CommuniquesEtAnnonces/dtfe/2026/communiqu%C3%A9%20du%20r%C3%A9sultat%20de%20l%27adjudication%2016-12-26.pdf": {
+"at": "2026-12-17",
 "kind": "result",
 "status": "ok"
 },
@@ -12892,6 +12998,14 @@
 "maturity": "2026-11-17",
 "rate": 1.5,
 "settle": "2026-11-16"
+},
+"https://www.finances.gov.ma/CommuniquesEtAnnonces/dtfe/2026/R%C3%A9sultat%20du%20placement%20avec%20prise%20en%20pension%20du%2016-12-2026.1j-6900MDH.pdf": {
+"amount": 6900.0,
+"days": 1,
+"kind": "pension",
+"maturity": "2026-12-17",
+"rate": 2.23,
+"settle": "2026-12-16"
 },
 "https://www.finances.gov.ma/CommuniquesEtAnnonces/dtfe/2026/R%C3%A9sultat%20du%20placement%20avec%20prise%20en%20pension%20du%2017-11-2026.2j-1300MDH.pdf": {
 "amount": 1300.0,
@@ -15079,6 +15193,43 @@
 ],
 "settle": "2026-12-14",
 "url": "https://www.finances.gov.ma/CommuniquesEtAnnonces/dtfe/2026/communiqu%C3%A9%20du%20r%C3%A9sultat%20de%20l%27adjudication%2008-12-26.pdf"
+},
+"2026-12-21": {
+"auction": "2026-12-16",
+"rows": [
+{
+"allotted": 150.0,
+"bids": 600.0,
+"chg_bp": -2.5,
+"coupon": 2.3,
+"emission": "2026-11-23",
+"isin": "MA0002019828",
+"last_tmp": 2.386,
+"maturity": "2027-11-22",
+"pmp": 99.95,
+"pmp_bids": 99.93,
+"quote": "price",
+"tmp": 2.361,
+"tmp_bids": 2.383
+},
+{
+"allotted": null,
+"bids": 670.0,
+"chg_bp": null,
+"coupon": 2.55,
+"emission": "2026-10-26",
+"isin": "MA0002019703",
+"last_tmp": null,
+"maturity": "2029-03-19",
+"pmp": null,
+"pmp_bids": 99.51,
+"quote": "price",
+"tmp": null,
+"tmp_bids": 2.736
+}
+],
+"settle": "2026-12-21",
+"url": "https://www.finances.gov.ma/CommuniquesEtAnnonces/dtfe/2026/communiqu%C3%A9%20du%20r%C3%A9sultat%20de%20l%27adjudication%2016-12-26.pdf"
 }
 },
 "seances": {
@@ -15266,6 +15417,33 @@
 "settle": "2026-12-14",
 "tenors": "26 semaines, 52 semaines, 5 ans et 15 ans",
 "url": "https://www.finances.gov.ma/CommuniquesEtAnnonces/dtfe/2026/Communiqu%C3%A9%20de%20la%20s%C3%A9ance%20d%27adjudication%20du%2008%20d%C3%A9cembre%202026%20-%20p.pdf"
+},
+"2026-12-16": {
+"lines": [
+{
+"cc": 390.16,
+"coupon": 2.55,
+"first_coupon": "2028-03-19",
+"isin": "MA0002019703",
+"jouissance": "2026-10-26",
+"maturity": "2029-03-19",
+"tenor": "2 ans"
+},
+{
+"cc": 178.89,
+"coupon": 2.3,
+"first_coupon": "2027-11-22",
+"isin": "MA0002019828",
+"jouissance": "2026-11-23",
+"maturity": "2027-11-22",
+"tenor": "52 semaines"
+}
+],
+"new": [],
+"seance": "2026-12-16",
+"settle": "2026-12-21",
+"tenors": "13 semaines, 52 semaines et 2 ans",
+"url": "https://www.finances.gov.ma/CommuniquesEtAnnonces/dtfe/2026/Communiqu%C3%A9%20de%20la%20s%C3%A9ance%20d%27adjudication%20du%2016%20d%C3%A9cembre%202026%20-%20p.pdf"
 }
 }
 }
