@@ -13060,6 +13060,11 @@
 "kind": "result",
 "status": "ok"
 },
+"https://www.finances.gov.ma/CommuniquesEtAnnonces/dtfe/2026/communiqu%C3%A9%20du%20r%C3%A9sultat%20de%20l%27adjudication%2022-12-26.pdf": {
+"at": "2026-12-23",
+"kind": "result",
+"status": "ok"
+},
 "https://www.finances.gov.ma/CommuniquesEtAnnonces/dtfe/2026/communiqu%C3%A9%20du%20r%C3%A9sultat%20de%20l%27adjudication%2023-09-26.pdf": {
 "at": "2026-12-01",
 "kind": "result",
@@ -15701,6 +15706,43 @@
 ],
 "settle": "2026-12-21",
 "url": "https://www.finances.gov.ma/CommuniquesEtAnnonces/dtfe/2026/communiqu%C3%A9%20du%20r%C3%A9sultat%20de%20l%27adjudication%2016-12-26.pdf"
+},
+"2026-12-28": {
+"auction": "2026-12-22",
+"rows": [
+{
+"allotted": 30.0,
+"bids": 580.0,
+"chg_bp": -7.0,
+"coupon": 2.3,
+"emission": "2026-11-23",
+"isin": "MA0002019828",
+"last_tmp": 2.361,
+"maturity": "2027-11-22",
+"pmp": 100.02,
+"pmp_bids": 99.9,
+"quote": "price",
+"tmp": 2.291,
+"tmp_bids": 2.445
+},
+{
+"allotted": null,
+"bids": 560.0,
+"chg_bp": null,
+"coupon": 2.55,
+"emission": "2026-10-26",
+"isin": "MA0002019703",
+"last_tmp": null,
+"maturity": "2029-03-19",
+"pmp": null,
+"pmp_bids": 99.52,
+"quote": "price",
+"tmp": null,
+"tmp_bids": 2.734
+}
+],
+"settle": "2026-12-28",
+"url": "https://www.finances.gov.ma/CommuniquesEtAnnonces/dtfe/2026/communiqu%C3%A9%20du%20r%C3%A9sultat%20de%20l%27adjudication%2022-12-26.pdf"
 }
 },
 "seances": {
